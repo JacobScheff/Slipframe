@@ -118,6 +118,8 @@ final class RunStats: ObservableObject {
     @Published var medals = MedalRun()
     @Published var score: Int = 0
     @Published var coinsCollected: Int = 0
+    @Published var practiceTokens: Int = 0
+    @Published var practiceGrip = TutorialGrip.empty
     @Published var flow: Int = 0
     @Published var shieldCharges: Int = 0
     @Published var risk: RiftRisk = .stable
@@ -155,7 +157,7 @@ final class GameModel: ObservableObject {
     /// Delayed until the crash hold and field-collapse animation have completed.
     @Published private(set) var isGameOverMenuVisible: Bool = false
     @Published var immersiveSpaceOpen: Bool = false
-    /// True during Normal mode's three-rift recovery/choice event.
+    /// True while the three gates are approaching in Normal or practice.
     @Published var isChoosingPortal: Bool = false {
         didSet { if !isChoosingPortal { stats.junctionFocus = nil } }
     }
@@ -175,14 +177,8 @@ final class GameModel: ObservableObject {
 
     // MARK: - Tutorial overlay (lazy-locked attachment)
 
-    @Published var tutorialOverlayTitle: String = ""
-    @Published var tutorialOverlayBody: String = ""
-    @Published var tutorialOverlayOpacity: Float = 0
-    @Published var tutorialBannerText: String? = nil
-    @Published var tutorialBannerScale: Float = 1
-    @Published var tutorialBannerOpacity: Float = 0
-    @Published var tutorialBannerGlow: Float = 0
-    @Published var tutorialBannerExit: Float = 0
+    @Published var tutorialLesson: TutorialLesson?
+    @Published var tutorialDestination: RiftPortalOption?
     /// After tutorial outro, menu chrome rises into place once.
     @Published var pendingMenuReveal: Bool = false
 
@@ -332,7 +328,7 @@ final class GameModel: ObservableObject {
         prefersRoomDimming = false
         isOffPlayfield = false
         biomeHint = nil
-        clearTutorialOverlay()
+        resetPractice()
         pendingMenuReveal = revealMenu
         if markCompleted {
             hasCompletedTutorial = true
@@ -346,10 +342,9 @@ final class GameModel: ObservableObject {
         if GameMusic.shared.currentCue == TutorialMusic.cue {
             GameMusic.shared.stop()
         }
-        clearTutorialOverlay()
+        resetPractice()
         isPlaying = false
         isGameOver = true
-        isChoosingPortal = false
         prefersRoomDimming = false
         isOffPlayfield = false
         biomeHint = nil
@@ -388,9 +383,13 @@ final class GameModel: ObservableObject {
 
     /// Tokens remain a separate leaderboard counter while also feeding Flow.
     func collectCoin(count: Int = 1) {
-        guard isPlaying, !isTutorialRun else { return }
+        guard isPlaying else { return }
         let tokenValue = stats.modifier == .tokenSurge ? 2 : 1
-        stats.coinsCollected += count * tokenValue
+        if isTutorialRun {
+            stats.practiceTokens += count * tokenValue
+        } else {
+            stats.coinsCollected += count * tokenValue
+        }
         addFlow((stats.modifier == .overdrive ? 8 : 5) * count)
     }
 
@@ -401,19 +400,19 @@ final class GameModel: ObservableObject {
     }
 
     func addFlow(_ amount: Int) {
-        guard isPlaying, !isTutorialRun else { return }
+        guard isPlaying else { return }
         stats.flow = min(100, stats.flow + max(0, amount))
-        stats.highestFlow = max(stats.highestFlow, stats.flow)
+        if !isTutorialRun { stats.highestFlow = max(stats.highestFlow, stats.flow) }
     }
 
     func decayFlow(_ amount: Int = 1) {
-        guard isPlaying, !isTutorialRun else { return }
+        guard isPlaying else { return }
         stats.flow = max(0, stats.flow - max(0, amount))
     }
 
     func registerNearMiss() {
-        guard isPlaying, !isTutorialRun else { return }
-        stats.nearMisses += 1
+        guard isPlaying else { return }
+        if !isTutorialRun { stats.nearMisses += 1 }
         let bonusGain: Int
         if stats.modifier == .closeCall {
             bonusGain = 28
@@ -465,39 +464,19 @@ final class GameModel: ObservableObject {
         isGameOverMenuVisible = true
     }
 
-    func applyTutorialOverlay(
-        title: String,
-        body: String,
-        opacity: Float,
-        banner: TutorialSuccessBanner?
-    ) {
-        if tutorialOverlayTitle != title { tutorialOverlayTitle = title }
-        if tutorialOverlayBody != body { tutorialOverlayBody = body }
-        if tutorialOverlayOpacity != opacity { tutorialOverlayOpacity = opacity }
-        if let banner {
-            if tutorialBannerText != banner.text { tutorialBannerText = banner.text }
-            if tutorialBannerScale != banner.scale { tutorialBannerScale = banner.scale }
-            if tutorialBannerOpacity != banner.opacity { tutorialBannerOpacity = banner.opacity }
-            if tutorialBannerGlow != banner.pulse { tutorialBannerGlow = banner.pulse }
-            if tutorialBannerExit != banner.exit { tutorialBannerExit = banner.exit }
-        } else {
-            if tutorialBannerText != nil { tutorialBannerText = nil }
-            if tutorialBannerOpacity != 0 { tutorialBannerOpacity = 0 }
-            if tutorialBannerGlow != 0 { tutorialBannerGlow = 0 }
-            if tutorialBannerExit != 0 { tutorialBannerExit = 0 }
-            if tutorialBannerScale != 1 { tutorialBannerScale = 1 }
-        }
+    func clearTutorialOverlay() {
+        tutorialLesson = nil
+        tutorialDestination = nil
     }
 
-    func clearTutorialOverlay() {
-        tutorialOverlayTitle = ""
-        tutorialOverlayBody = ""
-        tutorialOverlayOpacity = 0
-        tutorialBannerText = nil
-        tutorialBannerScale = 1
-        tutorialBannerOpacity = 0
-        tutorialBannerGlow = 0
-        tutorialBannerExit = 0
+    private func resetPractice() {
+        clearTutorialOverlay()
+        isChoosingPortal = false
+        configureStage(risk: .stable, modifier: nil)
+        stats.practiceTokens = 0
+        stats.practiceGrip = .empty
+        stats.flow = 0
+        stats.shieldsBroken = 0
     }
 
     private func beginPlayback(tutorial: Bool) {
@@ -528,10 +507,9 @@ final class GameModel: ObservableObject {
         lastPersonalBestUpdate = nil
         pendingMenuReveal = false
         clearTutorialOverlay()
-        // Seed coaching opacity immediately so Skip isn't hidden for a frame on auto-start.
-        if tutorial {
-            tutorialOverlayOpacity = 1
-        }
+        stats.practiceTokens = 0
+        stats.practiceGrip = .empty
+        if tutorial { tutorialLesson = .reach }
         runID += 1
     }
 

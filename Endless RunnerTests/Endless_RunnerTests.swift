@@ -170,65 +170,131 @@ final class Endless_RunnerTests: XCTestCase {
         )
     }
 
-    func testTutorialScriptSectionOrderAndTimestamps() {
+    func testTutorialOffersEveryPowerAndAllowsFullGatePassage() {
         let sections = TutorialCatalog.sections
-        XCTAssertEqual(sections.map(\.id), [
-            .basics, .ducking, .movingWalls, .phantomWalls,
-            .crystalCave, .jumping, .overdrive, .outro
-        ])
-        XCTAssertEqual(sections[0].environment, .emberRun)
-        XCTAssertEqual(sections[1].environment, .lowCrawl)
-        XCTAssertEqual(sections[2].environment, .stormPass)
-        XCTAssertEqual(sections[3].environment, .ghostGlass)
-        XCTAssertEqual(sections[4].environment, .crystalCave)
-        XCTAssertEqual(sections[5].environment, .summitStep)
-        XCTAssertEqual(sections[6].environment, .emberRun)
-        XCTAssertGreaterThan(sections[6].speedMultiplier, 1.2)
-        XCTAssertTrue(sections[6].hidesOverlay)
-        XCTAssertTrue(sections[7].isOutro)
-
-        XCTAssertEqual(TutorialCatalog.section(at: 0).id, .basics)
-        XCTAssertEqual(TutorialCatalog.section(at: 26).id, .ducking)
-        XCTAssertEqual(TutorialCatalog.section(at: 42).id, .movingWalls)
-        XCTAssertEqual(TutorialCatalog.section(at: 71).id, .phantomWalls)
-        XCTAssertEqual(TutorialCatalog.section(at: 93).id, .crystalCave)
-        XCTAssertEqual(TutorialCatalog.section(at: 120).id, .jumping)
-        XCTAssertEqual(TutorialCatalog.section(at: 144).id, .overdrive)
-        XCTAssertEqual(TutorialCatalog.section(at: 171).id, .outro)
+        XCTAssertEqual(sections.first?.start, 0)
+        XCTAssertEqual(sections.last?.start, TutorialMusic.silenceAt)
+        XCTAssertEqual(sections.last?.lesson, .finish)
         XCTAssertEqual(TutorialMusic.cue, "tutorial")
+        XCTAssertEqual(sections.map(\.start), sections.map(\.start).sorted())
+
+        var powers: [RiftModifier] = []
+        for crossing in TutorialCrossing.allCases {
+            let options = crossing.options
+            XCTAssertEqual(options.count, 3)
+            XCTAssertEqual(Set(options.map(\.environment)).count, 3)
+            XCTAssertEqual(Set(options.map(\.risk)), Set(RiftRisk.allCases))
+            for option in options {
+                XCTAssertTrue(RiftJunctionRules.modifierPool(for: option.environment).contains(option.modifier))
+                if let power = option.modifier {
+                    powers.append(power)
+                    XCTAssertNotNil(UIImage(named: "Tutorial_\(power.junctionAsset)"))
+                }
+            }
+            guard let index = sections.firstIndex(where: { $0.lesson == .crossing(crossing) }),
+                  index > 0, index + 1 < sections.count else {
+                XCTFail("Missing portal lesson")
+                return
+            }
+            XCTAssertEqual(sections[index - 1].lesson, .powerups(crossing))
+            XCTAssertEqual(sections[index + 1].lesson, .trial(crossing))
+            XCTAssertGreaterThanOrEqual(sections[index + 1].start - sections[index].start,
+                                        JunctionMotion.commit + RiftJunctionRules.crossingSeconds)
+        }
+        XCTAssertEqual(powers.map(\.rawValue).sorted(), RiftModifier.allCases.map(\.rawValue).sorted())
     }
 
-    func testTutorialDirectorAdvancesAndFinishes() {
+    func testTutorialDirectorRunsOnceAndReplaysFromTheFirstToken() {
         let director = TutorialDirector()
         director.begin()
-        XCTAssertEqual(director.currentSection.id, .basics)
+        var lessons = [director.currentLesson]
+        var rows: [TutorialLesson: [TutorialBeat]] = [:]
+        for _ in 0..<704 {
+            let frame = director.update(deltaTime: 0.25)
+            if frame.didEnterSection { lessons.append(frame.lesson) }
+            if let beat = frame.beat { rows[frame.lesson, default: []].append(beat) }
+            XCTAssertEqual(frame.shouldFinish, director.elapsed == TutorialCatalog.finishAt)
+        }
+        XCTAssertEqual(lessons, TutorialCatalog.sections.map(\.lesson))
+        XCTAssertEqual(rows[.reach], [.token, .token, .token])
+        XCTAssertEqual(rows[.crystals], [.blue, .red, .blue])
+        XCTAssertEqual(rows[.merge], [.red, .blue, .red])
+        for crossing in TutorialCrossing.allCases {
+            XCTAssertNil(rows[.powerups(crossing)])
+            XCTAssertNil(rows[.crossing(crossing)])
+            XCTAssertGreaterThan(rows[.trial(crossing)]?.count ?? 0, 2)
+        }
+        XCTAssertFalse(director.isActive)
+        XCTAssertFalse(director.update(deltaTime: 1).shouldFinish)
+        director.begin()
+        XCTAssertEqual(director.currentLesson, .reach)
+        XCTAssertNil(director.update(deltaTime: 0).beat)
+        XCTAssertEqual(director.update(deltaTime: 0.5).beat, .token)
+    }
 
-        var frame = director.update(deltaTime: 26)
-        XCTAssertTrue(frame.didEnterSection)
-        XCTAssertEqual(frame.section.id, .ducking)
+    func testTutorialGripCoachesTheHeldColors() {
+        let grip = TutorialGrip.empty
+        XCTAssertEqual(grip.updating(left: nil, right: nil), .empty)
+        XCTAssertEqual(grip.updating(left: .red, right: nil), .missingBlue)
+        XCTAssertEqual(grip.updating(left: nil, right: .blue), .missingRed)
+        XCTAssertEqual(grip.updating(left: .blue, right: .blue), .duplicate)
+        XCTAssertEqual(grip.updating(left: .red, right: .blue), .ready)
+        XCTAssertEqual(TutorialGrip.fused.updating(left: nil, right: nil), .fused)
+        XCTAssertEqual(TutorialGrip.fused.updating(left: .blue, right: nil), .missingRed)
+    }
 
-        _ = director.update(deltaTime: 145) // past silence
-        frame = director.update(deltaTime: 0.05)
-        XCTAssertEqual(frame.section.id, .outro)
-        XCTAssertNotNil(frame.successBanner)
-        XCTAssertEqual(frame.successBanner?.text, "TEST RUN SUCCEEDED")
-        XCTAssertFalse(frame.shouldFinish)
-
-        // Appear + hold + exit is ~5.3s — step through it.
-        var finished = false
-        var sawFullAppear = false
-        for _ in 0..<80 {
-            let step = director.update(deltaTime: 0.1)
-            if let banner = step.successBanner, banner.appear > 0.95, banner.exit < 0.05 {
-                sawFullAppear = true
+    func testTutorialTrialDensityFollowsRiskAndStopsOffTrack() {
+        var counts: [Int] = []
+        for risk in [RiftRisk.stable, .charged, .unstable] {
+            let director = TutorialDirector()
+            director.begin()
+            let trial = director.update(deltaTime: 83, risk: risk)
+            XCTAssertEqual(trial.lesson, .trial(.first))
+            var count = 0
+            for _ in 0..<72 {
+                if director.update(deltaTime: 0.25, risk: risk).beat != nil { count += 1 }
+                XCTAssertNil(director.update(deltaTime: 0, risk: risk).beat)
             }
-            if step.shouldFinish {
-                finished = true
-                break
+            XCTAssertEqual(director.elapsed, 101)
+            counts.append(count)
+        }
+        XCTAssertLessThan(counts[0], counts[1])
+        XCTAssertLessThan(counts[1], counts[2])
+    }
+
+    func testTutorialRouteChoicesStayInPractice() {
+        let model = makeIsolatedGameModel()
+        let environments = EnvironmentDirector()
+        for first in TutorialCrossing.first.options {
+            for second in TutorialCrossing.second.options {
+                model.startTutorial()
+                environments.beginRun(mode: .tutorial)
+                for gate in [first, second] {
+                    environments.revealDestinationPalette(gate.environment)
+                    XCTAssertEqual(environments.currentID, gate.environment)
+                    XCTAssertFalse(environments.update(deltaTime: 60).requestsJunction)
+                    model.configureStage(risk: gate.risk, modifier: gate.modifier)
+                    XCTAssertEqual(model.stats.modifier, gate.modifier)
+                    XCTAssertEqual(model.absorbHitIfPossible(), gate.modifier == .aegis)
+                    XCTAssertFalse(model.absorbHitIfPossible())
+                    let previous = model.stats.practiceTokens
+                    model.collectCoin()
+                    XCTAssertEqual(model.stats.practiceTokens - previous, gate.modifier == .tokenSurge ? 2 : 1)
+                    model.registerNearMiss()
+                    model.creditMedal(gate.environment)
+                    model.recordPortalCrossing()
+                    XCTAssertEqual(model.stats.medals.count(gate.environment), 0)
+                    XCTAssertEqual(model.stats.portalsCrossed, 0)
+                    XCTAssertEqual(model.score, 0)
+                    XCTAssertEqual(model.coinsCollected, 0)
+                }
+                model.finishTutorial()
+                XCTAssertNil(model.stats.modifier)
+                XCTAssertEqual(model.stats.practiceTokens, 0)
+                XCTAssertEqual(model.stats.flow, 0)
+                XCTAssertNil(model.lastRunReport)
             }
         }
-        XCTAssertTrue(sawFullAppear)
-        XCTAssertTrue(finished)
     }
 
     func testTutorialFinishRequestsMenuRevealWithoutCuttingMusicCue() {
@@ -245,7 +311,7 @@ final class Endless_RunnerTests: XCTestCase {
         model.startTutorial()
         model.finishTutorial(markCompleted: true, revealMenu: true)
         XCTAssertTrue(model.pendingMenuReveal)
-        XCTAssertEqual(TutorialCatalog.sections.last?.title, "TEST RUN SUCCEEDED")
+        XCTAssertNil(model.tutorialLesson)
     }
 
     func testLazyLockHoldsWithinThresholdThenFollows() {
@@ -301,9 +367,16 @@ final class Endless_RunnerTests: XCTestCase {
             tutorialCompletedKey: suite
         )
         model.startTutorial()
-        XCTAssertEqual(model.tutorialOverlayOpacity, 1, accuracy: 0.001)
+        XCTAssertEqual(model.tutorialLesson, .reach)
+        model.isChoosingPortal = true
+        model.stats.junctionFocus = TutorialCrossing.first.options[1]
+        model.configureStage(risk: .stable, modifier: .aegis)
 
         model.skipTutorial()
+        XCTAssertFalse(model.isChoosingPortal)
+        XCTAssertNil(model.stats.junctionFocus)
+        XCTAssertNil(model.tutorialLesson)
+        XCTAssertEqual(model.stats.shieldCharges, 0)
         XCTAssertFalse(model.isPlaying)
         XCTAssertTrue(model.isGameOver)
         XCTAssertTrue(model.isTutorialRun)
@@ -726,7 +799,7 @@ final class Endless_RunnerTests: XCTestCase {
         XCTAssertFalse(waitingFrame.didEnterEnvironment)
         XCTAssertTrue(director.isAwaitingNormalChoice)
         XCTAssertEqual(director.currentID, .emberRun)
-        director.revealNormalDestinationPalette(.crystalCave)
+        director.revealDestinationPalette(.crystalCave)
         XCTAssertEqual(director.currentID, .emberRun)
         XCTAssertEqual(
             director.displayedPalette,

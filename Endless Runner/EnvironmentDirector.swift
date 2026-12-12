@@ -149,8 +149,12 @@ final class EnvironmentDirector {
     }
 
     /// Reveals the destination colors while the committed portal obscures the view.
-    func revealNormalDestinationPalette(_ id: EnvironmentID) {
-        guard case .normal = playMode, isAwaitingNormalChoice else { return }
+    func revealDestinationPalette(_ id: EnvironmentID) {
+        if playMode == .tutorial {
+            forceEnvironment(id, telegraph: false)
+        } else {
+            guard playMode == .normal, isAwaitingNormalChoice else { return }
+        }
         let palette = EnvironmentCatalog.profile(for: id).palette
         displayedPalette = palette
         targetPalette = palette

@@ -35,9 +35,7 @@ struct ImmersiveView: View {
     }
 
     private var showTutorialOverlay: Bool {
-        gameModel.isTutorialRun
-            || gameModel.tutorialOverlayOpacity > 0.02
-            || gameModel.tutorialBannerOpacity > 0.02
+        gameModel.isTutorialRun && gameModel.tutorialLesson != nil && !gameModel.isChoosingPortal
     }
 
     var body: some View {
@@ -72,6 +70,7 @@ struct ImmersiveView: View {
             Attachment(id: ImmersiveAttachmentID.tutorialOverlay.rawValue) {
                 TutorialOverlayView()
                     .environmentObject(gameModel)
+                    .environmentObject(gameModel.stats)
                     .opacity(showTutorialOverlay ? 1 : 0)
                     .allowsHitTesting(false)
             }

@@ -21,18 +21,20 @@ The original stereo cues for Lattice Forge (46.834 s) and Gyre Gate (49.040 s) f
 |------------|------------------|--------------------------------------------|
 | Tutorial   | **`tutorial.m4a`** | Single continuous track (~2:51). Required. |
 
-Section timestamps (hard-coded in `TutorialScript.swift`):
+The director uses the same scaled run clock as the practice gates. The master continues
+through both choices. Normal mode still has a silent junction between tracks.
 
-| Time        | Section            |
-|-------------|--------------------|
-| 0:00–0:26   | The Basics         |
-| 0:26–0:42   | Ducking Protocol   |
-| 0:42–1:11   | Moving Walls       |
-| 1:11–1:33   | Phantom Walls      |
-| 1:33–2:00   | Crystal Cave       |
-| 2:00–2:24   | Jumping Mechanic   |
-| 2:24–2:51   | System Overdrive   |
-| 2:51        | Dead silence baked into the file (app does not cut playback) |
+| Time | Lesson |
+|------|--------|
+| 0:00–0:26 | Catch tokens, dodge walls and build Flow |
+| 0:26–0:56 | Duck in Low Crawl, then rise in Summit Step |
+| 0:56–1:12 | Read a portal and preview Token Surge, Aegis and Magnet |
+| 1:12–1:41 | Choose a lane, then try the selected biome and power-up |
+| 1:41–2:00 | Catch and merge alternating halves in Crystal Cave |
+| 2:00–2:09 | Preview Close Call, Overdrive and Bonus Bank |
+| 2:09–2:36 | Choose a second portal and play its challenge |
+| 2:36–2:51 | Pick a run mode and learn where to practice |
+| 2:51–2:56 | Practice summary over the baked-in silence, then menu reveal |
 
 Supported extensions (first match wins): `.m4a`, `.mp3`, `.wav`, `.caf`, `.aiff`.
 

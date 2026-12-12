@@ -750,9 +750,6 @@ final class GameWorld {
     private var activeSpawnProfile: EnvironmentProfile = EnvironmentCatalog.profile(for: .emberRun)
     private var lazyLockPose: LazyLockPose?
     private var tutorialHitCooldown: Float = 0
-    private var tutorialSpeedMultiplier: Float = 1
-    private var tutorialPortalPulse: Float = 0
-    private var tutorialSpawningEnabled = true
     private var biomeHintRemaining: Float = 0
     /// nil = settled at rest poses; otherwise seconds into the post-tutorial menu rise.
     private var menuRevealElapsed: Float?
@@ -776,7 +773,6 @@ final class GameWorld {
     private var leftFoundryBasisWorld: HandPose.ForceBasis?
     private var rightFoundryBasisWorld: HandPose.ForceBasis?
 
-    private var speed: Float = GameWorld.runSpeed
     /// 1 while the player is on the play volume; eases to 0 when they step off.
     private var streamFlow = StreamFlow()
     /// First obstacle spawns on the opening tick of a run.
@@ -1048,11 +1044,18 @@ final class GameWorld {
         }
     }
 
+    private var restingHUDPosition: SIMD3<Float> {
+        if junction != nil { return GameWorld.choiceHUDPosition }
+        // Keep the practice readout and Skip above the closer coaching attachment.
+        if gameModel?.isTutorialRun == true { return SIMD3(0, 2.74, -2.7) }
+        return GameWorld.hudPosition
+    }
+
     private func ensureHUDAnchor() {
         hudAnchor.name = "playHUD"
         // Don't stomp an in-flight post-tutorial reveal pose.
         if menuRevealElapsed == nil {
-            hudAnchor.position = junction == nil ? GameWorld.hudPosition : GameWorld.choiceHUDPosition
+            hudAnchor.position = restingHUDPosition
             hudAnchor.scale = SIMD3(repeating: 1)
         }
         if hudAnchor.parent !== root {
@@ -1244,31 +1247,14 @@ final class GameWorld {
         applyPalette(environmentDirector.displayedPalette, telegraph: 0)
         layoutPortal()
         tutorialHitCooldown = 0
-        tutorialSpeedMultiplier = 1
-        tutorialPortalPulse = 0
-        tutorialSpawningEnabled = true
         lazyLockPose = nil
         streamFlow.reset()
         GameMusic.shared.resetPlaybackFlow()
         if mode == .tutorial {
             tutorialDirector.begin()
-            let first = tutorialDirector.currentSection
-            tutorialSpeedMultiplier = first.speedMultiplier
-            if let environment = first.environment {
-                environmentDirector.forceEnvironment(environment, telegraph: false)
-                activeSpawnProfile = environmentDirector.currentProfile
-            }
             GameMusic.shared.prepare()
             _ = GameMusic.shared.playFromStart(TutorialMusic.cue, loop: false)
-            gameModel?.applyTutorialOverlay(
-                title: first.title,
-                body: first.body,
-                opacity: 1,
-                banner: nil
-            )
             setTutorialOverlayVisible(true)
-            // Brief empty beat so the first wall isn't on top of the player.
-            distanceUntilSpawn = 1.6
         } else {
             tutorialDirector.stop()
             gameModel?.clearTutorialOverlay()
@@ -1276,7 +1262,6 @@ final class GameWorld {
             distanceUntilSpawn = 0
             GameMusic.shared.prepare()
         }
-        speed = GameWorld.runSpeed * tutorialSpeedMultiplier
         distanceAccumulator = 0
         flowDecayAccumulator = 0
         junctionQueued = false
@@ -1288,23 +1273,23 @@ final class GameWorld {
         GameSFX.shared.prepare()
     }
 
-    // MARK: - Normal-mode physical junctions
+    // MARK: - Physical junctions
 
-    private func beginJunction() {
-        guard junction == nil, junctionQueued else { return }
+    private func beginJunction(practice: TutorialCrossing? = nil) {
+        guard junction == nil else { return }
         junctionQueued = false
         dropHeldHalves()
         resetWind()
-        // The recovery window is intentionally silent. The next biome track starts
-        // only after the player has physically passed through the chosen gate.
-        GameMusic.shared.stop()
 
         let options: [RiftPortalOption]
-        var rng = SystemRandomNumberGenerator()
-        options = RiftJunctionRules.makeOptions(
-            excluding: environmentDirector.currentID,
-            rng: &rng
-        )
+        if let practice {
+            options = practice.options
+        } else {
+            // Normal has a silent recovery. Practice keeps the master track running.
+            GameMusic.shared.stop()
+            var rng = SystemRandomNumberGenerator()
+            options = RiftJunctionRules.makeOptions(excluding: environmentDirector.currentID, rng: &rng)
+        }
 
         let junctionRoot = Entity()
         junctionRoot.name = "riftJunction"
@@ -1356,7 +1341,10 @@ final class GameWorld {
         let align = 1 - JunctionMotion.ramp(distance, 0.65, 2.15)
         let crossing = min(1, max(0, (junction.elapsed - commitTime) / RiftJunctionRules.crossingSeconds))
         let peel = JunctionMotion.ramp(crossing, 0, 0.55)
-        let preview: RiftPortalOption? = approaching && distance > 2.5 ? option : nil
+        // Short rooms reach the usual fade distance early. Keep the lesson
+        // readable until the player's lane locks, regardless of room depth.
+        let showPreview = approaching && (gameModel.isTutorialRun || distance > 2.5)
+        let preview = showPreview ? option : nil
         if gameModel.stats.junctionFocus != preview { gameModel.stats.junctionFocus = preview }
 
         if junction.hovered != focus {
@@ -1414,7 +1402,7 @@ final class GameWorld {
         junction.passage.sample(crossing, eye: head, reduced: reduced)
         // Swap once while the live destination fills the opening. Leave its centre clear.
         if !junction.didSwapDestinationVisuals && crossing >= 0.16 {
-            environmentDirector.revealNormalDestinationPalette(option.environment)
+            environmentDirector.revealDestinationPalette(option.environment)
             junction.didSwapDestinationVisuals = true
             applyPalette(palette, telegraph: 0)
         }
@@ -1423,9 +1411,13 @@ final class GameWorld {
         self.junction = nil
         junctionMotions.removeAll()
         portalRoot.scale = SIMD3(repeating: 1)
-        hudAnchor.position = GameWorld.hudPosition
+        hudAnchor.position = restingHUDPosition
         gameModel.isChoosingPortal = false
-        environmentDirector.chooseNormalEnvironment(option.environment)
+        if gameModel.isTutorialRun {
+            gameModel.tutorialDestination = option
+        } else {
+            environmentDirector.chooseNormalEnvironment(option.environment)
+        }
         activeSpawnProfile = environmentDirector.currentProfile
         updateBiomeHint()
         gameModel.configureStage(risk: option.risk, modifier: option.modifier)
@@ -1437,7 +1429,7 @@ final class GameWorld {
         }
         applyPalette(environmentDirector.displayedPalette, telegraph: 0)
         distanceUntilSpawn = 2.2
-        GameMusic.shared.resetPlaybackFlow()
+        if !gameModel.isTutorialRun { GameMusic.shared.resetPlaybackFlow() }
     }
 
     /// Re-snap the track to the current headset pose (use after the user recenters their origin).
@@ -2003,9 +1995,9 @@ final class GameWorld {
             if tutorialDirector.isActive {
                 // Interrupted exit (skip / dismiss). Natural finish already stopped the director.
                 tutorialDirector.stop()
-                tutorialPortalPulse = 0
-                tutorialSpeedMultiplier = 1
-                tutorialSpawningEnabled = true
+                clearJunction()
+                dropHeldHalves()
+                resetWind()
                 lazyLockPose = nil
                 setTutorialOverlayVisible(false)
                 gameModel.clearTutorialOverlay()
@@ -2069,15 +2061,14 @@ final class GameWorld {
                 timeUntilWind = nextFloat(in: 1.2...2.5)
             }
         }
-        let telegraph = max(frame.telegraphStrength, tutorialPortalPulse)
-        applyPalette(frame.displayedPalette, telegraph: telegraph)
+        applyPalette(frame.displayedPalette, telegraph: frame.telegraphStrength)
         if biomeHintRemaining > 0 {
             biomeHintRemaining = max(0, biomeHintRemaining - simDt)
             if biomeHintRemaining == 0 { gameModel.biomeHint = nil }
         }
 
         if junction != nil {
-            updateJunction(deltaTime: dt, head: playfieldHeadPosition(), gameModel: gameModel)
+            updateJunction(deltaTime: gameModel.isTutorialRun ? simDt : dt, head: playfieldHeadPosition(), gameModel: gameModel)
             return
         }
 
@@ -2085,9 +2076,7 @@ final class GameWorld {
             tutorialHitCooldown = max(0, tutorialHitCooldown - simDt)
         }
 
-        // Never ramp with elapsed time or chosen risk. Tutorial may temporarily slow it.
-        let travel = speed * simDt
-        speed = GameWorld.runSpeed * tutorialSpeedMultiplier
+        let travel = GameWorld.runSpeed * simDt
 
         distanceAccumulator += travel
         if distanceAccumulator >= 1 {
@@ -2114,9 +2103,13 @@ final class GameWorld {
             tryGrabHalves()
         }
         updateHeldHalves(deltaTime: dt)
+        if gameModel.isTutorialRun, activeSpawnProfile.twist == .crystalHalves {
+            let grip = gameModel.stats.practiceGrip.updating(left: heldLeft?.type, right: heldRight?.type)
+            if gameModel.stats.practiceGrip != grip { gameModel.stats.practiceGrip = grip }
+        }
 
         distanceUntilSpawn -= travel
-        if !junctionQueued, tutorialSpawningEnabled, motion > StreamFlow.stopThreshold, distanceUntilSpawn <= 0 {
+        if !gameModel.isTutorialRun, !junctionQueued, motion > StreamFlow.stopThreshold, distanceUntilSpawn <= 0 {
             patternSpawnZOffset = 0
             spawnNextPattern()
             // Preserve spacing to the following beat when this one was pushed deeper.
@@ -2135,54 +2128,79 @@ final class GameWorld {
     }
 
     private func tickTutorial(gameModel: GameModel, deltaTime: Float) {
-        let frame = tutorialDirector.update(deltaTime: deltaTime)
-        updateLazyLockedTutorialOverlay(deltaTime: deltaTime)
-        setTutorialOverlayVisible(true)
+        let frame = tutorialDirector.update(deltaTime: deltaTime, risk: gameModel.stats.risk)
+        if frame.shouldFinish {
+            // The track has already reached its baked-in silence.
+            setTutorialOverlayVisible(false)
+            gameModel.finishTutorial(markCompleted: true, revealMenu: true)
+            return
+        }
 
         if frame.didEnterSection {
-            tutorialSpeedMultiplier = max(0.01, frame.section.speedMultiplier)
-            speed = GameWorld.runSpeed * tutorialSpeedMultiplier
-            if let environment = frame.section.environment {
-                environmentDirector.forceEnvironment(environment, telegraph: true)
+            gameModel.tutorialLesson = frame.lesson
+            if let environment = frame.lesson.environment {
+                environmentDirector.forceEnvironment(environment)
                 activeSpawnProfile = environmentDirector.currentProfile
-                dropHeldHalves()
-                if activeSpawnProfile.twist == .windShove {
-                    timeUntilWind = nextFloat(in: 0.8...1.6)
-                } else {
-                    resetWind()
-                }
-                applyPalette(environmentDirector.displayedPalette, telegraph: 1)
-                // Breathing room between teaching verbs.
-                distanceUntilSpawn = max(distanceUntilSpawn, 2.2)
             }
-            if frame.section.isOutro {
-                tutorialSpawningEnabled = false
+            switch frame.lesson {
+            case .crossing(let crossing):
+                clearDynamicContent()
+                beginJunction(practice: crossing)
+            case .duck, .rise, .readGates, .crystals, .powerups(.second), .practice:
+                // Never carry a hazard, held half or stage power into a briefing.
                 clearDynamicContent()
                 dropHeldHalves()
                 resetWind()
-            }
-            if frame.section.portalOverdrive {
-                // Kick a visible surge as coaching UI dissolves.
-                distanceUntilSpawn = min(distanceUntilSpawn, 0.8)
+                gameModel.configureStage(risk: .stable, modifier: nil)
+                gameModel.tutorialDestination = nil
+            default:
+                break
             }
         }
 
-        tutorialPortalPulse = frame.portalPulse
-        gameModel.applyTutorialOverlay(
-            title: frame.section.title,
-            body: frame.section.body,
-            opacity: frame.overlayOpacity,
-            banner: frame.successBanner
-        )
+        updateLazyLockedTutorialOverlay(deltaTime: deltaTime)
+        if let beat = frame.beat {
+            patternSpawnZOffset = 0
+            spawnTutorialBeat(beat)
+        }
+    }
 
-        if frame.shouldFinish {
-            // Leave the master track alone — it already hard-cuts to silence in-file.
-            tutorialDirector.stop()
-            tutorialPortalPulse = 0
-            tutorialSpeedMultiplier = 1
-            tutorialSpawningEnabled = true
-            setTutorialOverlayVisible(false)
-            gameModel.finishTutorial(markCompleted: true, revealMenu: true)
+    private func spawnTutorialBeat(_ beat: TutorialBeat) {
+        switch beat {
+        case .token:
+            spawnCoin(in: .center)
+        case .leftGap, .rightGap:
+            spawnWall(blocking: [.center], kind: .standard, profile: activeSpawnProfile)
+            spawnCoin(in: beat == .leftGap ? .left : .right)
+        case .duck:
+            spawnDuckWall()
+            spawnCoin(in: .center, underCeiling: true)
+        case .rise:
+            spawnJumpWall()
+        case .blue, .red:
+            // Staggered, opposite colours always within reach from centre.
+            spawnHalfCrystal(in: .center, practiceType: beat == .blue ? .blue : .red)
+        case .trial(let row):
+            let side: Lane = row.isMultiple(of: 2) ? .left : .right
+            switch activeSpawnProfile.twist {
+            case .baseline, .ghostWalls:
+                let kind: WallKind = activeSpawnProfile.twist == .ghostWalls && row.isMultiple(of: 2)
+                    ? .ghost : .standard
+                let centerOpen = row % 3 == 1
+                spawnWall(blocking: centerOpen ? [.left, .right] : [.center],
+                          kind: kind, profile: activeSpawnProfile)
+                spawnReward(in: centerOpen ? .center : side)
+            case .windShove:
+                spawnStormPattern(profile: activeSpawnProfile)
+            case .lowCrawl, .summitStep:
+                if row.isMultiple(of: 2) {
+                    spawnTutorialBeat(activeSpawnProfile.twist == .lowCrawl ? .duck : .rise)
+                } else {
+                    spawnCoin(in: .center)
+                }
+            default:
+                spawnNextPattern()
+            }
         }
     }
 
@@ -2212,11 +2230,7 @@ final class GameWorld {
         let rise = GameWorld.menuRevealRise * (1 - p)
         let scaleFactor = max(0.04, p)
 
-        hudAnchor.position = SIMD3(
-            GameWorld.hudPosition.x,
-            GameWorld.hudPosition.y - rise,
-            GameWorld.hudPosition.z
-        )
+        hudAnchor.position = restingHUDPosition - SIMD3(0, rise, 0)
         // Attachment scale is applied on the child; nudge the anchor for the grow.
         hudAnchor.scale = SIMD3(repeating: scaleFactor)
 
@@ -3152,7 +3166,7 @@ final class GameWorld {
         spawnWall(blocking: blocking, kind: .standard, profile: profile)
 
         let safeLanes = Lane.allCases.filter { !blocking.contains($0) }
-        if let coinLane = nextElement(safeLanes), nextUnitFloat() < collectibleChance {
+        if let coinLane = nextElement(safeLanes), gameModel?.isTutorialRun == true || nextUnitFloat() < collectibleChance {
             spawnReward(in: coinLane)
         }
     }
@@ -3848,9 +3862,11 @@ final class GameWorld {
         )
     }
 
-    private func spawnHalfCrystal(in lane: Lane) {
+    private func spawnHalfCrystal(in lane: Lane, practiceType: CrystalHalfType? = nil) {
         let roll: (type: CrystalHalfType, charged: Bool)
-        if var rng = gameplayRNG {
+        if let practiceType {
+            roll = (practiceType, false)
+        } else if var rng = gameplayRNG {
             roll = CrystalCombine.makeHalf(rng: &rng)
             gameplayRNG = rng
         } else {
@@ -3862,11 +3878,12 @@ final class GameWorld {
         let entity = BiomeAssetCatalog.crystal(type: roll.type, charged: roll.charged,
                                                radius: radius, seed: visualSeed)
         let outward: Float = lane == .center ? 0 : (lane.x > 0 ? GameWorld.coinOutwardOffset : -GameWorld.coinOutwardOffset)
+        let reach: Float = practiceType == nil ? lane.x + outward : (roll.type == .blue ? -0.22 : 0.22)
         let streamZ = patternStreamSpawnZ
         entity.name = roll.charged ? "halfCrystalCharged" : "halfCrystal"
         attachPickupToPortalStream(
             entity,
-            playfieldX: lane.x + outward + windCurrentX,
+            playfieldX: reach + windCurrentX,
             playfieldY: GameWorld.coinHeight,
             playfieldZ: streamZ
         )
@@ -3964,6 +3981,7 @@ final class GameWorld {
             right.entity.removeFromParent()
             heldLeft = nil
             heldRight = nil
+            if gameModel?.isTutorialRun == true { gameModel?.stats.practiceGrip = .fused }
             gameModel?.creditMedal(.crystalCave)
             visualFX.spawnCrystalMerge(at: (leftPos + rightPos) * 0.5)
             GameSFX.shared.playCoinCollect()
@@ -4178,17 +4196,15 @@ final class GameWorld {
                 // Quick squash so the hit reads before game-over UI.
                 wall.entity.scale = SIMD3(1.08, 0.92, 1.15)
                 dropHeldHalves()
-                if gameModel.isTutorialRun {
-                    // Soft fail — flash + SFX, keep the calibration run going.
-                    GameSFX.shared.playWallHit()
-                    tutorialHitCooldown = 0.45
-                    return
-                }
                 if gameModel.absorbHitIfPossible() {
                     GameSFX.shared.playShieldBreak()
                     return
                 }
                 GameSFX.shared.playWallHit()
+                if gameModel.isTutorialRun {
+                    tutorialHitCooldown = 0.45
+                    return
+                }
                 gameModel.endRun(finish: .contact(with: wall.kind), biome: wall.sourceBiome)
                 return
             }

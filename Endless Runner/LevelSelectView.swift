@@ -174,8 +174,9 @@ struct LevelSelectView: View {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 16) {
                         ForEach(RiftModifier.allCases, id: \.rawValue) { modifier in
                             HStack(alignment: .top, spacing: 10) {
-                                RiftModifierIcon(modifier: modifier, accent: gold, size: 18)
-                                    .frame(width: 24, height: 22)
+                                Image("Tutorial_\(modifier.junctionAsset)")
+                                    .resizable().scaledToFit().frame(width: 32, height: 32)
+                                    .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(modifier.displayName)
                                         .font(.system(size: 14, weight: .semibold))
@@ -346,7 +347,7 @@ struct LevelSelectView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Your first crossing")
                         .font(.system(size: 16, weight: .semibold))
-                    Text("Learn to dodge, collect, and move through the rifts.")
+                    Text("Try two portal choices and learn all six power-ups in three minutes.")
                         .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                 }
@@ -384,7 +385,7 @@ struct LevelSelectView: View {
             // RealityView attachments cannot present confirmation dialogs.
             if showReplayConfirm {
                 HStack {
-                    Text("Replay the guided tutorial?")
+                    Text("Replay the three-minute tutorial? Try a different lane at each crossing.")
                         .font(.system(size: 14))
                     Spacer()
                     Button("Cancel") { showReplayConfirm = false }
