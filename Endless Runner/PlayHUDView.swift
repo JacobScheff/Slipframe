@@ -88,6 +88,30 @@ struct PlayHUDView: View {
         .accessibilityElement(children: .combine)
     }
 
+    private func medalProgress(_ id: EnvironmentID) -> some View {
+        let goal = id.medalGoal
+        let count = stats.medals.count(id)
+        let rank = goal.rank(at: count)
+        let target = goal.next(at: count)
+        let previous = gameModel.medalBests[id] ?? 0
+        let newRank = rank > goal.rank(at: previous)
+        return HStack(spacing: 8) {
+            MedalArt(biome: id, rank: rank, size: 28)
+            Text(id.displayName).fontWeight(.semibold)
+            Spacer(minLength: 0)
+            if newRank {
+                Image(systemName: "medal.fill").foregroundStyle(gold)
+                    .accessibilityLabel("New medal")
+            }
+            Text(goal.activity).foregroundStyle(.secondary)
+            Text(target.map { "\(count) / \($0)" } ?? "\(count) · Gold")
+                .fontWeight(.semibold).monospacedDigit()
+                .foregroundStyle(rank > 0 ? gold : neon)
+        }
+        .font(.system(size: 13))
+        .accessibilityElement(children: .combine)
+    }
+
     private var runReadout: some View {
         VStack(spacing: 16) {
             if gameModel.isGameOver {
@@ -113,6 +137,7 @@ struct PlayHUDView: View {
             }
 
             if !gameModel.isGameOver {
+                if let id = stats.medals.active { medalProgress(id) }
                 if let biomeHint = gameModel.biomeHint {
                     Text(biomeHint)
                         .font(.system(size: 12, weight: .medium))
@@ -121,7 +146,7 @@ struct PlayHUDView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 10) {
-                    Text("SCORE BONUS")
+                    Text("FLOW")
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .tracking(1.1)
                         .foregroundStyle(neon)
@@ -144,9 +169,13 @@ struct PlayHUDView: View {
                         .font(.system(size: 12, weight: .bold, design: .monospaced))
                         .foregroundStyle(.secondary)
                         .frame(width: 48, alignment: .trailing)
+                    Text("\(stats.liveMultiplier.formatted(.number.precision(.fractionLength(1...2))))× score")
+                        .font(.system(size: 13, weight: .semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(neon)
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Score bonus \(stats.flow) percent")
+                .accessibilityLabel("Flow bonus \(stats.flow) percent. Total score multiplier \(stats.liveMultiplier.formatted(.number.precision(.fractionLength(1...2))))")
             }
 
             if let modifier = stats.modifier, !gameModel.isGameOver {
@@ -226,7 +255,7 @@ struct PlayHUDView: View {
         if modifier == .aegis, stats.shieldCharges == 0 {
             return "Shield spent"
         }
-        return modifier.effectDescription
+        return modifier.choiceEffect
     }
 
     private var centerHUDOpacity: Double {

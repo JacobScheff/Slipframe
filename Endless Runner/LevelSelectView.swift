@@ -24,6 +24,10 @@ struct LevelSelectView: View {
                 tutorialPrompt
             }
 
+            if gameModel.isGameOverMenuVisible, let report = gameModel.lastRunReport {
+                debrief(report)
+            }
+
             modePicker
 
             Group {
@@ -41,6 +45,55 @@ struct LevelSelectView: View {
         .onChange(of: gameModel.isPlaying) { _, playing in
             if playing { showReplayConfirm = false }
         }
+    }
+
+    private func debrief(_ run: RunReport) -> some View {
+        let id = run.biome
+        let goal = id.medalGoal
+        let count = run.progress.count(id)
+        let best = max(run.previousBest, count)
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 14) {
+                MedalArt(biome: id, rank: goal.rank(at: best), size: 68)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("\(id.displayName)  ·  \(run.finish.title)")
+                        .font(.system(size: 17, weight: .semibold))
+                    Text(run.finish.tip)
+                        .font(.system(size: 14))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("\(goal.activity)  ·  \(count) this run  ·  \(best) best")
+                        .font(.system(size: 13, weight: .medium))
+                        .monospacedDigit()
+                        .foregroundStyle(accent)
+                }
+                Spacer(minLength: 0)
+                Button {
+                    gameModel.soloEnvironment = id
+                    gameModel.playKind = .solo
+                } label: {
+                    Label("Practice", systemImage: "repeat")
+                        .font(.system(size: 14, weight: .medium))
+                }
+                .accessibilityLabel("Set up \(id.displayName) in Loop mode")
+                .buttonStyle(.bordered)
+                .disabled(gameModel.playKind == .solo && gameModel.soloEnvironment == id)
+            }
+            if !run.awards.isEmpty {
+                Divider().overlay(SlipframeUI.hairline)
+                ForEach(run.awards) { biome in
+                    let tier = biome.medalGoal.rank(at: run.progress.count(biome))
+                    HStack(spacing: 8) {
+                        MedalArt(biome: biome, rank: tier, size: 26)
+                        Text("\(MedalGoal.titles[tier]) earned in \(biome.displayName)")
+                            .foregroundStyle(gold)
+                            .font(.system(size: 14, weight: .semibold))
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(SlipframeUI.inset, in: RoundedRectangle(cornerRadius: 14))
     }
 
     private var modePicker: some View {
@@ -128,7 +181,7 @@ struct LevelSelectView: View {
                                         .font(.system(size: 14, weight: .semibold))
                                     Text(modifier == .tokenSurge
                                          ? "Tokens arrive in threes. Each token is worth 2×. More crystal halves in Crystal Cave."
-                                         : modifier.effectDescription)
+                                         : modifier.choiceEffect)
                                         .font(.system(size: 12))
                                         .foregroundStyle(.secondary)
                                         .fixedSize(horizontal: false, vertical: true)
@@ -153,7 +206,8 @@ struct LevelSelectView: View {
 
     private var soloBody: some View {
         VStack(alignment: .leading, spacing: 14) {
-            sectionHeading("Find your rhythm", detail: "Choose one biome to play on repeat.")
+            sectionHeading("Loop  ·  \(gameModel.soloEnvironment.displayName)",
+                           detail: gameModel.soloEnvironment.medalGoal.instructions)
             biomeGrid(isPlaylist: false)
         }
     }
@@ -373,7 +427,7 @@ private struct BiomeSlideshow: View {
     @State private var biome = EnvironmentID.allCases.randomElement() ?? .emberRun
 
     private var shouldAdvance: Bool {
-        isActive && scenePhase == .active
+        isActive && !reduceMotion && scenePhase == .active
     }
 
     var body: some View {

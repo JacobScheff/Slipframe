@@ -8,10 +8,114 @@
 import Foundation
 import SwiftUI
 
+/// Each medal measures one physical action in a single run. Revisiting the
+/// same biome continues that count, independent of risk and token multipliers.
+struct MedalGoal {
+    let activity: String
+    let instructions: String
+    let thresholds: [Int]
+
+    init(_ activity: String, _ instructions: String, _ bronze: Int, _ silver: Int, _ gold: Int) {
+        self.activity = activity
+        self.instructions = instructions
+        thresholds = [bronze, silver, gold]
+    }
+
+    func rank(at count: Int) -> Int {
+        thresholds.filter { count >= $0 }.count
+    }
+
+    func next(at count: Int) -> Int? {
+        thresholds.first { count < $0 }
+    }
+
+    static let titles = ["Locked", "Bronze", "Silver", "Gold"]
+}
+
+extension EnvironmentID {
+    var medalGoal: MedalGoal {
+        switch self {
+        case .emberRun: return MedalGoal("Tokens caught", "Catch tokens with either hand. Each pickup counts once.", 3, 10, 24)
+        case .summitStep: return MedalGoal("Bars cleared", "Clear the low bars without spending a shield.", 1, 4, 9)
+        case .ghostGlass: return MedalGoal("Ghost walls passed", "Pass the translucent walls without touching them.", 2, 6, 14)
+        case .lowCrawl: return MedalGoal("Gates ducked", "Pass under the overhead gates with head and hands clear.", 1, 4, 9)
+        case .stormPass: return MedalGoal("Walls passed", "Clear the walls while the wind shifts the lanes.", 4, 12, 26)
+        case .crystalCave: return MedalGoal("Crystals fused", "Bring the two different crystal halves together.", 1, 3, 7)
+        case .vectorFoundry: return MedalGoal("Shapes fitted", "Guide each shape into its matching socket.", 2, 6, 15)
+        case .orbitGate: return MedalGoal("Rings cleared", "Pass cleanly through hoops and moving gaps.", 3, 9, 20)
+        }
+    }
+
+    func awardsPass(for wall: WallKind) -> Bool {
+        switch (self, wall) {
+        case (.summitStep, .jump), (.ghostGlass, .ghost), (.lowCrawl, .duck), (.stormPass, .standard):
+            return true
+        default: return false
+        }
+    }
+}
+
+enum RunFinish {
+    case wall, ghost, duck, jump, socket, hoop, gap
+
+    static func contact(with kind: WallKind) -> RunFinish {
+        switch kind {
+        case .standard: return .wall
+        case .ghost: return .ghost
+        case .duck: return .duck
+        case .jump: return .jump
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .wall: return "Wall contact"
+        case .ghost: return "Ghost wall contact"
+        case .duck: return "Overhead gate"
+        case .jump: return "Low bar"
+        case .socket: return "Door still locked"
+        case .hoop: return "Outside the hoop"
+        case .gap: return "Missed the opening"
+        }
+    }
+
+    var tip: String {
+        switch self {
+        case .wall: return "Move into the open lane and keep both hands clear of the wall."
+        case .ghost: return "Follow the faint edges of the glass to spot the open lane."
+        case .duck: return "Keep your head and hands below the gate until it passes."
+        case .jump: return "Time your rise to the bar as it reaches you."
+        case .socket: return "Aim at a shape to lock on, then guide it to the matching outline."
+        case .hoop: return "Line up with the center of the hoop as it rotates."
+        case .gap: return "Watch the moving gap and line up with it as the ring arrives."
+        }
+    }
+}
+
+struct MedalRun {
+    var active: EnvironmentID?
+    private(set) var counts: [EnvironmentID: Int] = [:]
+
+    mutating func credit(_ biome: EnvironmentID) {
+        counts[biome, default: 0] += 1
+    }
+
+    func count(_ biome: EnvironmentID) -> Int { counts[biome] ?? 0 }
+}
+
+struct RunReport {
+    let biome: EnvironmentID
+    let finish: RunFinish
+    let progress: MedalRun
+    let awards: [EnvironmentID]
+    let previousBest: Int
+}
+
 /// Score / coin counters observed by the HUD only.
 /// Kept off `GameModel.objectWillChange` so RealityView is not invalidated mid-tick.
 @MainActor
 final class RunStats: ObservableObject {
+    @Published var medals = MedalRun()
     @Published var score: Int = 0
     @Published var coinsCollected: Int = 0
     @Published var flow: Int = 0
@@ -23,6 +127,10 @@ final class RunStats: ObservableObject {
     @Published var junctionFocus: RiftPortalOption?
     @Published var portalsCrossed: Int = 0
     @Published var shieldsBroken: Int = 0
+
+    var liveMultiplier: Float {
+        risk.scoreMultiplier * (1 + Float(flow) / 100) * (modifier == .overdrive ? 1.25 : 1)
+    }
 }
 
 @MainActor
@@ -118,7 +226,45 @@ final class GameModel: ObservableObject {
         } else {
             self.showsTrack = self.defaults.bool(forKey: showsTrackKey)
         }
+        let saved = self.defaults.dictionary(forKey: Self.medalsKey) ?? [:]
+        self.medalBests = Dictionary(uniqueKeysWithValues: EnvironmentID.allCases.compactMap { id -> (EnvironmentID, Int)? in
+            guard let value = saved[id.rawValue] as? Int, value > 0 else { return nil }
+            return (id, value)
+        })
         center.attachPersonalBests(bests)
+    }
+
+    // Local only. No writes, network calls or RealityView updates on a pickup.
+    private static let medalsKey = "mastery.bestInOneRun.v1"
+    @Published private(set) var medalBests: [EnvironmentID: Int] = [:]
+    @Published private(set) var lastRunReport: RunReport?
+
+    func creditMedal(_ biome: EnvironmentID) {
+        guard isPlaying, !isGameOver, !isChoosingPortal, !isTutorialRun else { return }
+        stats.medals.credit(biome)
+    }
+
+    private func recordMedals(finish: RunFinish?, biome: EnvironmentID?) {
+        let run = stats.medals
+        var bests = medalBests
+        var awards: [EnvironmentID] = []
+        for id in EnvironmentID.allCases {
+            let value = run.count(id)
+            let previous = bests[id] ?? 0
+            guard value > previous else { continue }
+            if id.medalGoal.rank(at: value) > id.medalGoal.rank(at: previous) {
+                awards.append(id)
+            }
+            bests[id] = value
+        }
+        if let finish, let id = biome ?? run.active {
+            lastRunReport = RunReport(biome: id, finish: finish, progress: run,
+                                      awards: awards, previousBest: medalBests[id] ?? 0)
+        }
+        guard bests != medalBests else { return }
+        medalBests = bests
+        defaults.set(Dictionary(uniqueKeysWithValues: bests.map { ($0.key.rawValue, $0.value) }),
+                     forKey: Self.medalsKey)
     }
 
     private var activeScoreSubmitter: any GameCenterSubmitting {
@@ -294,7 +440,7 @@ final class GameModel: ObservableObject {
         stats.portalsCrossed += 1
     }
 
-    func endRun() {
+    func endRun(finish: RunFinish? = nil, biome: EnvironmentID? = nil) {
         guard isPlaying else { return }
         // Tutorial never hard-fails into game-over.
         if isTutorialRun {
@@ -308,6 +454,7 @@ final class GameModel: ObservableObject {
         prefersRoomDimming = false
         isOffPlayfield = false
         biomeHint = nil
+        recordMedals(finish: finish, biome: biome)
         recordPersonalBestsIfNeeded()
     }
 
@@ -357,6 +504,8 @@ final class GameModel: ObservableObject {
         if !tutorial {
             guard canStartRun else { return }
         }
+        lastRunReport = nil
+        stats.medals = MedalRun()
         stats.score = 0
         stats.coinsCollected = 0
         stats.flow = 0

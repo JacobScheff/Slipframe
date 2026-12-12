@@ -36,14 +36,7 @@ enum EnvironmentID: String, CaseIterable, Identifiable, Codable {
 
     /// Filename stem for the biome track in `Music/`
     /// (e.g. `emberRun.m4a`). See Music/README.md.
-    var musicCue: String {
-        // Placeholder tracks until these biomes have their own music.
-        switch self {
-        case .vectorFoundry: return EnvironmentID.crystalCave.rawValue
-        case .orbitGate: return EnvironmentID.stormPass.rawValue
-        default: return rawValue
-        }
-    }
+    var musicCue: String { rawValue }
 
     var symbolName: String {
         switch self {

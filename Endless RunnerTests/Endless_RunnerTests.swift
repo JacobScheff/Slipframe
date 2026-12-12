@@ -6,6 +6,7 @@
 //
 
 import XCTest
+import UIKit
 @testable import Endless_Runner
 import Combine
 import simd
@@ -1847,11 +1848,92 @@ final class Endless_RunnerTests: XCTestCase {
         }
     }
 
-    func testNewBiomeProfilesAndPlaceholderResources() {
+    func testMedalTiersHaveOrderedBoundariesAndMatchingArt() {
+        for biome in EnvironmentID.allCases {
+            let goal = biome.medalGoal
+            XCTAssertEqual(goal.rank(at: 0), 0)
+            for (index, n) in goal.thresholds.enumerated() {
+                XCTAssertEqual(goal.next(at: n - 1), n)
+                XCTAssertEqual(goal.rank(at: n - 1), index)
+                XCTAssertEqual(goal.rank(at: n), index + 1)
+            }
+            XCTAssertNil(goal.next(at: goal.thresholds[2]))
+            XCTAssertNotNil(UIImage(named: "Medal_\(biome.rawValue)"), biome.rawValue)
+        }
+        XCTAssertTrue(EnvironmentID.lowCrawl.awardsPass(for: .duck))
+        XCTAssertFalse(EnvironmentID.lowCrawl.awardsPass(for: .standard))
+        XCTAssertTrue(EnvironmentID.summitStep.awardsPass(for: .jump))
+        XCTAssertTrue(EnvironmentID.ghostGlass.awardsPass(for: .ghost))
+        XCTAssertFalse(EnvironmentID.ghostGlass.awardsPass(for: .standard))
+        XCTAssertTrue(EnvironmentID.stormPass.awardsPass(for: .standard))
+        XCTAssertFalse(EnvironmentID.emberRun.awardsPass(for: .standard))
+    }
+
+    func testMedalBestsPersistAndOnlyHigherTiersCelebrate() {
+        let suite = "test.medals.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let model = GameModel(personalBests: makeIsolatedBestStore(),
+                              scoreSubmitter: MockGameCenterSubmitter(), defaults: defaults)
+        model.startRun()
+        for _ in 0..<2 { model.creditMedal(.vectorFoundry) }
+        for _ in 0..<3 { model.creditMedal(.orbitGate) }
+        model.endRun(finish: .hoop, biome: .orbitGate)
+        XCTAssertEqual(model.lastRunReport?.awards, [.vectorFoundry, .orbitGate])
+        XCTAssertEqual(model.lastRunReport?.biome, .orbitGate)
+        XCTAssertEqual(model.score, 0)
+        XCTAssertEqual(model.coinsCollected, 0)
+        model.creditMedal(.orbitGate)
+        XCTAssertEqual(model.stats.medals.count(.orbitGate), 3)
+        model.startRun()
+        XCTAssertNil(model.lastRunReport)
+        XCTAssertEqual(model.stats.medals.count(.vectorFoundry), 0)
+        for _ in 0..<4 { model.creditMedal(.orbitGate) }
+        model.endRun(finish: .gap, biome: .orbitGate)
+        XCTAssertEqual(model.lastRunReport?.previousBest, 3)
+        XCTAssertEqual(model.lastRunReport?.awards, [])
+        let relaunched = GameModel(personalBests: makeIsolatedBestStore(),
+                                   scoreSubmitter: MockGameCenterSubmitter(), defaults: defaults)
+        XCTAssertEqual(relaunched.medalBests[.orbitGate], 4)
+        XCTAssertEqual(relaunched.medalBests[.vectorFoundry], 2)
+        relaunched.startRun()
+        relaunched.creditMedal(.orbitGate)
+        relaunched.endRun(finish: .gap, biome: .orbitGate)
+        XCTAssertEqual(relaunched.medalBests[.orbitGate], 4)
+    }
+
+    func testMedalsExcludeTutorialAndRecoveryAndIgnoreRewardMultipliers() {
+        let model = makeIsolatedGameModel()
+        model.startTutorial()
+        model.creditMedal(.stormPass)
+        model.endRun()
+        XCTAssertTrue(model.medalBests.isEmpty)
+        XCTAssertTrue(model.stats.medals.counts.isEmpty)
+        model.startRun()
+        model.isChoosingPortal = true
+        model.creditMedal(.lowCrawl)
+        XCTAssertTrue(model.stats.medals.counts.isEmpty)
+        model.isChoosingPortal = false
+        model.configureStage(risk: .charged, modifier: .tokenSurge)
+        model.collectCoin()
+        model.creditMedal(.emberRun)
+        XCTAssertEqual(model.coinsCollected, 2)
+        XCTAssertEqual(model.stats.medals.count(.emberRun), 1)
+        model.configureStage(risk: .unstable, modifier: .overdrive)
+        model.addFlow(95)
+        XCTAssertEqual(model.stats.liveMultiplier, 5, accuracy: 0.001)
+        model.addScore(10)
+        XCTAssertEqual(model.score, 50)
+    }
+
+    func testNewBiomeProfilesAndDedicatedResources() {
         XCTAssertEqual(EnvironmentCatalog.profile(for: .vectorFoundry).twist, .telekinesis)
         XCTAssertEqual(EnvironmentCatalog.profile(for: .orbitGate).twist, .orbitGate)
-        XCTAssertEqual(EnvironmentID.vectorFoundry.musicCue, EnvironmentID.crystalCave.musicCue)
-        XCTAssertEqual(EnvironmentID.orbitGate.musicCue, EnvironmentID.stormPass.musicCue)
+        XCTAssertEqual(Set(EnvironmentID.allCases.map(\.musicCue)).count, EnvironmentID.allCases.count)
+        for biome in EnvironmentID.allCases {
+            XCTAssertEqual(biome.musicCue, biome.rawValue)
+            XCTAssertNotNil(Bundle.main.url(forResource: biome.musicCue, withExtension: "m4a", subdirectory: "Music"))
+        }
         XCTAssertTrue(BiomeAssetID.required.contains("environment_vectorFoundry"))
         XCTAssertTrue(BiomeAssetID.required.contains("environment_orbitGate"))
         XCTAssertEqual(EnvironmentID.allCases.count, BiomeAssetID.authoredBiomes.count)

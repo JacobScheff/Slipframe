@@ -10,6 +10,10 @@ Put one audio file per environment in this folder. Filenames must match the biom
 | Low Crawl     | `lowCrawl`      | `lowCrawl.m4a`   |
 | Storm Pass    | `stormPass`     | `stormPass.m4a`  |
 | Crystal Cave  | `crystalCave`   | `crystalCave.m4a`|
+| Lattice Forge | `vectorFoundry` | `vectorFoundry.m4a` |
+| Gyre Gate     | `orbitGate`     | `orbitGate.m4a` |
+
+The original stereo cues for Lattice Forge (46.834 s) and Gyre Gate (49.040 s) follow the previous stage lengths. The silent Normal junction still starts at the end of the cue.
 
 ## Tutorial master track
 

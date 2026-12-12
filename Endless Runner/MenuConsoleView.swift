@@ -9,6 +9,7 @@ import SwiftUI
 
 enum MenuConsoleTab: String, CaseIterable, Identifiable {
     case play
+    case medals
     case scores
     case settings
 
@@ -17,6 +18,7 @@ enum MenuConsoleTab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .play: return "Play"
+        case .medals: return "Medals"
         case .scores: return "Scores"
         case .settings: return "Settings"
         }
@@ -25,6 +27,7 @@ enum MenuConsoleTab: String, CaseIterable, Identifiable {
     var symbolName: String {
         switch self {
         case .play: return "play.square.fill"
+        case .medals: return "medal.fill"
         case .scores: return "flag.checkered"
         case .settings: return "slider.horizontal.3"
         }
@@ -41,7 +44,7 @@ struct MenuConsoleView: View {
     private let gold = SlipframeUI.reward
 
     private var consoleWidth: CGFloat {
-        if tab == .scores { return 800 }
+        if tab == .scores || tab == .medals { return 800 }
         if tab == .play, gameModel.playKind == .playlist || gameModel.playKind == .solo { return 800 }
         return 720
     }
@@ -68,6 +71,12 @@ struct MenuConsoleView: View {
                     switch tab {
                     case .play:
                         LevelSelectView()
+                    case .medals:
+                        MedalCollection { id in
+                            gameModel.soloEnvironment = id
+                            gameModel.playKind = .solo
+                            tab = .play
+                        }
                     case .scores:
                         LeaderboardPanelView()
                     case .settings:
@@ -153,7 +162,7 @@ struct MenuConsoleView: View {
                 Button {
                     gameModel.startRun()
                 } label: {
-                    Label(gameModel.isGameOver ? "Run again" : "Start run", systemImage: "play.fill")
+                    Label(gameModel.isGameOver && gameModel.playKind != .solo ? "Run again" : "Start run", systemImage: "play.fill")
                         .font(.system(size: 17, weight: .semibold))
                         .frame(minWidth: 142, minHeight: 32)
                 }
@@ -218,6 +227,145 @@ struct MenuConsoleView: View {
             .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Rendered from the reliefs in the Mastery scene. The three lamps below
+/// each crest also show tier by count, including without color.
+struct MedalArt: View {
+    let biome: EnvironmentID
+    let rank: Int
+    let size: CGFloat
+
+    var body: some View {
+        Image("Medal_\(biome.rawValue)")
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .saturation(rank == 0 ? 0.12 : 1)
+            .opacity(rank == 0 ? 0.58 : 1)
+            .shadow(color: rank == 3 ? SlipframeUI.reward.opacity(0.3) : .clear, radius: 6)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct MedalCollection: View {
+    @EnvironmentObject private var gameModel: GameModel
+    @State private var selection: EnvironmentID?
+    let chooseLoop: (EnvironmentID) -> Void
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
+    private var selected: EnvironmentID {
+        selection ?? gameModel.lastRunReport?.awards.first ?? gameModel.lastRunReport?.biome ?? gameModel.soloEnvironment
+    }
+    private var unlocked: Int {
+        EnvironmentID.allCases.filter { rank($0) > 0 }.count
+    }
+
+    private func rank(_ id: EnvironmentID) -> Int {
+        id.medalGoal.rank(at: gameModel.medalBests[id] ?? 0)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Biome medals").font(.system(size: 23, weight: .semibold))
+                Spacer()
+                Text("\(unlocked) / \(EnvironmentID.allCases.count) earned")
+                    .monospacedDigit().foregroundStyle(SlipframeUI.accent)
+            }
+            Text("Hit each target in a single run. Returning to a biome continues its count. Your best stays on this device.")
+                .font(.system(size: 14)).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            LazyVGrid(columns: columns, spacing: 10) {
+                ForEach(EnvironmentID.allCases) { id in tile(id) }
+            }
+            detail(selected)
+        }
+    }
+
+    private func tile(_ id: EnvironmentID) -> some View {
+        let tier = rank(id)
+        return Button {
+            selection = id
+        } label: {
+            VStack(spacing: 5) {
+                MedalArt(biome: id, rank: tier, size: 76)
+                Text(id.displayName).font(.system(size: 14, weight: .semibold))
+                HStack(spacing: 5) {
+                    ForEach(1...3, id: \.self) { step in
+                        Capsule()
+                            .fill(step <= tier ? SlipframeUI.reward : Color.white.opacity(0.17))
+                            .frame(width: 19, height: 4)
+                    }
+                }
+                .padding(.vertical, 3)
+            }
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ConsoleSelectionStyle(selected: id == selected))
+        .accessibilityLabel("\(id.displayName), \(MedalGoal.titles[tier])")
+        .accessibilityAddTraits(id == selected ? .isSelected : [])
+    }
+
+    private func detail(_ id: EnvironmentID) -> some View {
+        let goal = id.medalGoal
+        let count = gameModel.medalBests[id] ?? 0
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(id.displayName).font(.system(size: 20, weight: .semibold))
+                    Text("\(goal.activity)  ·  Best \(count)")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(SlipframeUI.accent)
+                }
+                Spacer()
+                Button {
+                    chooseLoop(id)
+                } label: {
+                    Label("Set up Loop", systemImage: "repeat")
+                        .font(.system(size: 14, weight: .semibold))
+                }
+                .buttonStyle(.bordered)
+                .disabled(gameModel.isPlaying)
+                .accessibilityLabel("Set up \(id.displayName) in Loop mode")
+            }
+            Text(goal.instructions)
+                .font(.system(size: 14)).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 14) {
+                ForEach(1...3, id: \.self) { tier in
+                    let target = goal.thresholds[tier - 1]
+                    VStack(alignment: .leading, spacing: 7) {
+                        HStack(spacing: 5) {
+                            Image(systemName: count >= target ? "checkmark.circle.fill" : "circle")
+                            Text(MedalGoal.titles[tier])
+                            Spacer()
+                            Text("\(target)").monospacedDigit()
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(count >= target ? SlipframeUI.reward : Color.white.opacity(0.82))
+                        ProgressView(value: Double(min(count, target)), total: Double(target))
+                            .tint(count >= target ? SlipframeUI.reward : SlipframeUI.accent)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(MedalGoal.titles[tier]), \(min(count, target)) of \(target)")
+                }
+            }
+        }
+        .padding(18)
+        .background {
+            GeometryReader { box in
+                Image("Biome_\(id.rawValue)")
+                    .resizable().scaledToFill()
+                    .frame(width: box.size.width, height: box.size.height)
+                    .clipped()
+                    .overlay(LinearGradient(colors: [.black.opacity(0.86), .black.opacity(0.68)],
+                                            startPoint: .leading, endPoint: .trailing))
+                    .accessibilityHidden(true)
+            }
+            .allowsHitTesting(false)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 

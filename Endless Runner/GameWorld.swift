@@ -228,6 +228,7 @@ final class GameWorld {
         /// Local X centers of each slab relative to the wall parent.
         let localSlabXs: [Float]
         let kind: WallKind
+        let sourceBiome: EnvironmentID
         /// Adjacent double-lane walls seal the visual gap between slabs (collision only).
         let sealsBetweenSlabs: Bool
         var hasResolvedHit = false
@@ -250,6 +251,7 @@ final class GameWorld {
             entity: Entity,
             localSlabXs: [Float],
             kind: WallKind,
+            sourceBiome: EnvironmentID,
             sealsBetweenSlabs: Bool = false,
             playfieldZ: Float,
             emergePlayfieldY: Float
@@ -257,6 +259,7 @@ final class GameWorld {
             self.entity = entity
             self.localSlabXs = localSlabXs
             self.kind = kind
+            self.sourceBiome = sourceBiome
             self.sealsBetweenSlabs = sealsBetweenSlabs
             self.playfieldZ = playfieldZ
             self.emergePlayfieldY = emergePlayfieldY
@@ -270,6 +273,7 @@ final class GameWorld {
     }
 
     private struct CoinItem {
+        let sourceBiome: EnvironmentID
         let entity: Entity
         let baseY: Float
         /// Logical stream depth — matches wall spawn lead so coins do not sit inside walls.
@@ -2101,7 +2105,9 @@ final class GameWorld {
 
         advanceEntities(by: travel, deltaTime: simDt)
         updateFoundry(deltaTime: simDt, gameModel: gameModel)
+        guard gameModel.isPlaying else { return }
         updateOrbitGates(deltaTime: simDt, gameModel: gameModel)
+        guard gameModel.isPlaying else { return }
         updateWind(deltaTime: simDt)
         // Grab before hold-update so a newly closed hand can pick up this frame.
         if activeSpawnProfile.twist == .crystalHalves {
@@ -2118,6 +2124,7 @@ final class GameWorld {
         }
 
         resolveCollisions(gameModel: gameModel)
+        guard gameModel.isPlaying else { return }
         pruneEntities()
         if junctionQueued, environmentDirector.hasReachedNormalMusicEnd {
             // Spawning stopped one full travel time ago. Clear anything already
@@ -2597,6 +2604,7 @@ final class GameWorld {
                         shape.resolved = true
                         shape.body.isEnabled = false
                         shape.glow.isEnabled = false
+                        gameModel.creditMedal(.vectorFoundry)
                         showFoundryCheck(shape.slot)
                         visualFX.spawnCoinBurst(at: SIMD3(shape.targetX, shape.targetY, door.z))
                         GameSFX.shared.playCoinCollect()
@@ -2660,7 +2668,7 @@ final class GameWorld {
                     GameSFX.shared.playShieldBreak()
                 } else if !gameModel.isTutorialRun {
                     GameSFX.shared.playWallHit()
-                    gameModel.endRun()
+                    gameModel.endRun(finish: .socket, biome: .vectorFoundry)
                     return
                 }
             } else {
@@ -2707,13 +2715,15 @@ final class GameWorld {
                     )
                     safe = clearance >= 0
                 }
+                if safe { gameModel.creditMedal(.orbitGate) }
                 if !safe {
                     visualFX.spawnHitFlash(near: SIMD3(head.x, head.y, ringZ))
                     if gameModel.absorbHitIfPossible() {
                         GameSFX.shared.playShieldBreak()
                     } else if !gameModel.isTutorialRun {
                         GameSFX.shared.playWallHit()
-                        gameModel.endRun()
+                        let miss: RunFinish = ring.style == .hoop ? .hoop : .gap
+                        gameModel.endRun(finish: miss, biome: .orbitGate)
                         return
                     }
                 } else if clearance < (gameModel.stats.modifier?.nearMissRange ?? 0.2) {
@@ -2864,6 +2874,7 @@ final class GameWorld {
             entity: parent,
             localSlabXs: localSlabXs,
             kind: kind,
+            sourceBiome: activeSpawnProfile.id,
             sealsBetweenSlabs: sealsBetweenSlabs,
             playfieldZ: streamZ,
             emergePlayfieldY: playfieldY
@@ -3068,6 +3079,9 @@ final class GameWorld {
     // MARK: - Spawning
 
     private func updateBiomeHint() {
+        if let gameModel, gameModel.isPlaying, !gameModel.isTutorialRun {
+            gameModel.stats.medals.active = activeSpawnProfile.id
+        }
         let hint: String?
         switch activeSpawnProfile.twist {
         case .telekinesis:
@@ -3824,6 +3838,7 @@ final class GameWorld {
         )
         coins.append(
             CoinItem(
+                sourceBiome: activeSpawnProfile.id,
                 entity: coin,
                 baseY: baseY,
                 playfieldZ: streamZ,
@@ -3949,6 +3964,7 @@ final class GameWorld {
             right.entity.removeFromParent()
             heldLeft = nil
             heldRight = nil
+            gameModel?.creditMedal(.crystalCave)
             visualFX.spawnCrystalMerge(at: (leftPos + rightPos) * 0.5)
             GameSFX.shared.playCoinCollect()
             let model = self.gameModel
@@ -4173,7 +4189,7 @@ final class GameWorld {
                     return
                 }
                 GameSFX.shared.playWallHit()
-                gameModel.endRun()
+                gameModel.endRun(finish: .contact(with: wall.kind), biome: wall.sourceBiome)
                 return
             }
 
@@ -4184,6 +4200,9 @@ final class GameWorld {
                 contactZ: head.z,
                 halfDepth: handHalfDepth
             ) {
+                if wall.sourceBiome.awardsPass(for: wall.kind) {
+                    gameModel.creditMedal(wall.sourceBiome)
+                }
                 if wall.kind == .standard || wall.kind == .ghost {
                     let edgeDistance = wall.worldSlabXs()
                         .map { abs(abs(head.x - $0) - halfWidth) }
@@ -4213,6 +4232,7 @@ final class GameWorld {
                 let pickupBonus = gameModel.stats.modifier?.pickupRadiusBonus ?? 0
                 if distance(hand, coinPos) <= GameWorld.collectDistance + pickupBonus {
                     coins[index].collected = true
+                    if coins[index].sourceBiome == .emberRun { gameModel.creditMedal(.emberRun) }
                     visualFX.spawnCoinBurst(at: coinPos)
                     // Hide now; removeFromParent happens in prune. HUD/SFX after this tick.
                     coins[index].entity.isEnabled = false
