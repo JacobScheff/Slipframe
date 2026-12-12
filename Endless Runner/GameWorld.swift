@@ -471,8 +471,67 @@ final class GameWorld {
         }
     }
 
+    /// Distant scenery exclusively for the wordless lane choice. No physics or
+    /// input components. The normal rift stays visible through the open gantry.
+    @MainActor
+    private final class TransitHall {
+        let root = Entity()
+        private let motes = BiomeAssetCatalog.clone("junction_drift")
+        private var rotors: [(node: Entity, side: Float)] = []
+        private var couriers: [(node: Entity, side: Float)] = []
+        private var opacity: Float = 0
+
+        init() {
+            root.name = "transitHall"
+            root.isEnabled = false
+            for key in ["junction_harbor", "junction_gantry"] {
+                if let piece = BiomeAssetCatalog.clone(key) { root.addChild(piece) }
+            }
+            if let motes { root.addChild(motes) }
+            for side: Float in [-1, 1] {
+                let pivot = SIMD3<Float>(side * 3.26, 1.57, -6.31)
+                if let bearing = BiomeAssetCatalog.clone("junction_bearing") {
+                    bearing.position = pivot
+                    root.addChild(bearing)
+                }
+                if let rotor = BiomeAssetCatalog.clone("junction_impeller") {
+                    rotor.position = pivot
+                    root.addChild(rotor)
+                    rotors.append((rotor, side))
+                }
+                if let ship = BiomeAssetCatalog.clone("junction_skiff") {
+                    let angle: Float = side > 0 ? .pi : 0
+                    ship.orientation = simd_quatf(angle: angle, axis: SIMD3(0, 1, 0))
+                    root.addChild(ship)
+                    couriers.append((ship, side))
+                }
+            }
+        }
+
+        func update(elapsed: Float, distance: Float, reduced: Bool) {
+            let gain = JunctionMotion.ramp(elapsed, 0, 0.72) * JunctionMotion.ramp(distance, 0.85, 2.25)
+            root.isEnabled = gain > 0
+            guard gain > 0 else { return }
+            if gain != opacity {
+                root.components.set(OpacityComponent(opacity: gain))
+                opacity = gain
+            }
+            let time: Float = reduced ? 0 : elapsed
+            for (rotor, side) in rotors {
+                let angle = side * (0.27 * time + 0.35)
+                rotor.orientation = simd_quatf(angle: angle, axis: SIMD3(0, 0, 1))
+            }
+            for (ship, side) in couriers {
+                let y = 3.82 + 0.35 * side - 0.09 * time + 0.21 * sin(0.49 * time + side)
+                ship.position = SIMD3(side * (7.9 - 0.64 * time), y, -11.5 - side * 1.56)
+            }
+            motes?.position = SIMD3(0.146 * sin(0.62 * time), 0.158 * time - 0.55, 0)
+        }
+    }
+
     @MainActor
     private final class JunctionState {
+        let hall = TransitHall()
         let passage = JunctionPassage()
         let signals: [JunctionSignals]
         let interiors: [Entity?]
@@ -498,6 +557,7 @@ final class GameWorld {
             arrows = (0..<3).compactMap { _ in BiomeAssetCatalog.clone("junction_path") }
             for arrow in arrows { root.addChild(arrow) }
             root.addChild(passage.root)
+            root.addChild(hall.root)
         }
     }
 
@@ -1281,6 +1341,7 @@ final class GameWorld {
         let reduced = gameModel.reduceJunctionMotion
         let gateZ = JunctionMotion.depth(elapsed: junction.elapsed, origin: portalZ + 0.08, head: head.z)
         let distance = head.z - gateZ
+        junction.hall.update(elapsed: junction.elapsed, distance: distance, reduced: reduced)
         let approaching = junction.selectedIndex == nil
         let focus = junction.selectedIndex ?? RiftJunctionRules.nearestOptionIndex(
             headX: head.x, laneSpacing: GameWorld.laneSpacing

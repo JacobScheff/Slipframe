@@ -22,7 +22,8 @@ SHARED += '''foundry_door_panel foundry_shape_sphere foundry_shape_cube foundry_
 foundry_socket_sphere foundry_socket_cube foundry_socket_diamond
 orbit_hoop_segment orbit_marker orbit_shutter_blade orbit_shutter_band orbit_shutter_rim
 orbit_shutter_hub
-junction_difficulty junction_badge junction_surge junction_shield junction_boost junction_magnet junction_slip junction_bank junction_focus junction_path junction_wave junction_streaks'''.split()
+junction_difficulty junction_badge junction_surge junction_shield junction_boost junction_magnet junction_slip junction_bank junction_focus junction_path junction_wave junction_streaks
+junction_harbor junction_gantry junction_bearing junction_impeller junction_skiff junction_drift'''.split()
 
 
 def check():
@@ -123,6 +124,18 @@ def check():
         bounds[name] = box
         for computed, exported in [(box.GetMin(), record['boundsMin']), (box.GetMax(), record['boundsMax'])]:
             assert all(abs(a-b) < 1e-5 for a, b in zip(computed, exported)), name
+        # Transit meshes are decorative. Keep moving parts and dock
+        # silhouettes clear of the playable lanes at their authored pivots.
+        if name in ('junction_gantry', 'junction_drift'):
+            assert box.GetMax()[2] < -2, (name, 'too close to viewer')
+            for prim in stage.Traverse():
+                if prim.IsA(UsdGeom.Mesh):
+                    for pt in UsdGeom.Mesh(prim).GetPointsAttr().Get():
+                        assert abs(pt[0]) >= 1.9 or pt[1] > 3.25, (name, pt)
+        if name in ('junction_impeller', 'junction_bearing'):
+            assert max(abs(x) for x in (*box.GetMin(), *box.GetMax())) < 1.24, (name, box)
+        if name == 'junction_skiff':
+            assert max(abs(x) for x in (*box.GetMin(), *box.GetMax())) < .5, (name, box)
         nominal = None
         if name.startswith('wall_'): nominal = (.7, 1.8, .7)
         if name.startswith('hazard_duck'): nominal = (2.5, .75, .595)

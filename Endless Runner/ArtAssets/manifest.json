@@ -4241,6 +4241,126 @@
       "metersPerUnit": 1.0,
       "upAxis": "Y",
       "bytes": 287102
+    },
+    {
+      "id": "junction_bearing",
+      "file": "junction_bearing.usdz",
+      "family": "junction_bearing",
+      "triangles": 5328,
+      "meshCount": 9,
+      "boundsMin": [
+        -1.218999981880188,
+        -1.218999981880188,
+        -0.4050000011920929
+      ],
+      "boundsMax": [
+        1.218999981880188,
+        1.218999981880188,
+        0.38999998569488525
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 459760
+    },
+    {
+      "id": "junction_drift",
+      "file": "junction_drift.usdz",
+      "family": "junction_drift",
+      "triangles": 1216,
+      "meshCount": 4,
+      "boundsMin": [
+        -6.43250846862793,
+        -0.9384528994560242,
+        -13.481925964355469
+      ],
+      "boundsMax": [
+        6.409393310546875,
+        5.675264358520508,
+        -4.331929683685303
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 113616
+    },
+    {
+      "id": "junction_gantry",
+      "file": "junction_gantry.usdz",
+      "family": "junction_gantry",
+      "triangles": 13344,
+      "meshCount": 9,
+      "boundsMin": [
+        -9.404999732971191,
+        -4.150000095367432,
+        -18.69499969482422
+      ],
+      "boundsMax": [
+        9.479999542236328,
+        9.800000190734863,
+        -2.4549999237060547
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1161941
+    },
+    {
+      "id": "junction_harbor",
+      "file": "junction_harbor.usdz",
+      "family": "junction_harbor",
+      "triangles": 19832,
+      "meshCount": 9,
+      "boundsMin": [
+        -48.26047134399414,
+        -30.5,
+        -49.227176666259766
+      ],
+      "boundsMax": [
+        48.26047134399414,
+        32.5,
+        -4.030964374542236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1743073
+    },
+    {
+      "id": "junction_impeller",
+      "file": "junction_impeller.usdz",
+      "family": "junction_impeller",
+      "triangles": 1384,
+      "meshCount": 8,
+      "boundsMin": [
+        -0.6404891014099121,
+        -0.6473979353904724,
+        -0.1420000046491623
+      ],
+      "boundsMax": [
+        0.6496811509132385,
+        0.6424906253814697,
+        0.4325000047683716
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 125826
+    },
+    {
+      "id": "junction_skiff",
+      "file": "junction_skiff.usdz",
+      "family": "junction_skiff",
+      "triangles": 188,
+      "meshCount": 6,
+      "boundsMin": [
+        -0.4259999990463257,
+        -0.09000000357627869,
+        -0.24799999594688416
+      ],
+      "boundsMax": [
+        0.3779999911785126,
+        0.1574999988079071,
+        0.24799999594688416
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 20149
     }
   ]
 }

@@ -139,7 +139,9 @@ enum BiomeAssetID {
         "junction_difficulty", "junction_badge", "junction_surge",
         "junction_shield", "junction_boost", "junction_magnet",
         "junction_slip", "junction_bank", "junction_focus",
-        "junction_path", "junction_wave", "junction_streaks"
+        "junction_path", "junction_wave", "junction_streaks",
+        "junction_harbor", "junction_gantry", "junction_bearing",
+        "junction_impeller", "junction_skiff", "junction_drift"
     ]
 
     static func kineticAssets(_ biome: EnvironmentID) -> [String] {
