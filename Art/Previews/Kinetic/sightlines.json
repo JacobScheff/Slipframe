@@ -1,0 +1,358 @@
+{
+  "emberRun": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2189,
+      "assembly": 147,
+      "landmark": 124
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2195,
+      "assembly": 151,
+      "landmark": 114
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2182,
+      "assembly": 156,
+      "landmark": 122
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2123,
+      "assembly": 188,
+      "landmark": 149
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2146,
+      "assembly": 218,
+      "landmark": 96
+    }
+  ],
+  "summitStep": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2289,
+      "landmark": 171
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2284,
+      "landmark": 176
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2289,
+      "landmark": 171
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2246,
+      "landmark": 214
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2306,
+      "landmark": 154
+    }
+  ],
+  "ghostGlass": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2402,
+      "landmark": 58
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2354,
+      "landmark": 106
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2343,
+      "landmark": 117
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2318,
+      "landmark": 142
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2359,
+      "landmark": 101
+    }
+  ],
+  "lowCrawl": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2322,
+      "landmark": 138
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2326,
+      "landmark": 134
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2322,
+      "landmark": 138
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2284,
+      "landmark": 176
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2271,
+      "landmark": 189
+    }
+  ],
+  "stormPass": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2134,
+      "landmark": 136,
+      "assembly": 190
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2139,
+      "landmark": 129,
+      "assembly": 192
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2135,
+      "landmark": 128,
+      "assembly": 197
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2082,
+      "landmark": 142,
+      "assembly": 236
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2176,
+      "landmark": 99,
+      "assembly": 185
+    }
+  ],
+  "crystalCave": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2235,
+      "landmark": 81,
+      "assembly": 144
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2217,
+      "landmark": 80,
+      "assembly": 163
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2227,
+      "landmark": 81,
+      "assembly": 152
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2145,
+      "landmark": 102,
+      "assembly": 213
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2164,
+      "landmark": 76,
+      "assembly": 220
+    }
+  ],
+  "vectorFoundry": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2121,
+      "landmark": 137,
+      "assembly": 202
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2115,
+      "landmark": 137,
+      "assembly": 208
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2123,
+      "landmark": 139,
+      "assembly": 198
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2015,
+      "landmark": 155,
+      "assembly": 290
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2089,
+      "landmark": 133,
+      "assembly": 238
+    }
+  ],
+  "orbitGate": [
+    {
+      "frame": 1,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2268,
+      "landmark": 192
+    },
+    {
+      "frame": 145,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2283,
+      "landmark": 177
+    },
+    {
+      "frame": 289,
+      "distance": 8,
+      "eyeX": 0,
+      "eyeZ": 0.35,
+      "existing_world": 2256,
+      "landmark": 204
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": -0.6,
+      "eyeZ": 0.15,
+      "existing_world": 2220,
+      "landmark": 240
+    },
+    {
+      "frame": 433,
+      "distance": 10,
+      "eyeX": 0.6,
+      "eyeZ": 0.55,
+      "existing_world": 2287,
+      "landmark": 173
+    }
+  ]
+}

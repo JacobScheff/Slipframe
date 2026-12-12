@@ -1,0 +1,2670 @@
+{
+  "version": 1,
+  "duration": 24,
+  "parts": [
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_heatwheel",
+      "pivot": [
+        0,
+        3.0,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_heart",
+      "pivot": [
+        0,
+        3.0,
+        -32
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0,
+      "travel": [
+        0,
+        0.13,
+        0
+      ],
+      "pulse": 0.035
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_piston0",
+      "pivot": [
+        1.45,
+        3.0,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        -0.18,
+        -0.0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_piston1",
+      "pivot": [
+        0.7250000000000001,
+        4.255736835487436,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 1.0471975511965976,
+      "travel": [
+        -0.09000000000000001,
+        -0.15588457268119893,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_piston2",
+      "pivot": [
+        -0.7249999999999996,
+        4.255736835487436,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 2.0943951023931953,
+      "travel": [
+        0.08999999999999996,
+        -0.15588457268119896,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_piston3",
+      "pivot": [
+        -1.45,
+        3.0,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 3.141592653589793,
+      "travel": [
+        0.18,
+        -2.2043642384652358e-17,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_piston4",
+      "pivot": [
+        -0.7250000000000006,
+        1.7442631645125641,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 4.1887902047863905,
+      "travel": [
+        0.09000000000000008,
+        0.15588457268119893,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_emberRun",
+      "role": "km_emberRun_piston5",
+      "pivot": [
+        0.7250000000000001,
+        1.7442631645125641,
+        -32
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 5.235987755982989,
+      "travel": [
+        -0.09000000000000001,
+        0.15588457268119893,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_windrose",
+      "pivot": [
+        0,
+        3.0,
+        -37
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime0",
+      "pivot": [
+        -1.92,
+        4.715999999999999,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime1",
+      "pivot": [
+        -1.28,
+        4.843999999999999,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 0.65,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime2",
+      "pivot": [
+        -0.64,
+        4.9719999999999995,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 1.3,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime3",
+      "pivot": [
+        0.0,
+        5.1,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 1.9500000000000002,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime4",
+      "pivot": [
+        0.64,
+        4.9719999999999995,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 2.6,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime5",
+      "pivot": [
+        1.28,
+        4.843999999999999,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 3.25,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_summitStep",
+      "role": "km_summitStep_chime6",
+      "pivot": [
+        1.92,
+        4.715999999999999,
+        -36.2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.12,
+      "cycles": 2,
+      "phase": 3.9000000000000004,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_brokenhalo0",
+      "pivot": [
+        0,
+        2.3,
+        -29
+      ],
+      "axis": [
+        0.3,
+        0.2,
+        -1
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0.12,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_brokenhalo1",
+      "pivot": [
+        0,
+        2.3,
+        -29
+      ],
+      "axis": [
+        0.5,
+        0.2,
+        -1
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 2.0943951023931953,
+      "travel": [
+        0,
+        0.12,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_brokenhalo2",
+      "pivot": [
+        0,
+        2.3,
+        -29
+      ],
+      "axis": [
+        0.7,
+        0.2,
+        -1
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 4.1887902047863905,
+      "travel": [
+        0,
+        0.12,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard0",
+      "pivot": [
+        3.0,
+        2.3,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0.08,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard1",
+      "pivot": [
+        2.298133329356934,
+        3.5855752193730783,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 0.6981317007977318,
+      "travel": [
+        0.061283555449518246,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard2",
+      "pivot": [
+        0.5209445330007912,
+        4.269615506024416,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 1.3962634015954636,
+      "travel": [
+        0.013891854213354433,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard3",
+      "pivot": [
+        -1.4999999999999993,
+        4.0320508075688775,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 2.0943951023931953,
+      "travel": [
+        -0.03999999999999998,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard4",
+      "pivot": [
+        -2.819077862357725,
+        2.9840402866513376,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 2.792526803190927,
+      "travel": [
+        -0.07517540966287267,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard5",
+      "pivot": [
+        -2.8190778623577253,
+        1.6159597133486625,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 3.490658503988659,
+      "travel": [
+        -0.07517540966287267,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard6",
+      "pivot": [
+        -1.5000000000000013,
+        0.5679491924311229,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 4.1887902047863905,
+      "travel": [
+        -0.040000000000000036,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard7",
+      "pivot": [
+        0.5209445330007899,
+        0.33038449397558356,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 4.886921905584122,
+      "travel": [
+        0.013891854213354399,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_ghostGlass",
+      "role": "km_ghostGlass_shard8",
+      "pivot": [
+        2.2981333293569333,
+        1.0144247806269207,
+        -29
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.24,
+      "cycles": 2,
+      "phase": 5.585053606381854,
+      "travel": [
+        0.061283555449518225,
+        0.15,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_impeller0",
+      "pivot": [
+        -1.05,
+        0.36,
+        -29
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_impeller1",
+      "pivot": [
+        1.05,
+        0.36,
+        -29
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_impeller2",
+      "pivot": [
+        -2.45,
+        0.45,
+        -17
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_impeller3",
+      "pivot": [
+        2.45,
+        0.45,
+        -17
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver0",
+      "pivot": [
+        -1.575,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver1",
+      "pivot": [
+        -1.125,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 0.24,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver2",
+      "pivot": [
+        -0.675,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 0.48,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver3",
+      "pivot": [
+        -0.225,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 0.72,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver4",
+      "pivot": [
+        0.225,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 0.96,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver5",
+      "pivot": [
+        0.675,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 1.2,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver6",
+      "pivot": [
+        1.125,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 1.44,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_lowCrawl",
+      "role": "km_lowCrawl_louver7",
+      "pivot": [
+        1.575,
+        1.6,
+        -26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.18,
+      "cycles": 2,
+      "phase": 1.68,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_dynamo0",
+      "pivot": [
+        -4.1,
+        3.2,
+        -33
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_collector0",
+      "pivot": [
+        -4.1,
+        3.2,
+        -33
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_dynamo1",
+      "pivot": [
+        4.1,
+        3.2,
+        -33
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_collector1",
+      "pivot": [
+        4.1,
+        3.2,
+        -33
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_windvane0",
+      "pivot": [
+        0,
+        4.9,
+        -35
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.25,
+      "cycles": 1,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_windvane1",
+      "pivot": [
+        0,
+        5.5,
+        -38
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.25,
+      "cycles": 1,
+      "phase": 0.7,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_stormPass",
+      "role": "km_stormPass_windvane2",
+      "pivot": [
+        0,
+        6.1000000000000005,
+        -41
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.25,
+      "cycles": 1,
+      "phase": 1.4,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_crystalCave",
+      "role": "km_crystalCave_resonanceheart",
+      "pivot": [
+        0,
+        2.7,
+        -32
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0,
+      "travel": [
+        0,
+        0.18,
+        0
+      ],
+      "pulse": 0.025
+    },
+    {
+      "asset": "landmark_crystalCave",
+      "role": "km_crystalCave_crystalorbit0",
+      "pivot": [
+        0,
+        2.7,
+        -32
+      ],
+      "axis": [
+        0.3,
+        0.18,
+        -1
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_crystalCave",
+      "role": "km_crystalCave_crystalorbit1",
+      "pivot": [
+        0,
+        2.7,
+        -32
+      ],
+      "axis": [
+        0.3,
+        0.18,
+        -1
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_fabricator",
+      "pivot": [
+        0,
+        2.9,
+        -31
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_latticecore",
+      "pivot": [
+        0,
+        2.9,
+        -31
+      ],
+      "axis": [
+        0.45,
+        1,
+        -0.25
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0,
+      "travel": [
+        0,
+        0.1,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_magnetarm0",
+      "pivot": [
+        2.3,
+        2.9,
+        -30.9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        -0.23,
+        -0.0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_magnetarm1",
+      "pivot": [
+        1.1500000000000001,
+        4.891858428704209,
+        -30.9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 1.0471975511965976,
+      "travel": [
+        -0.11500000000000003,
+        -0.19918584287042088,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_magnetarm2",
+      "pivot": [
+        -1.1499999999999995,
+        4.891858428704209,
+        -30.9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 2.0943951023931953,
+      "travel": [
+        0.11499999999999995,
+        -0.1991858428704209,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_magnetarm3",
+      "pivot": [
+        -2.3,
+        2.9000000000000004,
+        -30.9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 3.141592653589793,
+      "travel": [
+        0.23,
+        -2.816687638038912e-17,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_magnetarm4",
+      "pivot": [
+        -1.150000000000001,
+        0.9081415712957916,
+        -30.9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 4.1887902047863905,
+      "travel": [
+        0.1150000000000001,
+        0.19918584287042085,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_vectorFoundry",
+      "role": "km_vectorFoundry_magnetarm5",
+      "pivot": [
+        1.1500000000000001,
+        0.9081415712957912,
+        -30.9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 5.235987755982989,
+      "travel": [
+        -0.11500000000000003,
+        0.19918584287042088,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_orrery0",
+      "pivot": [
+        0,
+        3.8,
+        -43
+      ],
+      "axis": [
+        0.4,
+        0.2,
+        -1
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_orrery1",
+      "pivot": [
+        0,
+        3.8,
+        -43
+      ],
+      "axis": [
+        1,
+        0.25,
+        -0.45
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_orrery2",
+      "pivot": [
+        0,
+        3.8,
+        -43
+      ],
+      "axis": [
+        0.2,
+        1,
+        -0.6
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_eclipsedstar",
+      "pivot": [
+        0,
+        3.8,
+        -43
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0.025
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris0",
+      "pivot": [
+        4.1,
+        3.8,
+        -43
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris1",
+      "pivot": [
+        2.899137802864845,
+        6.699137802864845,
+        -43
+      ],
+      "axis": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 0.7853981633974483,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris2",
+      "pivot": [
+        2.5105259382520737e-16,
+        7.8999999999999995,
+        -43
+      ],
+      "axis": [
+        6.123233995736766e-17,
+        1.0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 1.5707963267948966,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris3",
+      "pivot": [
+        -2.8991378028648445,
+        6.699137802864845,
+        -43
+      ],
+      "axis": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 2.356194490192345,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris4",
+      "pivot": [
+        -4.1,
+        3.8000000000000003,
+        -43
+      ],
+      "axis": [
+        -1.0,
+        1.2246467991473532e-16,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 3.141592653589793,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris5",
+      "pivot": [
+        -2.8991378028648453,
+        0.9008621971351554,
+        -43
+      ],
+      "axis": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 3.9269908169872414,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris6",
+      "pivot": [
+        -7.531577814756221e-16,
+        -0.2999999999999998,
+        -43
+      ],
+      "axis": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 4.71238898038469,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "landmark_orbitGate",
+      "role": "km_orbitGate_iris7",
+      "pivot": [
+        2.899137802864844,
+        0.9008621971351545,
+        -43
+      ],
+      "axis": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0
+      ],
+      "turns": 0,
+      "swing": 0.2,
+      "cycles": 1,
+      "phase": 5.497787143782138,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_plasma",
+      "pivot": [
+        -1.7000000476837158,
+        1.850000023841858,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0,
+      "travel": [
+        0,
+        0.12,
+        0
+      ],
+      "pulse": 0.04
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf0",
+      "pivot": [
+        -0.8500000238418579,
+        1.5499999523162842,
+        -24.0
+      ],
+      "axis": [
+        -0.0,
+        0,
+        -1.0
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf1",
+      "pivot": [
+        -1.09895920753479,
+        1.5499999523162842,
+        -24.60103988647461
+      ],
+      "axis": [
+        -0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 0.2748893571891069,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf2",
+      "pivot": [
+        -1.7000000476837158,
+        1.5499999523162842,
+        -24.850000381469727
+      ],
+      "axis": [
+        -1.0,
+        0,
+        -6.123233995736766e-17
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 0.5497787143782138,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf3",
+      "pivot": [
+        -2.3010408878326416,
+        1.5499999523162842,
+        -24.60103988647461
+      ],
+      "axis": [
+        -0.7071067811865476,
+        0,
+        0.7071067811865475
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 0.8246680715673207,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf4",
+      "pivot": [
+        -2.5500001907348633,
+        1.5499999523162842,
+        -24.0
+      ],
+      "axis": [
+        -1.2246467991473532e-16,
+        0,
+        1.0
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 1.0995574287564276,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf5",
+      "pivot": [
+        -2.3010408878326416,
+        1.5499999523162842,
+        -23.39896011352539
+      ],
+      "axis": [
+        0.7071067811865475,
+        0,
+        0.7071067811865477
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 1.3744467859455345,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf6",
+      "pivot": [
+        -1.7000000476837158,
+        1.5499999523162842,
+        -23.149999618530273
+      ],
+      "axis": [
+        1.0,
+        0,
+        1.8369701987210297e-16
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 1.6493361431346414,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_leaf7",
+      "pivot": [
+        -1.09895920753479,
+        1.5499999523162842,
+        -23.39896011352539
+      ],
+      "axis": [
+        0.7071067811865477,
+        0,
+        -0.7071067811865474
+      ],
+      "turns": 0,
+      "swing": 0.34,
+      "cycles": 1,
+      "phase": 1.924225500323748,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_pump0",
+      "pivot": [
+        -0.7100505828857422,
+        0.30000001192092896,
+        -24.98995018005371
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0.14,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_pump1",
+      "pivot": [
+        -2.6899495124816895,
+        0.30000001192092896,
+        -24.98995018005371
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 1.5707963267948966,
+      "travel": [
+        0,
+        0.14,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_pump2",
+      "pivot": [
+        -2.6899495124816895,
+        0.30000001192092896,
+        -23.01004981994629
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 3.141592653589793,
+      "travel": [
+        0,
+        0.14,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_pump3",
+      "pivot": [
+        -0.7100505828857422,
+        0.30000001192092896,
+        -23.01004981994629
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 4.71238898038469,
+      "travel": [
+        0,
+        0.14,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_gear0",
+      "pivot": [
+        -2.2750000953674316,
+        0.3999999761581421,
+        -22.739999771118164
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_crucible",
+      "role": "km_emberRun_assembly_crucible_gear1",
+      "pivot": [
+        -1.125,
+        0.3999999761581421,
+        -22.739999771118164
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_windharvester",
+      "role": "km_stormPass_assembly_harvester_drum0",
+      "pivot": [
+        2.299999952316284,
+        -0.10000002384185791,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_windharvester",
+      "role": "km_stormPass_assembly_harvester_drum1",
+      "pivot": [
+        2.299999952316284,
+        1.4500000476837158,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_windharvester",
+      "role": "km_stormPass_assembly_harvester_drum2",
+      "pivot": [
+        2.299999952316284,
+        3.0,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_windharvester",
+      "role": "km_stormPass_assembly_harvester_transmission0",
+      "pivot": [
+        1.899999976158142,
+        -0.7999999523162842,
+        -22.8799991607666
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": -2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_windharvester",
+      "role": "km_stormPass_assembly_harvester_transmission1",
+      "pivot": [
+        2.700000047683716,
+        -0.7999999523162842,
+        -22.8799991607666
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 2,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf0",
+      "pivot": [
+        0.7200000286102295,
+        0.8999999761581421,
+        -24.0
+      ],
+      "axis": [
+        -0.0,
+        0,
+        -1.0
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf1",
+      "pivot": [
+        0.5091168880462646,
+        0.8999999761581421,
+        -24.509117126464844
+      ],
+      "axis": [
+        -0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 0.39269908169872414,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf2",
+      "pivot": [
+        4.408728404608808e-17,
+        0.8999999761581421,
+        -24.719999313354492
+      ],
+      "axis": [
+        -1.0,
+        0,
+        -6.123233995736766e-17
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 0.7853981633974483,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf3",
+      "pivot": [
+        -0.5091168880462646,
+        0.8999999761581421,
+        -24.509117126464844
+      ],
+      "axis": [
+        -0.7071067811865476,
+        0,
+        0.7071067811865475
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 1.1780972450961724,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf4",
+      "pivot": [
+        -0.7200000286102295,
+        0.8999999761581421,
+        -24.0
+      ],
+      "axis": [
+        -1.2246467991473532e-16,
+        0,
+        1.0
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 1.5707963267948966,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf5",
+      "pivot": [
+        -0.5091168880462646,
+        0.8999999761581421,
+        -23.490882873535156
+      ],
+      "axis": [
+        0.7071067811865475,
+        0,
+        0.7071067811865477
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 1.9634954084936207,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf6",
+      "pivot": [
+        -1.3226185213826425e-16,
+        0.8999999761581421,
+        -23.280000686645508
+      ],
+      "axis": [
+        1.0,
+        0,
+        1.8369701987210297e-16
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 2.356194490192345,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_leaf7",
+      "pivot": [
+        0.5091168880462646,
+        0.8999999761581421,
+        -23.490882873535156
+      ],
+      "axis": [
+        0.7071067811865477,
+        0,
+        -0.7071067811865474
+      ],
+      "turns": 0,
+      "swing": 0.37,
+      "cycles": 1,
+      "phase": 2.748893571891069,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_seed0",
+      "pivot": [
+        -0.32499998807907104,
+        1.5,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0.12,
+        0.08,
+        0
+      ],
+      "pulse": 0.025
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_seed1",
+      "pivot": [
+        0.32499998807907104,
+        1.5,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 3.141592653589793,
+      "travel": [
+        -0.12,
+        0.08,
+        0
+      ],
+      "pulse": 0.025
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_constellation0",
+      "pivot": [
+        0.0,
+        1.149999976158142,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": -1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_resonancebloom",
+      "role": "km_crystalCave_assembly_bloom_constellation1",
+      "pivot": [
+        0.0,
+        1.149999976158142,
+        -24.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 1,
+      "phase": 0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_claw0",
+      "pivot": [
+        1.378858208656311,
+        3.8788580894470215,
+        -23.700000762939453
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.32,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_claw1",
+      "pivot": [
+        -1.378858208656311,
+        3.8788580894470215,
+        -23.700000762939453
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.32,
+      "cycles": 2,
+      "phase": 1.5707963267948966,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_claw2",
+      "pivot": [
+        -1.378858208656311,
+        1.121141791343689,
+        -23.700000762939453
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.32,
+      "cycles": 2,
+      "phase": 3.141592653589793,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_claw3",
+      "pivot": [
+        1.378858208656311,
+        1.121141791343689,
+        -23.700000762939453
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0.32,
+      "cycles": 2,
+      "phase": 4.71238898038469,
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_carriage0",
+      "pivot": [
+        -1.7999999523162842,
+        4.849999904632568,
+        -24.0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0.0,
+      "travel": [
+        0.28,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_carriage1",
+      "pivot": [
+        -0.6000000238418579,
+        4.849999904632568,
+        -24.0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 1.5707963267948966,
+      "travel": [
+        0.28,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_carriage2",
+      "pivot": [
+        0.6000000238418579,
+        4.849999904632568,
+        -24.0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 3.141592653589793,
+      "travel": [
+        0.28,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_carriage3",
+      "pivot": [
+        1.7999999523162842,
+        4.849999904632568,
+        -24.0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "turns": 0,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 4.71238898038469,
+      "travel": [
+        0.28,
+        0,
+        0
+      ],
+      "pulse": 0
+    },
+    {
+      "asset": "assembly_arcloom",
+      "role": "km_vectorFoundry_assembly_loom_workpiece",
+      "pivot": [
+        0.0,
+        2.5,
+        -24.0
+      ],
+      "axis": [
+        0.35,
+        1,
+        -0.6
+      ],
+      "turns": 1,
+      "swing": 0,
+      "cycles": 2,
+      "phase": 0,
+      "travel": [
+        0,
+        0.08,
+        0
+      ],
+      "pulse": 0
+    }
+  ]
+}

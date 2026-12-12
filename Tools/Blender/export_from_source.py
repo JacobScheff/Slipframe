@@ -9,6 +9,7 @@ import runpy
 ROOT = Path(__file__).resolve().parents[2]
 assert bpy.data.scenes.get('Slipframe_ArtLibrary'), 'Open Slipframe_ArtSource.blend first.'
 # Loading as a module registers the existing collections; does not run a builder.
-module = runpy.run_path(str(ROOT / 'Tools' / 'Blender' / 'refine_slipframe.py'), run_name='slipframe_export')
-module['sf']['export_assets']()
-module['sf']['save_source']()
+module = runpy.run_path(str(ROOT / 'Tools' / 'Blender' / 'build_slipframe.py'), run_name='slipframe_export')
+module['load_saved_assets']()
+module['export_assets']()
+module['save_source']()

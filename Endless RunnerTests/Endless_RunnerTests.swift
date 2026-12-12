@@ -807,6 +807,70 @@ final class Endless_RunnerTests: XCTestCase {
         }
     }
 
+    func testJunctionMovesContinuouslyThroughEyePlane() {
+        let commit = JunctionMotion.commit
+        let duration = RiftJunctionRules.crossingSeconds
+        for start: Float in [-3.5, -5.47, -10] {
+            let head: Float = 0.25
+            func depth(_ t: Float) -> Float {
+                JunctionMotion.depth(elapsed: t, origin: start, head: head)
+            }
+            XCTAssertEqual(depth(0), start)
+            XCTAssertEqual(depth(commit) - depth(commit - 0.01),
+                           depth(commit + 0.01) - depth(commit), accuracy: 0.00001)
+            XCTAssertLessThan(depth(commit), head)
+            XCTAssertEqual(depth(commit + duration / 2), head, accuracy: 0.00001)
+            XCTAssertGreaterThan(depth(commit + duration), head)
+        }
+        XCTAssertEqual(JunctionMotion.envelope(0), 0)
+        XCTAssertEqual(JunctionMotion.envelope(0.5), 1)
+        XCTAssertEqual(JunctionMotion.envelope(1), 0)
+    }
+
+    func testJunctionPromisesAndMotionStayDistinct() {
+        XCTAssertEqual(RiftRisk.allCases.map(\.difficultyMarkerCount), [1, 2, 3])
+        let modifiers = RiftModifier.allCases
+        XCTAssertEqual(Set(modifiers.map(\.junctionAsset)).count, modifiers.count)
+        XCTAssertEqual(Set(modifiers.map(\.choiceEffect)).count, modifiers.count)
+        for modifier in modifiers {
+            for i in 0...2 {
+                for frame in 0...120 {
+                    let cue = JunctionMotion.cue(modifier, part: i, phase: Float(frame) / 120)
+                    XCTAssertTrue((0...1).contains(cue.opacity))
+                    XCTAssertTrue(simd_length(cue.offset).isFinite)
+                }
+            }
+        }
+    }
+
+    func testJunctionClearsSignsAndFocusBeforePassage() {
+        let model = GameModel()
+        model.isChoosingPortal = true
+        for modifier: RiftModifier? in [nil, .aegis] {
+            let option = RiftPortalOption(environment: .emberRun, risk: .charged, modifier: modifier)
+            model.stats.junctionFocus = option
+            let gate = GameVisualBuilders.makeJunctionPortal(option: option, seed: 12)
+            XCTAssertNil(gate.findEntity(named: "junctionCrossingVeil"))
+            let signs = JunctionSignals(gate: gate, option: option)
+            signs.update(time: 1, distance: 4, active: true, reduced: false)
+            XCTAssertTrue(signs.focus.isEnabled)
+            XCTAssertTrue(signs.meter.isEnabled)
+            XCTAssertEqual(signs.badge != nil, modifier != nil)
+            signs.update(time: 9, distance: 0.6, active: true, reduced: true)
+            XCTAssertFalse(signs.focus.isEnabled)
+            XCTAssertFalse(signs.meter.isEnabled)
+            XCTAssertFalse(signs.badge?.isEnabled ?? false)
+        }
+        model.isChoosingPortal = false
+        XCTAssertNil(model.stats.junctionFocus)
+        let passage = JunctionPassage()
+        passage.sample(0.5, eye: .zero, reduced: true)
+        XCTAssertFalse(passage.streaks.isEnabled)
+        XCTAssertFalse(passage.waves.dropFirst().contains { $0.isEnabled })
+        passage.sample(1, eye: .zero, reduced: false)
+        XCTAssertFalse(passage.root.isEnabled)
+    }
+
     func testJunctionLaneSelectionUsesNearestBodyLane() {
         XCTAssertEqual(RiftJunctionRules.nearestOptionIndex(headX: -0.8, laneSpacing: 0.75), 0)
         XCTAssertEqual(RiftJunctionRules.nearestOptionIndex(headX: 0, laneSpacing: 0.75), 1)
@@ -2051,8 +2115,37 @@ final class Endless_RunnerTests: XCTestCase {
         XCTAssertLessThan(simd_distance(node.position, first.translation), 0.0001)
     }
 
+    func testCosmeticPoolsUseAllSixModels() {
+        for family in ["token", "hazard_jump", "hazard_duck", "crystal_azure", "crystal_coral",
+                       "crystal_azure_charged", "crystal_coral_charged"] {
+            let ids = Set((0..<96).map { BiomeAssetID.varied(family, seed: UInt64($0)) })
+            XCTAssertEqual(ids.count, 6)
+            XCTAssertTrue(ids.isSubset(of: Set(BiomeAssetID.required)))
+        }
+    }
+
+    func testFoundryKeysStartClearOfEverySocket() {
+        for count in 2...5 {
+            let targets = FoundryPatternRules.targetPositions(count: count)
+            for offset in [false, true] {
+                let keys = targets.indices.map {
+                    FoundryPatternRules.startPosition(index: $0, targets: targets, offset: offset)
+                }
+                for (index, key) in keys.enumerated() {
+                    XCTAssertTrue((Float(0.52)...Float(2.05)).contains(key.y))
+                    for socket in targets {
+                        XCTAssertGreaterThan(simd_distance(key, socket), 0.43)
+                    }
+                    for other in keys.dropFirst(index + 1) {
+                        XCTAssertGreaterThan(simd_distance(key, other), 0.40)
+                    }
+                }
+            }
+        }
+    }
+
     func testEveryAuthoredAssetIsBundledAndLoads() async throws {
-        XCTAssertEqual(BiomeAssetID.required.count, 119)
+        XCTAssertEqual(BiomeAssetID.required.count, 212)
         XCTAssertEqual(Set(BiomeAssetID.required).count, BiomeAssetID.required.count)
         await BiomeAssetCatalog.preload()
         XCTAssertTrue(BiomeAssetCatalog.missingAssets.isEmpty, "Missing: \(BiomeAssetCatalog.missingAssets)")
@@ -2098,6 +2191,54 @@ final class Endless_RunnerTests: XCTestCase {
         for name in ["environment_stormPass", "environment_ghostGlass", "environment_crystalCave"] {
             let world = try XCTUnwrap(BiomeAssetCatalog.clone(name))
             XCTAssertFalse(BiomeAssetCatalog.motionBindings(in: world).isEmpty, name)
+        }
+    }
+
+    func testKineticLandmarksLoadBindAndRemainInTheDistance() async throws {
+        await BiomeAssetCatalog.preload()
+        let library = try XCTUnwrap(BiomeAssetCatalog.kineticLibrary)
+        XCTAssertTrue(library.isValid)
+        for biome in EnvironmentID.allCases {
+            for id in BiomeAssetID.kineticAssets(biome) {
+                let landmark = try XCTUnwrap(BiomeAssetCatalog.clone(id), id)
+                let bindings = BiomeAssetCatalog.motionBindings(in: landmark)
+                XCTAssertGreaterThanOrEqual(bindings.count, library.parts.filter { $0.asset == id }.count, id)
+                for time in [Float(0), 3, 6, 12, 18, 24] {
+                    for motion in bindings { motion.update(time: time) }
+                    XCTAssertLessThan(landmark.visualBounds(relativeTo: landmark).max.z, -12, id)
+                }
+                for entity in BiomeAssetCatalog.models(in: landmark) {
+                    XCTAssertNil(entity.components[CollisionComponent.self], id)
+                    XCTAssertNil(entity.components[InputTargetComponent.self], id)
+                }
+            }
+            for height in [Float(2.5), 1.86] {
+                let world = GameVisualBuilders.makePortalInterior(portalHeight: height, biome: biome)
+                let attached = world.children.filter { $0.name.hasPrefix("kinetic") }
+                XCTAssertEqual(attached.count, BiomeAssetID.kineticAssets(biome).count)
+                for entity in attached {
+                    XCTAssertEqual(entity.position.y, -(height - 2.5) * 0.5, accuracy: 0.0001)
+                    XCTAssertFalse(BiomeAssetCatalog.motionBindings(in: entity).isEmpty)
+                }
+            }
+        }
+    }
+
+    func testKineticPivotsAndLoopsMatchTheAuthoredRecipe() async throws {
+        await BiomeAssetCatalog.preload()
+        let library = try XCTUnwrap(BiomeAssetCatalog.kineticLibrary)
+        for part in library.parts {
+            let center = SIMD3(part.pivot[0], part.pivot[1], part.pivot[2])
+            for time in [Float(0), 3.7, 11.2, 23.99] {
+                let sample = part.sample(time: time, duration: library.duration)
+                let wrapped = part.sample(time: time + library.duration, duration: library.duration)
+                XCTAssertLessThan(simd_distance(sample.translation, wrapped.translation), 0.0002, part.role)
+                XCTAssertGreaterThan(abs(simd_dot(sample.rotation.vector, wrapped.rotation.vector)), 0.99999, part.role)
+                let wave = sin(2 * Float.pi * time / library.duration * Float(part.cycles) + part.phase)
+                let expected = center + SIMD3(part.travel[0], part.travel[1], part.travel[2]) * wave
+                let transformed = sample.translation + sample.rotation.act(center * sample.scale)
+                XCTAssertLessThan(simd_distance(transformed, expected), 0.0001, part.role)
+            }
         }
     }
 

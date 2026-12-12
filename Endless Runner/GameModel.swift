@@ -20,6 +20,7 @@ final class RunStats: ObservableObject {
     @Published var modifier: RiftModifier? = nil
     @Published var highestFlow: Int = 0
     @Published var nearMisses: Int = 0
+    @Published var junctionFocus: RiftPortalOption?
     @Published var portalsCrossed: Int = 0
     @Published var shieldsBroken: Int = 0
 }
@@ -46,8 +47,11 @@ final class GameModel: ObservableObject {
     /// Delayed until the crash hold and field-collapse animation have completed.
     @Published private(set) var isGameOverMenuVisible: Bool = false
     @Published var immersiveSpaceOpen: Bool = false
-    /// True during Normal mode's wordless three-rift recovery/choice event.
-    @Published var isChoosingPortal: Bool = false
+    /// True during Normal mode's three-rift recovery/choice event.
+    @Published var isChoosingPortal: Bool = false {
+        didSet { if !isChoosingPortal { stats.junctionFocus = nil } }
+    }
+    var reduceJunctionMotion = false
 
     /// Floor track slab is visual-only — play volume is unchanged when this is off.
     @Published var showsTrack: Bool {

@@ -18,20 +18,24 @@ struct PlayHUDView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            if gameModel.isTutorialRun {
-                Text("TUTORIAL")
-                    .font(.system(size: 13, weight: .medium, design: .monospaced))
-                    .tracking(3)
-                    .foregroundStyle(neon.opacity(0.85))
+            if gameModel.isChoosingPortal {
+                if let option = stats.junctionFocus { junctionReadout(option) }
             } else {
-                runReadout
-            }
+                if gameModel.isTutorialRun {
+                    Text("TUTORIAL")
+                        .font(.system(size: 13, weight: .medium, design: .monospaced))
+                        .tracking(3)
+                        .foregroundStyle(neon.opacity(0.85))
+                } else {
+                    runReadout
+                }
 
-            if gameModel.isPlaying, gameModel.isOffPlayfield {
-                offTrackBanner
-            }
+                if gameModel.isPlaying, gameModel.isOffPlayfield {
+                    offTrackBanner
+                }
 
-            controls
+                controls
+            }
         }
         .padding(.horizontal, 28)
         .padding(.vertical, 22)
@@ -39,13 +43,49 @@ struct PlayHUDView: View {
         .xenotechPanel(primary: neon, cornerRadius: 18)
         // Dissolve center HUD during overdrive / outro — coaching overlay owns the moment.
         .opacity(centerHUDOpacity)
-        .allowsHitTesting(centerHUDOpacity > 0)
+        .allowsHitTesting(centerHUDOpacity > 0 && !gameModel.isChoosingPortal)
+        .onChange(of: reduceMotion, initial: true) { _, enabled in gameModel.reduceJunctionMotion = enabled }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: stats.junctionFocus != nil)
         .accessibilityHidden(centerHUDOpacity == 0)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: gameModel.tutorialOverlayOpacity)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: gameModel.tutorialBannerText)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: gameModel.isOffPlayfield)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: gameModel.isChoosingPortal)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: gameModel.isGameOverMenuVisible)
+    }
+
+    /// The existing score attachment stays above the choices and fades before passage.
+    private func junctionReadout(_ option: RiftPortalOption) -> some View {
+        let color: Color = option.risk == .stable ? .mint : (option.risk == .charged ? .orange : .red)
+        return VStack(alignment: .leading, spacing: 9) {
+            HStack {
+                Text(option.environment.displayName)
+                    .font(.system(size: 20, weight: .bold))
+                Spacer()
+                HStack(spacing: 4) {
+                    ForEach(1...3, id: \.self) { tier in
+                        Image(systemName: "diamond.fill")
+                            .font(.system(size: 11))
+                            .foregroundStyle(tier <= option.risk.difficultyMarkerCount ? color : Color.white.opacity(0.22))
+                    }
+                }.accessibilityHidden(true)
+                Text(option.risk.choiceLabel)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(color)
+            }
+            if let modifier = option.modifier {
+                HStack(spacing: 8) {
+                    RiftModifierIcon(modifier: modifier, accent: gold, size: 19)
+                    Text(modifier.displayName).fontWeight(.semibold).foregroundStyle(gold)
+                    Text(modifier.choiceEffect)
+                }
+                .font(.system(size: 15))
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("No power-up").font(.system(size: 15)).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private var runReadout: some View {
@@ -191,7 +231,7 @@ struct PlayHUDView: View {
 
     private var centerHUDOpacity: Double {
         if !gameModel.isPlaying, !gameModel.isGameOver, !gameModel.isTutorialRun { return 0 }
-        if gameModel.isChoosingPortal { return 0 }
+        if gameModel.isChoosingPortal { return stats.junctionFocus == nil ? 0 : 1 }
         if gameModel.isGameOver, !gameModel.isGameOverMenuVisible { return 0 }
         // Keep Skip reachable for the whole tutorial (including auto-start / overdrive).
         // Only yield the center stage during the success banner.

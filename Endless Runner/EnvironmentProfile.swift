@@ -179,6 +179,40 @@ enum RiftModifier: String, CaseIterable, Equatable, Codable {
     var scoreBonusDecayInterval: Float { self == .bonusBank ? 1.5 : 0.75 }
 }
 
+extension RiftRisk {
+    var choiceLabel: String {
+        switch self {
+        case .stable: return "Easy · 1× score"
+        case .charged: return "Medium · 1.5× score"
+        case .unstable: return "Hard · 2× score"
+        }
+    }
+}
+
+extension RiftModifier {
+    var junctionAsset: String {
+        switch self {
+        case .tokenSurge: return "junction_surge"
+        case .aegis: return "junction_shield"
+        case .overdrive: return "junction_boost"
+        case .magnet: return "junction_magnet"
+        case .closeCall: return "junction_slip"
+        case .bonusBank: return "junction_bank"
+        }
+    }
+
+    var choiceEffect: String {
+        switch self {
+        case .tokenSurge: return "Double token value"
+        case .aegis: return "Blocks one hit"
+        case .overdrive: return "+25% score and faster bonus gains"
+        case .magnet: return "Reach pickups 16 cm farther"
+        case .closeCall: return "Wider near misses, double rewards"
+        case .bonusBank: return "Score bonus drains at half speed"
+        }
+    }
+}
+
 struct RiftPortalOption: Equatable {
     var environment: EnvironmentID
     var risk: RiftRisk
@@ -187,8 +221,7 @@ struct RiftPortalOption: Equatable {
 
 enum RiftJunctionRules {
     static let choiceSeconds: Float = 10
-    /// Lock just before the gate visually reaches the player so the destination
-    /// can swap behind the dark aperture without revealing the old palette.
+    /// Lock the lane just before the continuous pass through the selected aperture.
     static let commitLeadSeconds: Float = 0.25
     static let crossingSeconds: Float = 1.2
 

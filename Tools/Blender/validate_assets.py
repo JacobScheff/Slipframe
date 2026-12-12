@@ -19,21 +19,25 @@ track_segment rail_segment track_endcap start_pad token crystal_azure crystal_az
 crystal_coral crystal_coral_charged crystal_combined fx_shard gust_ribbon glyph_risk glyph_aegis
 glyph_overdrive glyph_precision glyph_lock glyph_magnet hazard_duck hazard_jump'''.split()
 SHARED += '''foundry_door_panel foundry_shape_sphere foundry_shape_cube foundry_shape_diamond
+foundry_socket_sphere foundry_socket_cube foundry_socket_diamond
 orbit_hoop_segment orbit_marker orbit_shutter_blade orbit_shutter_band orbit_shutter_rim
-orbit_shutter_hub'''.split()
+orbit_shutter_hub
+junction_difficulty junction_badge junction_surge junction_shield junction_boost junction_magnet junction_slip junction_bank junction_focus junction_path junction_wave junction_streaks'''.split()
 
 
 def check():
     manifest = json.loads((ART / 'manifest.json').read_text())
     records = {a['id']: a for a in manifest['assets']}
     expected = set(SHARED)
+    expected.update(['assembly_crucible','assembly_windharvester','assembly_resonancebloom','assembly_arcloom'])
     for base in ['hazard_duck','hazard_jump','token','crystal_azure','crystal_coral','crystal_azure_charged','crystal_coral_charged']:
-        expected.update(f'{base}_{i}' for i in [1,2])
+        expected.update(f'{base}_{i}' for i in range(1,6))
     for biome in BIOMES:
-        expected.update(f'wall_{biome}_{i}' for i in range(3))
+        expected.update(f'wall_{biome}_{i}' for i in range(6))
         expected.update(f'{kind}_{biome}' for kind in ['floor', 'prop', 'preview', 'environment'])
+        expected.add('landmark_'+biome)
         if biome != 'lowCrawl':
-            expected.update(f'prop_{biome}_{i}' for i in [1, 2])
+            expected.update(f'prop_{biome}_{i}' for i in range(1, 6))
     assert len(records) == len(manifest['assets']) == len(expected)
     assert set(records) == expected
     assert {p.stem for p in ART.glob('*.usdz')} == expected
@@ -100,6 +104,15 @@ def check():
                     p, q, r = [Gf.Vec3d(points[j]) for j in indices[i:i+3]]
                     assert Gf.Dot(Gf.Cross(q-p, r-p), (p+q+r)/3-center) < 0, (name, 'outward sky face')
         assert mesh_count == record['meshCount'] and triangle_count == record['triangles'], name
+        # The game finds these meshes by role after USD import.
+        signal_roles = {
+            'junction_difficulty': ('tier1', 'tier2', 'tier3'),
+            'junction_surge': ('fx0', 'fx1'), 'junction_shield': ('fx0', 'fx1'),
+            **{'junction_' + key: ('fx0', 'fx1', 'fx2') for key in ('boost', 'magnet', 'slip', 'bank')},
+            **{'junction_' + key: ('beam', 'spark') for key in ('focus', 'path', 'wave', 'streaks')},
+        }
+        for role in signal_roles.get(name, ()):
+            assert any('__' + role + '__' in mesh for mesh in mesh_names), (name, role)
         motion_role = {'environment_stormPass': '__motion_rotor__',
                        'environment_ghostGlass': '__motion_float__',
                        'environment_crystalCave': '__motion_float__'}.get(name)
@@ -132,7 +145,7 @@ def check():
         # following extreme rotation/scale test also bounds all the variants.
         box = bounds['prop_' + biome]
         variant_boxes = [box]
-        for variant in [1, 2]:
+        for variant in range(1, 6):
             other = bounds[f'prop_{biome}_{variant}']
             if biome not in ['vectorFoundry', 'orbitGate']:
                 assert all(a >= b-1e-5 for a, b in zip(other.GetMin(), box.GetMin())), (biome, variant)
@@ -149,6 +162,8 @@ def check():
                     point = rotation.TransformDir(tilt.TransformDir(point))
                     clearance = min(clearance, 3.05 - abs(point[0]))
     assert clearance > 1.85, ('scenery could enter the playable corridor', clearance)
+    import runpy
+    runpy.run_path(str(ROOT/'Tools/Blender/validate_kinetic_landmarks.py'),run_name='__main__')
     summary = dict(assets=len(records), triangles=sum(a['triangles'] for a in records.values()),
                    packageMiB=round(sum(a['bytes'] for a in records.values()) / 2**20, 2),
                    minimumSceneryInnerEdgeMeters=round(clearance, 3),

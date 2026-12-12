@@ -22,6 +22,176 @@ struct RiftMoteComponent: Component, Codable {
     }
 }
 
+
+// Shared timing for the preview, runtime and motion tests. Distances are metres.
+enum JunctionMotion {
+    static func ramp(_ value: Float, _ lo: Float, _ hi: Float) -> Float {
+        let u = min(1, max(0, (value - lo) / (hi - lo)))
+        return u * u * (3 - 2 * u)
+    }
+
+    static var commit: Float { RiftJunctionRules.choiceSeconds - RiftJunctionRules.commitLeadSeconds }
+
+    static func depth(elapsed: Float, origin: Float, head: Float) -> Float {
+        // Same slope on either side of commitment. Cross the eye plane halfway
+        // through the effect, including in rooms with a short track.
+        let passage = commit + 0.5 * RiftJunctionRules.crossingSeconds
+        return origin + (head - origin) * (elapsed / passage)
+    }
+
+    static func envelope(_ t: Float) -> Float {
+        ramp(t, 0, 0.19) * (1 - ramp(t, 0.64, 1))
+    }
+
+    struct Cue {
+        var offset = SIMD3<Float>.zero
+        var opacity: Float = 1
+    }
+
+    static func cue(_ modifier: RiftModifier, part: Int, phase p: Float) -> Cue {
+        let sweep = ramp(p, 0.12, 0.72)
+        let rest = ramp(p, 0.78, 0.99)
+        let travel = sweep - rest
+        var cue = Cue()
+        switch modifier {
+        case .tokenSurge:
+            cue.offset.x = (part == 0 ? 0.086 : -0.086) * (1 - travel)
+            cue.offset.y = 0.066 * (1 - travel)
+            cue.opacity = 0.08 + 0.92 * travel
+        case .aegis:
+            if part == 0 {
+                cue.offset.y = 0.068 * (1 - ramp(p, 0.12, 0.44))
+                cue.opacity = ramp(p, 0.08, 0.19) * (1 - ramp(p, 0.4, 0.47))
+            } else {
+                cue.opacity = ramp(p, 0.42, 0.5) * (1 - ramp(p, 0.52, 0.76))
+            }
+        case .overdrive:
+            let start = Float(part) * 0.15
+            cue.opacity = 0.22 + 0.78 * (ramp(p, start, start + 0.14) - rest)
+        case .magnet:
+            cue.offset.y = 0.043 - 0.078 * travel
+            cue.offset.x = (part == 0 ? 0.034 : (part == 1 ? -0.034 : 0)) * travel
+        case .closeCall:
+            let pass = ramp(p, 0.08, 0.69)
+            if part == 0 {
+                cue.offset = SIMD3(0.047 * sin(Float.pi * pass), -0.102 + 0.205 * pass, 0)
+                cue.opacity = 1 - ramp(p, 0.75, 0.95)
+                cue.opacity *= ramp(p, 0, 0.07)
+            } else {
+                cue.opacity = ramp(p, 0.32, 0.43) * (1 - ramp(p, 0.59, 0.84))
+                if part == 2 { cue.offset.y = 0.041 * ramp(p, 0.33, 0.81) }
+            }
+        case .bonusBank:
+            let start = 0.22 + Float(part) * 0.21
+            cue.opacity = 1 - 0.82 * (ramp(p, start, start + 0.09) - rest)
+        }
+        return cue
+    }
+}
+
+// Only the small, tagged meshes animate. No imported hierarchies are searched
+// during a frame and the view through the opening remains a live portal.
+@MainActor
+final class JunctionSignals {
+    let focus: Entity
+    let meter: Entity
+    let badge: Entity?
+    let option: RiftPortalOption
+    private var parts: [(node: Entity, home: SIMD3<Float>, index: Int)] = []
+
+    init(gate: Entity, option: RiftPortalOption) {
+        self.option = option
+        focus = gate.children.first { $0.name == "junctionFocus" } ?? Entity()
+        meter = gate.children.first { $0.name == "junctionDifficultyMarkers" } ?? Entity()
+        badge = gate.children.first { $0.name == "junctionModifierGlyph" }
+        if let badge {
+            for node in BiomeAssetCatalog.models(in: badge) {
+                for i in 0..<3 where BiomeAssetCatalog.hasRole(node, "fx\(i)") {
+                    parts.append((node, node.position, i))
+                }
+            }
+        }
+    }
+
+    func update(time: Float, distance: Float, active: Bool, reduced: Bool) {
+        // Clear all signs before they can fill the player's field of view.
+        let visibility = JunctionMotion.ramp(distance, 1.04, 1.85)
+        let pulse: Float = active && !reduced ? 0.5 + 0.5 * sin(time * 3.3) : 0
+        let visible = visibility > 0
+        meter.isEnabled = visible
+        badge?.isEnabled = visible
+        focus.isEnabled = visible && active
+        guard visible else { return }
+        let fade = OpacityComponent(opacity: visibility)
+        meter.components.set(fade)
+        badge?.components.set(fade)
+        if active { focus.components.set(fade) }
+        focus.scale = SIMD3(repeating: 1 + pulse * 0.022)
+        badge?.scale = SIMD3(repeating: active ? 1.05 + pulse * 0.04 : 1)
+        guard let modifier = option.modifier else { return }
+        let period: Float = modifier == .bonusBank ? 3.0 : 2.0
+        let phase = (time / period).truncatingRemainder(dividingBy: 1)
+        for part in parts {
+            let cue = JunctionMotion.cue(modifier, part: part.index, phase: reduced ? 0.57 : phase)
+            part.node.position = part.home + cue.offset
+            part.node.components.set(OpacityComponent(opacity: cue.opacity))
+        }
+    }
+}
+
+@MainActor
+final class JunctionPassage {
+    let root = Entity()
+    let streaks: Entity
+    let waves: [Entity]
+
+    init() {
+        streaks = BiomeAssetCatalog.clone("junction_streaks") ?? Entity()
+        waves = (0..<4).compactMap { _ in BiomeAssetCatalog.clone("junction_wave") }
+        root.name = "junctionWake"
+        root.addChild(streaks)
+        for wave in waves { root.addChild(wave) }
+        root.isEnabled = false
+    }
+
+    func lock(to color: UIColor) {
+        let ice = EnvironmentMaterials.lerpColor(color, .white, 0.48)
+        BiomeAssetCatalog.tint(root, role: "beam", color: color)
+        BiomeAssetCatalog.tint(root, role: "spark", color: ice)
+    }
+
+    func sample(_ t: Float, eye: SIMD3<Float>, reduced: Bool) {
+        let gain = JunctionMotion.envelope(t)
+        root.isEnabled = gain > 0
+        guard root.isEnabled else { return }
+        // The far wave releases down the track. Three closer wavefronts pass
+        // around the viewer. The camera and the destination geometry stay fixed.
+        root.position = eye
+        for (i, wave) in waves.enumerated() {
+            let far = i == 0
+            wave.isEnabled = far || !reduced
+            if !wave.isEnabled { continue }
+            let phase = far ? JunctionMotion.ramp(t, 0.36, 1)
+                : JunctionMotion.ramp(t, 0.06 + 0.115 * Float(i), 0.56 + 0.115 * Float(i))
+            let depth: Float = reduced ? 2.5 : (far ? 1.35 + 4.7 * phase : 3.65 - 3.27 * phase)
+            let radius: Float = reduced ? 1.56 : (far ? 0.88 + 1.05 * phase : 0.92 + 0.26 * phase)
+            wave.position = SIMD3(-eye.x * phase * (far && !reduced ? 0.77 : 0), 0, -depth)
+            wave.scale = SIMD3(radius, radius * 1.14, 1)
+            let sense: Float = i.isMultiple(of: 2) ? 1 : -1
+            wave.orientation = simd_quatf(angle: reduced ? 0 : sense * (0.22 * Float(i) + phase * 0.44), axis: SIMD3(0, 0, 1))
+            let fade: Float = far ? 1 : JunctionMotion.ramp(phase, 0, 0.2) * (1 - JunctionMotion.ramp(phase, 0.76, 1))
+            wave.components.set(OpacityComponent(opacity: gain * fade * (reduced ? 0.25 : 0.84)))
+        }
+        streaks.isEnabled = !reduced
+        if !reduced {
+            streaks.position.z = -3.56 + 1.78 * t
+            streaks.scale = SIMD3(1.28, 1.41, 1.46)
+            streaks.orientation = simd_quatf(angle: t * 0.16, axis: SIMD3(0, 0, 1))
+            streaks.components.set(OpacityComponent(opacity: gain * 0.83))
+        }
+    }
+}
+
 // MARK: - Coin biome tint
 
 /// Spawn-time Data Token colors per biome. Ember Run keeps the polished gold;
@@ -206,6 +376,14 @@ enum GameVisualBuilders {
             environment.position.y = -(portalHeight - 2.5) * 0.5
             root.addChild(environment)
         }
+        for id in BiomeAssetID.kineticAssets(biome) {
+            guard let landmark = BiomeAssetCatalog.clone(id) else { continue }
+            // Matches the existing floor offset in both main and choice portals.
+            // Landmarks are distant scenery, with no collision or input components.
+            landmark.position.y = -(portalHeight - 2.5) * 0.5
+            landmark.name = id.hasPrefix("landmark_") ? "kineticLandmark_\(biome.rawValue)" : "kineticAssembly_\(id)"
+            root.addChild(landmark)
+        }
         for (index, placement) in SceneryVariation.placements(biome: biome, seed: scenerySeed).enumerated() {
             guard let prop = BiomeAssetCatalog.clone(BiomeAssetID.prop(biome, variant: placement.variant)) else { continue }
             prop.name = "sceneryVariation_\(index)"
@@ -276,45 +454,31 @@ enum GameVisualBuilders {
         addPortalEnergy(to: root, name: "junctionEnergy", radii: SIMD2(0.422, 0.985), z: 0.22)
         BiomeAssetCatalog.tint(root, role: "tint_rim", color: color)
         BiomeAssetCatalog.tint(root, role: "tint_hot", color: EnvironmentMaterials.lerpColor(color, .white, 0.4))
-        let veil = ModelEntity(mesh: .generatePlane(width: 2.7, height: 2.15),
-                               materials: [UnlitMaterial(color: .black)])
-        veil.name = "junctionCrossingVeil"
-        veil.position.z = 0.10
-        veil.isEnabled = false
-        root.addChild(veil)
-        let markers = Entity()
-        markers.name = "junctionDifficultyMarkers"
-        markers.position = SIMD3(0, 1.15, 0.12)
         let riskColor: UIColor = option.risk == .stable ? .systemMint
             : (option.risk == .charged ? .systemOrange : .systemRed)
-        for index in 0..<option.risk.difficultyMarkerCount {
-            if let glyph = BiomeAssetCatalog.clone("glyph_risk") {
-                glyph.scale = SIMD3(repeating: 0.09)
-                glyph.position.x = (Float(index) - Float(option.risk.difficultyMarkerCount - 1) * 0.5) * 0.14
-                BiomeAssetCatalog.tint(glyph, role: "tint_glyph", color: riskColor)
-                markers.addChild(glyph)
-            }
+        let markers = BiomeAssetCatalog.clone("junction_difficulty") ?? Entity()
+        markers.name = "junctionDifficultyMarkers"
+        markers.position = SIMD3(0, 1.005, 0.287)
+        for tier in 1...option.risk.difficultyMarkerCount {
+            BiomeAssetCatalog.tint(markers, role: "tier\(tier)", color: riskColor)
         }
         root.addChild(markers)
+
+        let focus = BiomeAssetCatalog.clone("junction_focus") ?? Entity()
+        focus.name = "junctionFocus"
+        focus.position.z = 0.261
+        BiomeAssetCatalog.tint(focus, role: "beam", color: EnvironmentMaterials.lerpColor(color, .white, 0.5))
+        focus.isEnabled = false
+        root.addChild(focus)
         if let modifier = option.modifier {
-            let holder = Entity()
-            holder.name = "junctionModifierGlyph"
-            holder.position = SIMD3(0, -0.74, 0.25)
-            let id: String
-            switch modifier {
-            case .tokenSurge: id = "token"
-            case .aegis: id = "glyph_aegis"
-            case .overdrive: id = "glyph_overdrive"
-            case .magnet: id = "glyph_magnet"
-            case .closeCall: id = "glyph_precision"
-            case .bonusBank: id = "glyph_lock"
+            let badge = BiomeAssetCatalog.clone("junction_badge") ?? Entity()
+            badge.name = "junctionModifierGlyph"
+            badge.position = SIMD3(0, -0.58, 0.277)
+            if let icon = BiomeAssetCatalog.clone(modifier.junctionAsset) {
+                icon.position.z = 0.048
+                badge.addChild(icon)
             }
-            if let glyph = BiomeAssetCatalog.clone(id) {
-                glyph.scale = SIMD3(repeating: modifier == .tokenSurge ? 1.4 : 0.25)
-                BiomeAssetCatalog.tint(glyph, role: "tint_glyph", color: color)
-                holder.addChild(glyph)
-            }
-            root.addChild(holder)
+            root.addChild(badge)
         }
         return root
     }

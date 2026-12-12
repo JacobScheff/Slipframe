@@ -6,8 +6,8 @@
       "id": "crystal_azure",
       "file": "crystal_azure.usdz",
       "family": "crystal_azure",
-      "triangles": 110,
-      "meshCount": 2,
+      "triangles": 182,
+      "meshCount": 5,
       "boundsMin": [
         -0.06499999761581421,
         -0.06800000369548798,
@@ -20,14 +20,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 14710
+      "bytes": 22546
     },
     {
       "id": "crystal_azure_charged",
       "file": "crystal_azure_charged.usdz",
       "family": "crystal_azure_charged",
-      "triangles": 370,
-      "meshCount": 4,
+      "triangles": 506,
+      "meshCount": 7,
       "boundsMin": [
         -0.08699999749660492,
         -0.08699999749660492,
@@ -40,14 +40,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 40355
+      "bytes": 53991
     },
     {
       "id": "crystal_combined",
       "file": "crystal_combined.usdz",
       "family": "crystal_combined",
-      "triangles": 332,
-      "meshCount": 3,
+      "triangles": 748,
+      "meshCount": 6,
       "boundsMin": [
         -0.14499999582767487,
         -0.1599999964237213,
@@ -60,14 +60,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 35779
+      "bytes": 73118
     },
     {
       "id": "crystal_coral",
       "file": "crystal_coral.usdz",
       "family": "crystal_coral",
-      "triangles": 114,
-      "meshCount": 2,
+      "triangles": 186,
+      "meshCount": 5,
       "boundsMin": [
         -0.07000000029802322,
         -0.06800000369548798,
@@ -80,14 +80,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 15115
+      "bytes": 22937
     },
     {
       "id": "crystal_coral_charged",
       "file": "crystal_coral_charged.usdz",
       "family": "crystal_coral_charged",
-      "triangles": 374,
-      "meshCount": 4,
+      "triangles": 510,
+      "meshCount": 7,
       "boundsMin": [
         -0.08699999749660492,
         -0.08699999749660492,
@@ -100,14 +100,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 40758
+      "bytes": 54342
     },
     {
       "id": "environment_emberRun",
       "file": "environment_emberRun.usdz",
       "family": "environment_emberRun",
-      "triangles": 19312,
-      "meshCount": 30,
+      "triangles": 22916,
+      "meshCount": 38,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -120,14 +120,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 2318546
+      "bytes": 3360540
     },
     {
       "id": "environment_lowCrawl",
       "file": "environment_lowCrawl.usdz",
       "family": "environment_lowCrawl",
-      "triangles": 23592,
-      "meshCount": 30,
+      "triangles": 24836,
+      "meshCount": 38,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -140,14 +140,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 2731369
+      "bytes": 3343636
     },
     {
       "id": "floor_crystalCave",
       "file": "floor_crystalCave.usdz",
       "family": "floor_crystalCave",
-      "triangles": 360,
-      "meshCount": 2,
+      "triangles": 600,
+      "meshCount": 7,
       "boundsMin": [
         -1.0750000476837158,
         0.0029999995604157448,
@@ -155,19 +155,19 @@
       ],
       "boundsMax": [
         1.0750000476837158,
-        0.020999999716877937,
+        0.026999998837709427,
         0.4650000035762787
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 306888
+      "bytes": 329474
     },
     {
       "id": "floor_emberRun",
       "file": "floor_emberRun.usdz",
       "family": "floor_emberRun",
-      "triangles": 360,
-      "meshCount": 2,
+      "triangles": 600,
+      "meshCount": 7,
       "boundsMin": [
         -1.0750000476837158,
         0.0029999995604157448,
@@ -175,19 +175,19 @@
       ],
       "boundsMax": [
         1.0750000476837158,
-        0.020999999716877937,
+        0.026999998837709427,
         0.4650000035762787
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 243589
+      "bytes": 266173
     },
     {
       "id": "floor_ghostGlass",
       "file": "floor_ghostGlass.usdz",
       "family": "floor_ghostGlass",
-      "triangles": 360,
-      "meshCount": 2,
+      "triangles": 600,
+      "meshCount": 7,
       "boundsMin": [
         -1.0750000476837158,
         0.0029999995604157448,
@@ -195,19 +195,19 @@
       ],
       "boundsMax": [
         1.0750000476837158,
-        0.020999999716877937,
+        0.026999998837709427,
         0.4650000035762787
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 368137
+      "bytes": 390839
     },
     {
       "id": "floor_lowCrawl",
       "file": "floor_lowCrawl.usdz",
       "family": "floor_lowCrawl",
-      "triangles": 360,
-      "meshCount": 2,
+      "triangles": 600,
+      "meshCount": 7,
       "boundsMin": [
         -1.0750000476837158,
         0.0029999995604157448,
@@ -215,19 +215,19 @@
       ],
       "boundsMax": [
         1.0750000476837158,
-        0.020999999716877937,
+        0.026999998837709427,
         0.4650000035762787
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 258040
+      "bytes": 280575
     },
     {
       "id": "floor_stormPass",
       "file": "floor_stormPass.usdz",
       "family": "floor_stormPass",
-      "triangles": 360,
-      "meshCount": 2,
+      "triangles": 600,
+      "meshCount": 7,
       "boundsMin": [
         -1.0750000476837158,
         0.0029999995604157448,
@@ -235,19 +235,19 @@
       ],
       "boundsMax": [
         1.0750000476837158,
-        0.020999999716877937,
+        0.026999998837709427,
         0.4650000035762787
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 274147
+      "bytes": 296732
     },
     {
       "id": "floor_summitStep",
       "file": "floor_summitStep.usdz",
       "family": "floor_summitStep",
-      "triangles": 360,
-      "meshCount": 2,
+      "triangles": 600,
+      "meshCount": 7,
       "boundsMin": [
         -1.0750000476837158,
         0.0029999995604157448,
@@ -255,19 +255,19 @@
       ],
       "boundsMax": [
         1.0750000476837158,
-        0.020999999716877937,
+        0.026999998837709427,
         0.4650000035762787
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 353622
+      "bytes": 376224
     },
     {
       "id": "fx_shard",
       "file": "fx_shard.usdz",
       "family": "fx_shard",
-      "triangles": 24,
-      "meshCount": 1,
+      "triangles": 40,
+      "meshCount": 2,
       "boundsMin": [
         -1.0,
         -1.0,
@@ -280,14 +280,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 5154
+      "bytes": 7227
     },
     {
       "id": "glyph_aegis",
       "file": "glyph_aegis.usdz",
       "family": "glyph_aegis",
-      "triangles": 16,
-      "meshCount": 1,
+      "triangles": 192,
+      "meshCount": 3,
       "boundsMin": [
         -0.41999998688697815,
         -0.5,
@@ -300,34 +300,34 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 4477
+      "bytes": 20992
     },
     {
       "id": "glyph_lock",
       "file": "glyph_lock.usdz",
       "family": "glyph_lock",
-      "triangles": 28,
-      "meshCount": 1,
+      "triangles": 204,
+      "meshCount": 3,
       "boundsMin": [
-        -0.4000000059604645,
+        -0.40299999713897705,
         -0.44999998807907104,
         -0.03999999910593033
       ],
       "boundsMax": [
-        0.4000000059604645,
+        0.40299999713897705,
         0.5,
         0.03999999910593033
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 5717
+      "bytes": 22240
     },
     {
       "id": "glyph_magnet",
       "file": "glyph_magnet.usdz",
       "family": "glyph_magnet",
-      "triangles": 316,
-      "meshCount": 1,
+      "triangles": 492,
+      "meshCount": 3,
       "boundsMin": [
         -0.44999998807907104,
         -0.5,
@@ -340,14 +340,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 33630
+      "bytes": 50136
     },
     {
       "id": "glyph_overdrive",
       "file": "glyph_overdrive.usdz",
       "family": "glyph_overdrive",
-      "triangles": 20,
-      "meshCount": 1,
+      "triangles": 196,
+      "meshCount": 3,
       "boundsMin": [
         -0.4000000059604645,
         -0.550000011920929,
@@ -360,14 +360,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 4901
+      "bytes": 21418
     },
     {
       "id": "glyph_precision",
       "file": "glyph_precision.usdz",
       "family": "glyph_precision",
-      "triangles": 44,
-      "meshCount": 1,
+      "triangles": 220,
+      "meshCount": 3,
       "boundsMin": [
         -0.5,
         -0.5,
@@ -380,14 +380,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 7315
+      "bytes": 23834
     },
     {
       "id": "glyph_risk",
       "file": "glyph_risk.usdz",
       "family": "glyph_risk",
-      "triangles": 12,
-      "meshCount": 1,
+      "triangles": 188,
+      "meshCount": 3,
       "boundsMin": [
         -0.5,
         -0.5,
@@ -400,14 +400,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 4086
+      "bytes": 20599
     },
     {
       "id": "gust_ribbon",
       "file": "gust_ribbon.usdz",
       "family": "gust_ribbon",
-      "triangles": 300,
-      "meshCount": 2,
+      "triangles": 372,
+      "meshCount": 3,
       "boundsMin": [
         -0.4999999403953552,
         -0.0948655754327774,
@@ -420,14 +420,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 33805
+      "bytes": 40762
     },
     {
       "id": "hazard_duck",
       "file": "hazard_duck.usdz",
       "family": "hazard_duck",
-      "triangles": 2160,
-      "meshCount": 5,
+      "triangles": 2556,
+      "meshCount": 11,
       "boundsMin": [
         -1.25,
         -0.375,
@@ -440,14 +440,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 438578
+      "bytes": 476034
     },
     {
       "id": "hazard_jump",
       "file": "hazard_jump.usdz",
       "family": "hazard_jump",
-      "triangles": 540,
-      "meshCount": 3,
+      "triangles": 936,
+      "meshCount": 7,
       "boundsMin": [
         -1.25,
         -0.07000000029802322,
@@ -460,14 +460,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 371533
+      "bytes": 408537
     },
     {
       "id": "preview_emberRun",
       "file": "preview_emberRun.usdz",
       "family": "preview_emberRun",
-      "triangles": 1032,
-      "meshCount": 6,
+      "triangles": 1544,
+      "meshCount": 10,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -480,14 +480,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 316600
+      "bytes": 364141
     },
     {
       "id": "preview_lowCrawl",
       "file": "preview_lowCrawl.usdz",
       "family": "preview_lowCrawl",
-      "triangles": 1680,
-      "meshCount": 5,
+      "triangles": 2192,
+      "meshCount": 9,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -500,14 +500,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 390540
+      "bytes": 438051
     },
     {
       "id": "prop_emberRun",
       "file": "prop_emberRun.usdz",
       "family": "prop_emberRun",
-      "triangles": 268,
-      "meshCount": 3,
+      "triangles": 616,
+      "meshCount": 6,
       "boundsMin": [
         -0.6444874405860901,
         -0.14304101467132568,
@@ -520,14 +520,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 402487
+      "bytes": 435168
     },
     {
       "id": "prop_lowCrawl",
       "file": "prop_lowCrawl.usdz",
       "family": "prop_lowCrawl",
-      "triangles": 660,
-      "meshCount": 4,
+      "triangles": 1016,
+      "meshCount": 9,
       "boundsMin": [
         -0.4099999964237213,
         -6.217249626115146e-17,
@@ -540,14 +540,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 433247
+      "bytes": 466738
     },
     {
       "id": "rail_segment",
       "file": "rail_segment.usdz",
       "family": "rail_segment",
-      "triangles": 300,
-      "meshCount": 3,
+      "triangles": 392,
+      "meshCount": 6,
       "boundsMin": [
         -0.07000000029802322,
         -0.054999999701976776,
@@ -560,14 +560,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 34345
+      "bytes": 43876
     },
     {
       "id": "start_pad",
       "file": "start_pad.usdz",
       "family": "start_pad",
-      "triangles": 540,
-      "meshCount": 3,
+      "triangles": 780,
+      "meshCount": 6,
       "boundsMin": [
         -1.25,
         -0.013000000268220901,
@@ -575,19 +575,19 @@
       ],
       "boundsMax": [
         1.25,
-        0.028500013053417206,
+        0.03500000014901161,
         0.3199999928474426
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 58874
+      "bytes": 81529
     },
     {
       "id": "token",
       "file": "token.usdz",
       "family": "token",
-      "triangles": 392,
-      "meshCount": 3,
+      "triangles": 728,
+      "meshCount": 5,
       "boundsMin": [
         -0.09999999403953552,
         -0.0860000029206276,
@@ -600,14 +600,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 41516
+      "bytes": 71598
     },
     {
       "id": "track_endcap",
       "file": "track_endcap.usdz",
       "family": "track_endcap",
-      "triangles": 240,
-      "meshCount": 2,
+      "triangles": 456,
+      "meshCount": 4,
       "boundsMin": [
         -1.600000023841858,
         -0.02250000089406967,
@@ -620,14 +620,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 27656
+      "bytes": 47856
     },
     {
       "id": "track_segment",
       "file": "track_segment.usdz",
       "family": "track_segment",
-      "triangles": 900,
-      "meshCount": 5,
+      "triangles": 1212,
+      "meshCount": 10,
       "boundsMin": [
         -1.600000023841858,
         -0.05000000074505806,
@@ -635,19 +635,19 @@
       ],
       "boundsMax": [
         1.600000023841858,
-        0.03400000184774399,
+        0.04650000110268593,
         0.5
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 94982
+      "bytes": 122001
     },
     {
       "id": "wall_emberRun_0",
       "file": "wall_emberRun_0.usdz",
       "family": "wall_emberRun_0",
-      "triangles": 1046,
-      "meshCount": 6,
+      "triangles": 1958,
+      "meshCount": 15,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -660,14 +660,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 314383
+      "bytes": 398111
     },
     {
       "id": "wall_emberRun_1",
       "file": "wall_emberRun_1.usdz",
       "family": "emberRun",
-      "triangles": 324,
-      "meshCount": 5,
+      "triangles": 1284,
+      "meshCount": 14,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -680,14 +680,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 241206
+      "bytes": 329281
     },
     {
       "id": "wall_emberRun_2",
       "file": "wall_emberRun_2.usdz",
       "family": "emberRun",
-      "triangles": 376,
-      "meshCount": 5,
+      "triangles": 1384,
+      "meshCount": 14,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -700,14 +700,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 246486
+      "bytes": 338680
     },
     {
       "id": "wall_lowCrawl_0",
       "file": "wall_lowCrawl_0.usdz",
       "family": "wall_lowCrawl_0",
-      "triangles": 1852,
-      "meshCount": 5,
+      "triangles": 2804,
+      "meshCount": 13,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -720,14 +720,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 407191
+      "bytes": 494025
     },
     {
       "id": "wall_lowCrawl_1",
       "file": "wall_lowCrawl_1.usdz",
       "family": "lowCrawl",
-      "triangles": 420,
-      "meshCount": 4,
+      "triangles": 1420,
+      "meshCount": 12,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -740,13 +740,33 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 265865
+      "bytes": 356929
     },
     {
       "id": "wall_lowCrawl_2",
       "file": "wall_lowCrawl_2.usdz",
       "family": "lowCrawl",
-      "triangles": 1024,
+      "triangles": 2072,
+      "meshCount": 12,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 416230
+    },
+    {
+      "id": "wall_ghostGlass_0",
+      "file": "wall_ghostGlass_0.usdz",
+      "family": "wall_ghostGlass_0",
+      "triangles": 1464,
       "meshCount": 4,
       "boundsMin": [
         -0.3499999940395355,
@@ -760,13 +780,13 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 320951
+      "bytes": 146940
     },
     {
-      "id": "wall_ghostGlass_0",
-      "file": "wall_ghostGlass_0.usdz",
-      "family": "wall_ghostGlass_0",
-      "triangles": 1088,
+      "id": "wall_ghostGlass_1",
+      "file": "wall_ghostGlass_1.usdz",
+      "family": "wall_ghostGlass_1",
+      "triangles": 1188,
       "meshCount": 3,
       "boundsMin": [
         -0.3499999940395355,
@@ -780,34 +800,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 113895
-    },
-    {
-      "id": "wall_ghostGlass_1",
-      "file": "wall_ghostGlass_1.usdz",
-      "family": "wall_ghostGlass_1",
-      "triangles": 696,
-      "meshCount": 2,
-      "boundsMin": [
-        -0.3499999940395355,
-        -0.8999999761581421,
-        -0.3499999940395355
-      ],
-      "boundsMax": [
-        0.3499999940395355,
-        0.8999999761581421,
-        0.3499999940395355
-      ],
-      "metersPerUnit": 1.0,
-      "upAxis": "Y",
-      "bytes": 73540
+      "bytes": 116489
     },
     {
       "id": "wall_ghostGlass_2",
       "file": "wall_ghostGlass_2.usdz",
       "family": "wall_ghostGlass_2",
-      "triangles": 696,
-      "meshCount": 2,
+      "triangles": 1304,
+      "meshCount": 3,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -820,14 +820,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 73895
+      "bytes": 126739
     },
     {
       "id": "prop_ghostGlass",
       "file": "prop_ghostGlass.usdz",
       "family": "prop_ghostGlass",
-      "triangles": 304,
-      "meshCount": 2,
+      "triangles": 400,
+      "meshCount": 3,
       "boundsMin": [
         -0.48500001430511475,
         0.04999995231628418,
@@ -840,14 +840,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 35714
+      "bytes": 44786
     },
     {
       "id": "preview_ghostGlass",
       "file": "preview_ghostGlass.usdz",
       "family": "preview_ghostGlass",
-      "triangles": 908,
-      "meshCount": 4,
+      "triangles": 1420,
+      "meshCount": 8,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -860,14 +860,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 95724
+      "bytes": 143195
     },
     {
       "id": "environment_ghostGlass",
       "file": "environment_ghostGlass.usdz",
       "family": "environment_ghostGlass",
-      "triangles": 17200,
-      "meshCount": 28,
+      "triangles": 24696,
+      "meshCount": 35,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -880,14 +880,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 1707508
+      "bytes": 3125838
     },
     {
       "id": "wall_stormPass_0",
       "file": "wall_stormPass_0.usdz",
       "family": "stormPass",
-      "triangles": 1572,
-      "meshCount": 4,
+      "triangles": 2524,
+      "meshCount": 12,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -900,14 +900,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 395130
+      "bytes": 482020
     },
     {
       "id": "wall_stormPass_1",
       "file": "wall_stormPass_1.usdz",
       "family": "stormPass",
-      "triangles": 420,
-      "meshCount": 4,
+      "triangles": 1420,
+      "meshCount": 12,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -920,14 +920,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 281967
+      "bytes": 373085
     },
     {
       "id": "wall_stormPass_2",
       "file": "wall_stormPass_2.usdz",
       "family": "stormPass",
-      "triangles": 1024,
-      "meshCount": 4,
+      "triangles": 2072,
+      "meshCount": 12,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -940,14 +940,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 337056
+      "bytes": 432473
     },
     {
       "id": "prop_stormPass",
       "file": "prop_stormPass.usdz",
       "family": "prop_stormPass",
-      "triangles": 886,
-      "meshCount": 4,
+      "triangles": 1598,
+      "meshCount": 9,
       "boundsMin": [
         -0.375,
         -7.105427198782324e-17,
@@ -960,14 +960,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 522365
+      "bytes": 586405
     },
     {
       "id": "preview_stormPass",
       "file": "preview_stormPass.usdz",
       "family": "stormPass",
-      "triangles": 2268,
-      "meshCount": 5,
+      "triangles": 2780,
+      "meshCount": 9,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -980,14 +980,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 463960
+      "bytes": 511601
     },
     {
       "id": "environment_stormPass",
       "file": "environment_stormPass.usdz",
       "family": "environment_stormPass",
-      "triangles": 23436,
-      "meshCount": 29,
+      "triangles": 24852,
+      "meshCount": 36,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -1000,14 +1000,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 2749177
+      "bytes": 3921345
     },
     {
       "id": "wall_crystalCave_0",
       "file": "wall_crystalCave_0.usdz",
       "family": "crystalCave",
-      "triangles": 556,
-      "meshCount": 6,
+      "triangles": 1508,
+      "meshCount": 14,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -1020,14 +1020,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 330733
+      "bytes": 417538
     },
     {
       "id": "wall_crystalCave_1",
       "file": "wall_crystalCave_1.usdz",
       "family": "crystalCave",
-      "triangles": 258,
-      "meshCount": 4,
+      "triangles": 1258,
+      "meshCount": 12,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -1040,14 +1040,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 297700
+      "bytes": 388847
     },
     {
       "id": "wall_crystalCave_2",
       "file": "wall_crystalCave_2.usdz",
       "family": "crystalCave",
-      "triangles": 382,
-      "meshCount": 6,
+      "triangles": 1430,
+      "meshCount": 14,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -1060,14 +1060,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 310583
+      "bytes": 405968
     },
     {
       "id": "prop_crystalCave",
       "file": "prop_crystalCave.usdz",
       "family": "prop_crystalCave",
-      "triangles": 370,
-      "meshCount": 5,
+      "triangles": 750,
+      "meshCount": 8,
       "boundsMin": [
         -0.6479907631874084,
         -0.10274387151002884,
@@ -1080,14 +1080,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 521386
+      "bytes": 557082
     },
     {
       "id": "preview_crystalCave",
       "file": "preview_crystalCave.usdz",
       "family": "crystalCave",
-      "triangles": 1076,
-      "meshCount": 6,
+      "triangles": 1588,
+      "meshCount": 10,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -1100,14 +1100,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 379780
+      "bytes": 427330
     },
     {
       "id": "environment_crystalCave",
       "file": "environment_crystalCave.usdz",
       "family": "environment_crystalCave",
-      "triangles": 18958,
-      "meshCount": 33,
+      "triangles": 22154,
+      "meshCount": 40,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -1120,14 +1120,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 2359371
+      "bytes": 3450365
     },
     {
       "id": "wall_summitStep_0",
       "file": "wall_summitStep_0.usdz",
       "family": "summitStep",
-      "triangles": 568,
-      "meshCount": 6,
+      "triangles": 1480,
+      "meshCount": 16,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -1140,14 +1140,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 381362
+      "bytes": 465420
     },
     {
       "id": "wall_summitStep_1",
       "file": "wall_summitStep_1.usdz",
       "family": "summitStep",
-      "triangles": 324,
-      "meshCount": 5,
+      "triangles": 1284,
+      "meshCount": 15,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -1160,14 +1160,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 351585
+      "bytes": 440048
     },
     {
       "id": "wall_summitStep_2",
       "file": "wall_summitStep_2.usdz",
       "family": "summitStep",
-      "triangles": 376,
-      "meshCount": 6,
+      "triangles": 1384,
+      "meshCount": 16,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -1180,14 +1180,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 359979
+      "bytes": 452601
     },
     {
       "id": "prop_summitStep",
       "file": "prop_summitStep.usdz",
       "family": "prop_summitStep",
-      "triangles": 208,
-      "meshCount": 3,
+      "triangles": 436,
+      "meshCount": 7,
       "boundsMin": [
         -0.6444874405860901,
         -0.14304101467132568,
@@ -1200,14 +1200,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 576481
+      "bytes": 598912
     },
     {
       "id": "preview_summitStep",
       "file": "preview_summitStep.usdz",
       "family": "summitStep",
-      "triangles": 740,
-      "meshCount": 5,
+      "triangles": 1252,
+      "meshCount": 9,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -1220,14 +1220,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 398023
+      "bytes": 445683
     },
     {
       "id": "environment_summitStep",
       "file": "environment_summitStep.usdz",
       "family": "environment_summitStep",
-      "triangles": 15629,
-      "meshCount": 31,
+      "triangles": 18417,
+      "meshCount": 36,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -1240,14 +1240,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 2171080
+      "bytes": 3496098
     },
     {
       "id": "rift_frame",
       "file": "rift_frame.usdz",
       "family": "01_Shared_RiftKit",
-      "triangles": 6116,
-      "meshCount": 6,
+      "triangles": 7572,
+      "meshCount": 11,
       "boundsMin": [
         -2.239269733428955,
         -1.5433052778244019,
@@ -1260,7 +1260,7 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 593640
+      "bytes": 723525
     },
     {
       "id": "rift_aperture",
@@ -1286,8 +1286,8 @@
       "id": "rift_energy",
       "file": "rift_energy.usdz",
       "family": "01_Shared_RiftKit",
-      "triangles": 1216,
-      "meshCount": 2,
+      "triangles": 2112,
+      "meshCount": 3,
       "boundsMin": [
         -1.0119999647140503,
         -1.0119999647140503,
@@ -1300,27 +1300,27 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 120608
+      "bytes": 198327
     },
     {
       "id": "junction_frame",
       "file": "junction_frame.usdz",
       "family": "01_Shared_RiftKit",
-      "triangles": 2752,
-      "meshCount": 5,
+      "triangles": 4208,
+      "meshCount": 10,
       "boundsMin": [
-        -0.48500001430511475,
+        -0.48727530241012573,
         -1.1024999618530273,
         -0.10000000149011612
       ],
       "boundsMax": [
-        0.48500001430511475,
+        0.48727530241012573,
         1.1125000715255737,
         0.2475000023841858
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 269439
+      "bytes": 399172
     },
     {
       "id": "junction_aperture",
@@ -1346,8 +1346,8 @@
       "id": "prop_emberRun_1",
       "file": "prop_emberRun_1.usdz",
       "family": "emberRun",
-      "triangles": 536,
-      "meshCount": 3,
+      "triangles": 884,
+      "meshCount": 6,
       "boundsMin": [
         -0.6444874405860901,
         -0.14304101467132568,
@@ -1360,14 +1360,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 429290
+      "bytes": 461995
     },
     {
       "id": "prop_emberRun_2",
       "file": "prop_emberRun_2.usdz",
       "family": "emberRun",
-      "triangles": 320,
-      "meshCount": 3,
+      "triangles": 668,
+      "meshCount": 6,
       "boundsMin": [
         -0.6444874405860901,
         -0.14304101467132568,
@@ -1380,14 +1380,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 408007
+      "bytes": 440682
     },
     {
       "id": "prop_summitStep_1",
       "file": "prop_summitStep_1.usdz",
       "family": "summitStep",
-      "triangles": 416,
-      "meshCount": 3,
+      "triangles": 644,
+      "meshCount": 7,
       "boundsMin": [
         -0.6444874405860901,
         -0.14304101467132568,
@@ -1400,14 +1400,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 600069
+      "bytes": 622550
     },
     {
       "id": "prop_summitStep_2",
       "file": "prop_summitStep_2.usdz",
       "family": "summitStep",
-      "triangles": 260,
-      "meshCount": 3,
+      "triangles": 488,
+      "meshCount": 7,
       "boundsMin": [
         -0.6444874405860901,
         -0.14304101467132568,
@@ -1420,14 +1420,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 582382
+      "bytes": 604871
     },
     {
       "id": "prop_ghostGlass_1",
       "file": "prop_ghostGlass_1.usdz",
       "family": "prop_ghostGlass_1",
-      "triangles": 252,
-      "meshCount": 2,
+      "triangles": 348,
+      "meshCount": 3,
       "boundsMin": [
         -0.48500001430511475,
         0.04999995231628418,
@@ -1440,14 +1440,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 29536
+      "bytes": 38612
     },
     {
       "id": "prop_ghostGlass_2",
       "file": "prop_ghostGlass_2.usdz",
       "family": "prop_ghostGlass_2",
-      "triangles": 420,
-      "meshCount": 2,
+      "triangles": 516,
+      "meshCount": 3,
       "boundsMin": [
         -0.48500001430511475,
         0.04999995231628418,
@@ -1460,14 +1460,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 46390
+      "bytes": 55457
     },
     {
       "id": "prop_stormPass_1",
       "file": "prop_stormPass_1.usdz",
       "family": "stormPass",
-      "triangles": 1006,
-      "meshCount": 4,
+      "triangles": 1718,
+      "meshCount": 9,
       "boundsMin": [
         -0.375,
         -6.165003575137317e-17,
@@ -1480,14 +1480,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 534991
+      "bytes": 599010
     },
     {
       "id": "prop_stormPass_2",
       "file": "prop_stormPass_2.usdz",
       "family": "stormPass",
-      "triangles": 1094,
-      "meshCount": 4,
+      "triangles": 1806,
+      "meshCount": 9,
       "boundsMin": [
         -0.375,
         -6.541172230501932e-17,
@@ -1500,14 +1500,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 543086
+      "bytes": 607126
     },
     {
       "id": "prop_crystalCave_1",
       "file": "prop_crystalCave_1.usdz",
       "family": "crystalCave",
-      "triangles": 740,
-      "meshCount": 5,
+      "triangles": 1120,
+      "meshCount": 7,
       "boundsMin": [
         -0.6479907631874084,
         -0.10274387151002884,
@@ -1520,14 +1520,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 557457
+      "bytes": 592815
     },
     {
       "id": "prop_crystalCave_2",
       "file": "prop_crystalCave_2.usdz",
       "family": "crystalCave",
-      "triangles": 422,
-      "meshCount": 5,
+      "triangles": 802,
+      "meshCount": 8,
       "boundsMin": [
         -0.6479907631874084,
         -0.10274387151002884,
@@ -1540,14 +1540,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 527306
+      "bytes": 563069
     },
     {
       "id": "hazard_duck_1",
       "file": "hazard_duck_1.usdz",
       "family": "lowCrawl",
-      "triangles": 408,
-      "meshCount": 4,
+      "triangles": 828,
+      "meshCount": 10,
       "boundsMin": [
         -1.25,
         -0.375,
@@ -1560,14 +1560,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 263900
+      "bytes": 303653
     },
     {
       "id": "hazard_duck_2",
       "file": "hazard_duck_2.usdz",
       "family": "lowCrawl",
-      "triangles": 660,
-      "meshCount": 3,
+      "triangles": 1104,
+      "meshCount": 9,
       "boundsMin": [
         -1.25,
         -0.375,
@@ -1580,14 +1580,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 288899
+      "bytes": 330750
     },
     {
       "id": "hazard_jump_1",
       "file": "hazard_jump_1.usdz",
       "family": "summitStep",
-      "triangles": 168,
-      "meshCount": 3,
+      "triangles": 588,
+      "meshCount": 7,
       "boundsMin": [
         -1.25,
         -0.07000000029802322,
@@ -1600,14 +1600,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 334981
+      "bytes": 374125
     },
     {
       "id": "hazard_jump_2",
       "file": "hazard_jump_2.usdz",
       "family": "summitStep",
-      "triangles": 208,
-      "meshCount": 3,
+      "triangles": 652,
+      "meshCount": 7,
       "boundsMin": [
         -1.25,
         -0.07000000029802322,
@@ -1620,14 +1620,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 339504
+      "bytes": 380624
     },
     {
       "id": "token_1",
       "file": "token_1.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 180,
-      "meshCount": 3,
+      "triangles": 572,
+      "meshCount": 5,
       "boundsMin": [
         -0.09999999403953552,
         -0.0860000029206276,
@@ -1640,14 +1640,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 21469
+      "bytes": 56530
     },
     {
       "id": "token_2",
       "file": "token_2.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 178,
-      "meshCount": 3,
+      "triangles": 626,
+      "meshCount": 5,
       "boundsMin": [
         -0.09999999403953552,
         -0.0860000029206276,
@@ -1660,14 +1660,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 21573
+      "bytes": 61236
     },
     {
       "id": "crystal_azure_1",
       "file": "crystal_azure_1.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 110,
-      "meshCount": 2,
+      "triangles": 194,
+      "meshCount": 5,
       "boundsMin": [
         -0.06499999761581421,
         -0.06800000369548798,
@@ -1680,14 +1680,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 14719
+      "bytes": 23669
     },
     {
       "id": "crystal_azure_2",
       "file": "crystal_azure_2.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 110,
-      "meshCount": 2,
+      "triangles": 206,
+      "meshCount": 5,
       "boundsMin": [
         -0.06499999761581421,
         -0.06800000369548798,
@@ -1700,14 +1700,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 14798
+      "bytes": 24802
     },
     {
       "id": "crystal_coral_1",
       "file": "crystal_coral_1.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 114,
-      "meshCount": 2,
+      "triangles": 198,
+      "meshCount": 5,
       "boundsMin": [
         -0.07000000029802322,
         -0.06800000369548798,
@@ -1720,14 +1720,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 15122
+      "bytes": 24040
     },
     {
       "id": "crystal_coral_2",
       "file": "crystal_coral_2.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 114,
-      "meshCount": 2,
+      "triangles": 210,
+      "meshCount": 5,
       "boundsMin": [
         -0.07000000029802322,
         -0.06800000369548798,
@@ -1740,14 +1740,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 15230
+      "bytes": 25207
     },
     {
       "id": "crystal_azure_charged_1",
       "file": "crystal_azure_charged_1.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 370,
-      "meshCount": 4,
+      "triangles": 518,
+      "meshCount": 7,
       "boundsMin": [
         -0.08699999749660492,
         -0.08699999749660492,
@@ -1760,14 +1760,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 40397
+      "bytes": 55084
     },
     {
       "id": "crystal_azure_charged_2",
       "file": "crystal_azure_charged_2.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 370,
-      "meshCount": 4,
+      "triangles": 530,
+      "meshCount": 7,
       "boundsMin": [
         -0.08699999749660492,
         -0.08699999749660492,
@@ -1780,14 +1780,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 40423
+      "bytes": 56180
     },
     {
       "id": "crystal_coral_charged_1",
       "file": "crystal_coral_charged_1.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 374,
-      "meshCount": 4,
+      "triangles": 522,
+      "meshCount": 7,
       "boundsMin": [
         -0.08699999749660492,
         -0.08699999749660492,
@@ -1800,14 +1800,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 40789
+      "bytes": 55466
     },
     {
       "id": "crystal_coral_charged_2",
       "file": "crystal_coral_charged_2.usdz",
       "family": "03_Shared_Pickups",
-      "triangles": 374,
-      "meshCount": 4,
+      "triangles": 534,
+      "meshCount": 7,
       "boundsMin": [
         -0.08699999749660492,
         -0.08699999749660492,
@@ -1820,14 +1820,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 40863
+      "bytes": 56568
     },
     {
       "id": "environment_orbitGate",
       "file": "environment_orbitGate.usdz",
       "family": "environment_orbitGate",
-      "triangles": 16780,
-      "meshCount": 17,
+      "triangles": 24388,
+      "meshCount": 26,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -1840,14 +1840,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 1610995
+      "bytes": 3352903
     },
     {
       "id": "environment_vectorFoundry",
       "file": "environment_vectorFoundry.usdz",
       "family": "environment_vectorFoundry",
-      "triangles": 11608,
-      "meshCount": 14,
+      "triangles": 24616,
+      "meshCount": 23,
       "boundsMin": [
         -140.0,
         -140.0,
@@ -1860,14 +1860,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 1143081
+      "bytes": 3072049
     },
     {
       "id": "floor_orbitGate",
       "file": "floor_orbitGate.usdz",
       "family": "floor_orbitGate",
-      "triangles": 900,
-      "meshCount": 4,
+      "triangles": 1140,
+      "meshCount": 9,
       "boundsMin": [
         -1.0750000476837158,
         -0.05000000074505806,
@@ -1880,14 +1880,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 92506
+      "bytes": 115066
     },
     {
       "id": "floor_vectorFoundry",
       "file": "floor_vectorFoundry.usdz",
       "family": "floor_vectorFoundry",
-      "triangles": 660,
-      "meshCount": 4,
+      "triangles": 996,
+      "meshCount": 10,
       "boundsMin": [
         -1.0750000476837158,
         -0.05000000074505806,
@@ -1900,14 +1900,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 70501
+      "bytes": 97746
     },
     {
       "id": "foundry_door_panel",
       "file": "foundry_door_panel.usdz",
       "family": "foundry_door_panel",
-      "triangles": 540,
-      "meshCount": 5,
+      "triangles": 4220,
+      "meshCount": 18,
       "boundsMin": [
         -0.7850000262260437,
         -1.1749999523162842,
@@ -1916,78 +1916,78 @@
       "boundsMax": [
         0.7850000262260437,
         1.1749999523162842,
-        0.07999999821186066
+        0.14800000190734863
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 59568
+      "bytes": 382529
     },
     {
       "id": "foundry_shape_cube",
       "file": "foundry_shape_cube.usdz",
       "family": "foundry_shape_cube",
-      "triangles": 120,
-      "meshCount": 2,
+      "triangles": 244,
+      "meshCount": 4,
       "boundsMin": [
-        -0.13500000536441803,
-        -0.13500000536441803,
+        -0.1361180543899536,
+        -0.1361180543899536,
         -0.13500000536441803
       ],
       "boundsMax": [
-        0.13500000536441803,
-        0.13500000536441803,
-        0.15900000929832458
+        0.1361180543899536,
+        0.1361180543899536,
+        0.17749999463558197
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 15684
+      "bytes": 26570
     },
     {
       "id": "foundry_shape_diamond",
       "file": "foundry_shape_diamond.usdz",
       "family": "foundry_shape_diamond",
-      "triangles": 188,
-      "meshCount": 2,
+      "triangles": 144,
+      "meshCount": 5,
       "boundsMin": [
-        -0.20999999344348907,
-        -0.20999999344348907,
-        -0.18000000715255737
+        -0.20350000262260437,
+        -0.20350000262260437,
+        -0.1550000011920929
       ],
       "boundsMax": [
-        0.20999999344348907,
-        0.20999999344348907,
-        0.18000000715255737
+        0.20350000262260437,
+        0.20350000262260437,
+        0.17749999463558197
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 21605
+      "bytes": 17242
     },
     {
       "id": "foundry_shape_sphere",
       "file": "foundry_shape_sphere.usdz",
       "family": "foundry_shape_sphere",
-      "triangles": 524,
-      "meshCount": 2,
+      "triangles": 1888,
+      "meshCount": 4,
       "boundsMin": [
-        -0.1899999976158142,
-        -0.1899999976158142,
+        -0.16449999809265137,
+        -0.16449999809265137,
         -0.15000000596046448
       ],
       "boundsMax": [
-        0.1899999976158142,
-        0.1899999976158142,
-        0.15000000596046448
+        0.16449999809265137,
+        0.16449999809265137,
+        0.17749999463558197
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 52805
+      "bytes": 167484
     },
     {
       "id": "orbit_hoop_segment",
       "file": "orbit_hoop_segment.usdz",
       "family": "orbit_hoop_segment",
-      "triangles": 150,
-      "meshCount": 3,
+      "triangles": 334,
+      "meshCount": 9,
       "boundsMin": [
         -0.10999999940395355,
         -0.07000000029802322,
@@ -2000,14 +2000,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 16749
+      "bytes": 35639
     },
     {
       "id": "orbit_marker",
       "file": "orbit_marker.usdz",
       "family": "orbit_marker",
-      "triangles": 356,
-      "meshCount": 2,
+      "triangles": 896,
+      "meshCount": 7,
       "boundsMin": [
         -0.1080000028014183,
         -0.1080000028014183,
@@ -2016,18 +2016,18 @@
       "boundsMax": [
         0.1080000028014183,
         0.1080000028014183,
-        0.08500000089406967
+        0.08900000154972076
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 36909
+      "bytes": 85580
     },
     {
       "id": "orbit_shutter_band",
       "file": "orbit_shutter_band.usdz",
       "family": "orbit_shutter_band",
-      "triangles": 120,
-      "meshCount": 2,
+      "triangles": 304,
+      "meshCount": 8,
       "boundsMin": [
         -0.10499999672174454,
         -0.09000000357627869,
@@ -2036,18 +2036,18 @@
       "boundsMax": [
         0.10499999672174454,
         0.09000000357627869,
-        0.07999999821186066
+        0.0860000029206276
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 15808
+      "bytes": 34675
     },
     {
       "id": "orbit_shutter_blade",
       "file": "orbit_shutter_blade.usdz",
       "family": "orbit_shutter_blade",
-      "triangles": 180,
-      "meshCount": 3,
+      "triangles": 292,
+      "meshCount": 7,
       "boundsMin": [
         -0.36000001430511475,
         -0.06499999761581421,
@@ -2060,14 +2060,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 22043
+      "bytes": 33839
     },
     {
       "id": "orbit_shutter_hub",
       "file": "orbit_shutter_hub.usdz",
       "family": "orbit_shutter_hub",
-      "triangles": 924,
-      "meshCount": 3,
+      "triangles": 3196,
+      "meshCount": 11,
       "boundsMin": [
         -0.28999999165534973,
         -0.28999999165534973,
@@ -2080,14 +2080,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 91839
+      "bytes": 290386
     },
     {
       "id": "orbit_shutter_rim",
       "file": "orbit_shutter_rim.usdz",
       "family": "orbit_shutter_rim",
-      "triangles": 120,
-      "meshCount": 2,
+      "triangles": 304,
+      "meshCount": 8,
       "boundsMin": [
         -0.125,
         -0.06499999761581421,
@@ -2096,18 +2096,18 @@
       "boundsMax": [
         0.125,
         0.06499999761581421,
-        0.07999999821186066
+        0.0860000029206276
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 15815
+      "bytes": 34666
     },
     {
       "id": "preview_orbitGate",
       "file": "preview_orbitGate.usdz",
       "family": "preview_orbitGate",
-      "triangles": 1096,
-      "meshCount": 6,
+      "triangles": 1608,
+      "meshCount": 10,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -2120,14 +2120,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 110402
+      "bytes": 1231874
     },
     {
       "id": "preview_vectorFoundry",
       "file": "preview_vectorFoundry.usdz",
       "family": "preview_vectorFoundry",
-      "triangles": 760,
-      "meshCount": 5,
+      "triangles": 1272,
+      "meshCount": 9,
       "boundsMin": [
         -0.36500000953674316,
         -0.8849999904632568,
@@ -2140,14 +2140,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 80078
+      "bytes": 127089
     },
     {
       "id": "prop_orbitGate",
       "file": "prop_orbitGate.usdz",
       "family": "prop_orbitGate",
-      "triangles": 1028,
-      "meshCount": 5,
+      "triangles": 2108,
+      "meshCount": 10,
       "boundsMin": [
         -0.5600000023841858,
         -7.993606094938482e-17,
@@ -2156,18 +2156,18 @@
       "boundsMax": [
         0.5572023391723633,
         2.3399999141693115,
-        0.4300000071525574
+        0.43700000643730164
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 103525
+      "bytes": 200721
     },
     {
       "id": "prop_orbitGate_1",
       "file": "prop_orbitGate_1.usdz",
       "family": "prop_orbitGate_1",
-      "triangles": 672,
-      "meshCount": 3,
+      "triangles": 1128,
+      "meshCount": 8,
       "boundsMin": [
         -0.6000000238418579,
         -8.437694881272071e-17,
@@ -2180,14 +2180,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 68811
+      "bytes": 111361
     },
     {
       "id": "prop_orbitGate_2",
       "file": "prop_orbitGate_2.usdz",
       "family": "prop_orbitGate_2",
-      "triangles": 724,
-      "meshCount": 4,
+      "triangles": 1668,
+      "meshCount": 8,
       "boundsMin": [
         -0.4975275993347168,
         0.09482896327972412,
@@ -2196,18 +2196,18 @@
       "boundsMax": [
         0.4975275993347168,
         2.2925217151641846,
-        0.23999999463558197
+        0.25049999356269836
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 76061
+      "bytes": 160801
     },
     {
       "id": "prop_vectorFoundry",
       "file": "prop_vectorFoundry.usdz",
       "family": "prop_vectorFoundry",
-      "triangles": 924,
-      "meshCount": 4,
+      "triangles": 2004,
+      "meshCount": 9,
       "boundsMin": [
         -0.574999988079071,
         -8.659739936183356e-17,
@@ -2220,14 +2220,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 93788
+      "bytes": 190590
     },
     {
       "id": "prop_vectorFoundry_1",
       "file": "prop_vectorFoundry_1.usdz",
       "family": "prop_vectorFoundry_1",
-      "triangles": 1896,
-      "meshCount": 4,
+      "triangles": 2352,
+      "meshCount": 9,
       "boundsMin": [
         -0.625,
         -7.993606094938482e-17,
@@ -2240,14 +2240,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 183805
+      "bytes": 225977
     },
     {
       "id": "prop_vectorFoundry_2",
       "file": "prop_vectorFoundry_2.usdz",
       "family": "prop_vectorFoundry_2",
-      "triangles": 804,
-      "meshCount": 4,
+      "triangles": 1124,
+      "meshCount": 8,
       "boundsMin": [
         -0.5999999642372131,
         0.11999988555908203,
@@ -2260,14 +2260,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 83990
+      "bytes": 110092
     },
     {
       "id": "wall_orbitGate_0",
       "file": "wall_orbitGate_0.usdz",
       "family": "wall_orbitGate_0",
-      "triangles": 804,
-      "meshCount": 6,
+      "triangles": 1988,
+      "meshCount": 14,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -2280,14 +2280,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 84395
+      "bytes": 191766
     },
     {
       "id": "wall_orbitGate_1",
       "file": "wall_orbitGate_1.usdz",
       "family": "wall_orbitGate_1",
-      "triangles": 804,
-      "meshCount": 7,
+      "triangles": 2036,
+      "meshCount": 15,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -2300,14 +2300,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 85759
+      "bytes": 197480
     },
     {
       "id": "wall_orbitGate_2",
       "file": "wall_orbitGate_2.usdz",
       "family": "wall_orbitGate_2",
-      "triangles": 774,
-      "meshCount": 6,
+      "triangles": 2054,
+      "meshCount": 14,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -2320,14 +2320,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 81987
+      "bytes": 197917
     },
     {
       "id": "wall_vectorFoundry_0",
       "file": "wall_vectorFoundry_0.usdz",
       "family": "wall_vectorFoundry_0",
-      "triangles": 796,
-      "meshCount": 6,
+      "triangles": 1980,
+      "meshCount": 16,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -2340,14 +2340,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 83994
+      "bytes": 190980
     },
     {
       "id": "wall_vectorFoundry_1",
       "file": "wall_vectorFoundry_1.usdz",
       "family": "wall_vectorFoundry_1",
-      "triangles": 600,
-      "meshCount": 6,
+      "triangles": 1832,
+      "meshCount": 16,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -2360,14 +2360,14 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 63453
+      "bytes": 174686
     },
     {
       "id": "wall_vectorFoundry_2",
       "file": "wall_vectorFoundry_2.usdz",
       "family": "wall_vectorFoundry_2",
-      "triangles": 528,
-      "meshCount": 6,
+      "triangles": 1808,
+      "meshCount": 16,
       "boundsMin": [
         -0.3499999940395355,
         -0.8999999761581421,
@@ -2380,7 +2380,1867 @@
       ],
       "metersPerUnit": 1.0,
       "upAxis": "Y",
-      "bytes": 59078
+      "bytes": 174545
+    },
+    {
+      "id": "landmark_emberRun",
+      "file": "landmark_emberRun.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 11160,
+      "meshCount": 25,
+      "boundsMin": [
+        -4.809999942779541,
+        -1.25,
+        -32.849998474121094
+      ],
+      "boundsMax": [
+        4.809999942779541,
+        6.650000095367432,
+        -30.849998474121094
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1072835
+    },
+    {
+      "id": "landmark_summitStep",
+      "file": "landmark_summitStep.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 6200,
+      "meshCount": 25,
+      "boundsMin": [
+        -4.860000133514404,
+        -1.25,
+        -37.849998474121094
+      ],
+      "boundsMax": [
+        4.860000133514404,
+        6.809999942779541,
+        -35.849998474121094
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 588492
+    },
+    {
+      "id": "landmark_ghostGlass",
+      "file": "landmark_ghostGlass.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 7074,
+      "meshCount": 25,
+      "boundsMin": [
+        -3.388521909713745,
+        -1.624398946762085,
+        -31.182825088500977
+      ],
+      "boundsMax": [
+        3.383234739303589,
+        6.224047660827637,
+        -26.813859939575195
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 672523
+    },
+    {
+      "id": "landmark_lowCrawl",
+      "file": "landmark_lowCrawl.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 12456,
+      "meshCount": 28,
+      "boundsMin": [
+        -3.3499999046325684,
+        -1.0750000476837158,
+        -29.219999313354492
+      ],
+      "boundsMax": [
+        3.3499999046325684,
+        1.6749999523162842,
+        -16.684999465942383
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1157939
+    },
+    {
+      "id": "landmark_stormPass",
+      "file": "landmark_stormPass.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 14532,
+      "meshCount": 25,
+      "boundsMin": [
+        -6.610000133514404,
+        -1.25,
+        -41.03499984741211
+      ],
+      "boundsMax": [
+        6.610000133514404,
+        6.5,
+        -31.849998474121094
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1390697
+    },
+    {
+      "id": "landmark_crystalCave",
+      "file": "landmark_crystalCave.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 3096,
+      "meshCount": 12,
+      "boundsMin": [
+        -4.271669387817383,
+        -1.5225387811660767,
+        -33.97492980957031
+      ],
+      "boundsMax": [
+        4.3694353103637695,
+        5.859259605407715,
+        -31.00328826904297
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 295933
+    },
+    {
+      "id": "landmark_vectorFoundry",
+      "file": "landmark_vectorFoundry.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 10508,
+      "meshCount": 32,
+      "boundsMin": [
+        -4.460000038146973,
+        -1.25,
+        -31.850000381469727
+      ],
+      "boundsMax": [
+        4.460000038146973,
+        6.945000171661377,
+        -29.849998474121094
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1009060
+    },
+    {
+      "id": "landmark_orbitGate",
+      "file": "landmark_orbitGate.usdz",
+      "family": "09_KineticLandmarks",
+      "triangles": 17188,
+      "meshCount": 30,
+      "boundsMin": [
+        -5.776000022888184,
+        -1.917449951171875,
+        -43.849998474121094
+      ],
+      "boundsMax": [
+        5.776000022888184,
+        9.517450332641602,
+        -41.849998474121094
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1693460
+    },
+    {
+      "id": "assembly_crucible",
+      "file": "assembly_crucible.usdz",
+      "family": "10_KineticAssemblies",
+      "triangles": 26068,
+      "meshCount": 37,
+      "boundsMin": [
+        -3.893000364303589,
+        -1.2999999523162842,
+        -26.19300079345703
+      ],
+      "boundsMax": [
+        0.4930000305175781,
+        2.799999952316284,
+        -21.80699920654297
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 2494467
+    },
+    {
+      "id": "assembly_windharvester",
+      "file": "assembly_windharvester.usdz",
+      "family": "10_KineticAssemblies",
+      "triangles": 18952,
+      "meshCount": 22,
+      "boundsMin": [
+        0.8499999046325684,
+        -1.3000000715255737,
+        -25.450000762939453
+      ],
+      "boundsMax": [
+        3.75,
+        4.097499847412109,
+        -22.549999237060547
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1828804
+    },
+    {
+      "id": "assembly_resonancebloom",
+      "file": "assembly_resonancebloom.usdz",
+      "family": "10_KineticAssemblies",
+      "triangles": 8388,
+      "meshCount": 28,
+      "boundsMin": [
+        -2.3929998874664307,
+        -1.1677279472351074,
+        -26.39299964904785
+      ],
+      "boundsMax": [
+        2.3929998874664307,
+        2.67926287651062,
+        -21.60700035095215
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 816999
+    },
+    {
+      "id": "assembly_arcloom",
+      "file": "assembly_arcloom.usdz",
+      "family": "10_KineticAssemblies",
+      "triangles": 13532,
+      "meshCount": 33,
+      "boundsMin": [
+        -3.3847458362579346,
+        -1.25,
+        -25.100000381469727
+      ],
+      "boundsMax": [
+        3.3847458362579346,
+        5.059999942779541,
+        -23.132875442504883
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 1332986
+    },
+    {
+      "id": "foundry_socket_cube",
+      "file": "foundry_socket_cube.usdz",
+      "family": "foundry_socket_cube",
+      "triangles": 140,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.18243354558944702,
+        -0.18243354558944702,
+        -0.04600000008940697
+      ],
+      "boundsMax": [
+        0.18243354558944702,
+        0.18243354558944702,
+        0.02850000001490116
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 15868
+    },
+    {
+      "id": "foundry_socket_diamond",
+      "file": "foundry_socket_diamond.usdz",
+      "family": "foundry_socket_diamond",
+      "triangles": 140,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.24300000071525574,
+        -0.24300000071525574,
+        -0.04600000008940697
+      ],
+      "boundsMax": [
+        0.24300000071525574,
+        0.24300000071525574,
+        0.02850000001490116
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 15858
+    },
+    {
+      "id": "foundry_socket_sphere",
+      "file": "foundry_socket_sphere.usdz",
+      "family": "foundry_socket_sphere",
+      "triangles": 1724,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.20900000631809235,
+        -0.20900000631809235,
+        -0.04600000008940697
+      ],
+      "boundsMax": [
+        0.20900000631809235,
+        0.20900000631809235,
+        0.02850000001490116
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 150110
+    },
+    {
+      "id": "crystal_azure_3",
+      "file": "crystal_azure_3.usdz",
+      "family": "crystal_azure_3",
+      "triangles": 82,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.058262474834918976,
+        -0.05999999865889549,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.058262474834918976,
+        0.125,
+        0.035999998450279236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 11365
+    },
+    {
+      "id": "crystal_azure_4",
+      "file": "crystal_azure_4.usdz",
+      "family": "crystal_azure_4",
+      "triangles": 112,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.058262474834918976,
+        -0.05999999865889549,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.058262474834918976,
+        0.0955599993467331,
+        0.035999998450279236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 13993
+    },
+    {
+      "id": "crystal_azure_5",
+      "file": "crystal_azure_5.usdz",
+      "family": "crystal_azure_5",
+      "triangles": 142,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.058262474834918976,
+        -0.05999999865889549,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.058262474834918976,
+        0.125,
+        0.035999998450279236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 16629
+    },
+    {
+      "id": "crystal_azure_charged_3",
+      "file": "crystal_azure_charged_3.usdz",
+      "family": "crystal_azure_charged_3",
+      "triangles": 146,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.07999999821186066,
+        -0.06849999725818634,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.07999999821186066,
+        0.125,
+        0.05299999937415123
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 16946
+    },
+    {
+      "id": "crystal_azure_charged_4",
+      "file": "crystal_azure_charged_4.usdz",
+      "family": "crystal_azure_charged_4",
+      "triangles": 192,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.08349999785423279,
+        -0.06849999725818634,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.08349999785423279,
+        0.09849999845027924,
+        0.05299999937415123
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 20966
+    },
+    {
+      "id": "crystal_azure_charged_5",
+      "file": "crystal_azure_charged_5.usdz",
+      "family": "crystal_azure_charged_5",
+      "triangles": 238,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.07999999821186066,
+        -0.06849999725818634,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.07999999821186066,
+        0.125,
+        0.05299999937415123
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 24928
+    },
+    {
+      "id": "crystal_coral_3",
+      "file": "crystal_coral_3.usdz",
+      "family": "crystal_coral_3",
+      "triangles": 82,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.058262474834918976,
+        -0.05999999865889549,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.058262474834918976,
+        0.125,
+        0.035999998450279236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 11365
+    },
+    {
+      "id": "crystal_coral_4",
+      "file": "crystal_coral_4.usdz",
+      "family": "crystal_coral_4",
+      "triangles": 112,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.058262474834918976,
+        -0.05999999865889549,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.058262474834918976,
+        0.0955599993467331,
+        0.035999998450279236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 13995
+    },
+    {
+      "id": "crystal_coral_5",
+      "file": "crystal_coral_5.usdz",
+      "family": "crystal_coral_5",
+      "triangles": 142,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.058262474834918976,
+        -0.05999999865889549,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.058262474834918976,
+        0.125,
+        0.035999998450279236
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 16632
+    },
+    {
+      "id": "crystal_coral_charged_3",
+      "file": "crystal_coral_charged_3.usdz",
+      "family": "crystal_coral_charged_3",
+      "triangles": 146,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.07999999821186066,
+        -0.06849999725818634,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.07999999821186066,
+        0.125,
+        0.05299999937415123
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 16950
+    },
+    {
+      "id": "crystal_coral_charged_4",
+      "file": "crystal_coral_charged_4.usdz",
+      "family": "crystal_coral_charged_4",
+      "triangles": 192,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.08349999785423279,
+        -0.06849999725818634,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.08349999785423279,
+        0.09849999845027924,
+        0.05299999937415123
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 20963
+    },
+    {
+      "id": "crystal_coral_charged_5",
+      "file": "crystal_coral_charged_5.usdz",
+      "family": "crystal_coral_charged_5",
+      "triangles": 238,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.07999999821186066,
+        -0.06849999725818634,
+        -0.035999998450279236
+      ],
+      "boundsMax": [
+        0.07999999821186066,
+        0.125,
+        0.05299999937415123
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 24930
+    },
+    {
+      "id": "hazard_duck_3",
+      "file": "hazard_duck_3.usdz",
+      "family": "hazard_duck_3",
+      "triangles": 552,
+      "meshCount": 6,
+      "boundsMin": [
+        -1.25,
+        -0.375,
+        -0.29750001430511475
+      ],
+      "boundsMax": [
+        1.25,
+        0.375,
+        0.29750001430511475
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 53322
+    },
+    {
+      "id": "hazard_duck_4",
+      "file": "hazard_duck_4.usdz",
+      "family": "hazard_duck_4",
+      "triangles": 528,
+      "meshCount": 5,
+      "boundsMin": [
+        -1.25,
+        -0.375,
+        -0.29750001430511475
+      ],
+      "boundsMax": [
+        1.25,
+        0.375,
+        0.29750001430511475
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 50736
+    },
+    {
+      "id": "hazard_duck_5",
+      "file": "hazard_duck_5.usdz",
+      "family": "hazard_duck_5",
+      "triangles": 816,
+      "meshCount": 6,
+      "boundsMin": [
+        -1.25,
+        -0.375,
+        -0.29750001430511475
+      ],
+      "boundsMax": [
+        1.25,
+        0.375,
+        0.29750001430511475
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 75974
+    },
+    {
+      "id": "hazard_jump_3",
+      "file": "hazard_jump_3.usdz",
+      "family": "hazard_jump_3",
+      "triangles": 552,
+      "meshCount": 6,
+      "boundsMin": [
+        -1.25,
+        -0.07000000029802322,
+        -0.10999999940395355
+      ],
+      "boundsMax": [
+        1.25,
+        0.07000000029802322,
+        0.10999999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 53327
+    },
+    {
+      "id": "hazard_jump_4",
+      "file": "hazard_jump_4.usdz",
+      "family": "hazard_jump_4",
+      "triangles": 528,
+      "meshCount": 5,
+      "boundsMin": [
+        -1.25,
+        -0.07000000029802322,
+        -0.10999999940395355
+      ],
+      "boundsMax": [
+        1.25,
+        0.07000000029802322,
+        0.10999999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 50777
+    },
+    {
+      "id": "hazard_jump_5",
+      "file": "hazard_jump_5.usdz",
+      "family": "hazard_jump_5",
+      "triangles": 816,
+      "meshCount": 6,
+      "boundsMin": [
+        -1.25,
+        -0.07000000029802322,
+        -0.10999999940395355
+      ],
+      "boundsMax": [
+        1.25,
+        0.07000000029802322,
+        0.10999999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 76091
+    },
+    {
+      "id": "prop_crystalCave_3",
+      "file": "prop_crystalCave_3.usdz",
+      "family": "prop_crystalCave_3",
+      "triangles": 306,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -2.942132877213105e-17,
+        -0.13250188529491425
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.9944307804107666,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 30669
+    },
+    {
+      "id": "prop_crystalCave_4",
+      "file": "prop_crystalCave_4.usdz",
+      "family": "prop_crystalCave_4",
+      "triangles": 458,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -3.9557057367874015e-17,
+        -0.17814914882183075
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.917948603630066,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 44230
+    },
+    {
+      "id": "prop_crystalCave_5",
+      "file": "prop_crystalCave_5.usdz",
+      "family": "prop_crystalCave_5",
+      "triangles": 474,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -3.9557057367874015e-17,
+        -0.17814914882183075
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.9833463430404663,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 45374
+    },
+    {
+      "id": "prop_emberRun_3",
+      "file": "prop_emberRun_3.usdz",
+      "family": "prop_emberRun_3",
+      "triangles": 306,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -2.942132877213105e-17,
+        -0.13250188529491425
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.996010422706604,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 30649
+    },
+    {
+      "id": "prop_emberRun_4",
+      "file": "prop_emberRun_4.usdz",
+      "family": "prop_emberRun_4",
+      "triangles": 458,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -3.9557057367874015e-17,
+        -0.17814914882183075
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.9156626462936401,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 44204
+    },
+    {
+      "id": "prop_emberRun_5",
+      "file": "prop_emberRun_5.usdz",
+      "family": "prop_emberRun_5",
+      "triangles": 474,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -3.9557057367874015e-17,
+        -0.17814914882183075
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.9454206228256226,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 45408
+    },
+    {
+      "id": "prop_ghostGlass_3",
+      "file": "prop_ghostGlass_3.usdz",
+      "family": "prop_ghostGlass_3",
+      "triangles": 336,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.4232940673828125,
+        0.14963918924331665,
+        -0.1445000022649765
+      ],
+      "boundsMax": [
+        0.4232940673828125,
+        1.9783607721328735,
+        0.014000000432133675
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 32266
+    },
+    {
+      "id": "prop_ghostGlass_4",
+      "file": "prop_ghostGlass_4.usdz",
+      "family": "prop_ghostGlass_4",
+      "triangles": 476,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.4232940673828125,
+        0.14963918924331665,
+        -0.1445000022649765
+      ],
+      "boundsMax": [
+        0.4232940673828125,
+        1.9783607721328735,
+        0.014000000432133675
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 44253
+    },
+    {
+      "id": "prop_ghostGlass_5",
+      "file": "prop_ghostGlass_5.usdz",
+      "family": "prop_ghostGlass_5",
+      "triangles": 616,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.4232940673828125,
+        0.14963918924331665,
+        -0.1445000022649765
+      ],
+      "boundsMax": [
+        0.4232940673828125,
+        2.194300889968872,
+        0.014000000432133675
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 56186
+    },
+    {
+      "id": "prop_orbitGate_3",
+      "file": "prop_orbitGate_3.usdz",
+      "family": "prop_orbitGate_3",
+      "triangles": 492,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.9585000276565552,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 46604
+    },
+    {
+      "id": "prop_orbitGate_4",
+      "file": "prop_orbitGate_4.usdz",
+      "family": "prop_orbitGate_4",
+      "triangles": 388,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.8910000324249268,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 37735
+    },
+    {
+      "id": "prop_orbitGate_5",
+      "file": "prop_orbitGate_5.usdz",
+      "family": "prop_orbitGate_5",
+      "triangles": 780,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.875,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 70926
+    },
+    {
+      "id": "prop_stormPass_3",
+      "file": "prop_stormPass_3.usdz",
+      "family": "prop_stormPass_3",
+      "triangles": 492,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.9585000276565552,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 46610
+    },
+    {
+      "id": "prop_stormPass_4",
+      "file": "prop_stormPass_4.usdz",
+      "family": "prop_stormPass_4",
+      "triangles": 388,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.8910000324249268,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 37744
+    },
+    {
+      "id": "prop_stormPass_5",
+      "file": "prop_stormPass_5.usdz",
+      "family": "prop_stormPass_5",
+      "triangles": 780,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.875,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 70928
+    },
+    {
+      "id": "prop_summitStep_3",
+      "file": "prop_summitStep_3.usdz",
+      "family": "prop_summitStep_3",
+      "triangles": 270,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.5457599759101868,
+        -2.942132877213105e-17,
+        -0.13250188529491425
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        2.013721227645874,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 26923
+    },
+    {
+      "id": "prop_summitStep_4",
+      "file": "prop_summitStep_4.usdz",
+      "family": "prop_summitStep_4",
+      "triangles": 398,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.5457599759101868,
+        -3.9557057367874015e-17,
+        -0.17814914882183075
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.9240286350250244,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 38804
+    },
+    {
+      "id": "prop_summitStep_5",
+      "file": "prop_summitStep_5.usdz",
+      "family": "prop_summitStep_5",
+      "triangles": 390,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.5457599759101868,
+        -3.9557057367874015e-17,
+        -0.17814914882183075
+      ],
+      "boundsMax": [
+        0.5457599759101868,
+        1.9851012229919434,
+        0.33699485659599304
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 37425
+    },
+    {
+      "id": "prop_vectorFoundry_3",
+      "file": "prop_vectorFoundry_3.usdz",
+      "family": "prop_vectorFoundry_3",
+      "triangles": 492,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.9585000276565552,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 46350
+    },
+    {
+      "id": "prop_vectorFoundry_4",
+      "file": "prop_vectorFoundry_4.usdz",
+      "family": "prop_vectorFoundry_4",
+      "triangles": 388,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.8910000324249268,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 37495
+    },
+    {
+      "id": "prop_vectorFoundry_5",
+      "file": "prop_vectorFoundry_5.usdz",
+      "family": "prop_vectorFoundry_5",
+      "triangles": 780,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.351500004529953,
+        -6.672440499758177e-17,
+        -0.3005000054836273
+      ],
+      "boundsMax": [
+        0.351500004529953,
+        1.875,
+        0.3005000054836273
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 70691
+    },
+    {
+      "id": "token_3",
+      "file": "token_3.usdz",
+      "family": "token_3",
+      "triangles": 164,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.09950000047683716,
+        -0.07361216098070145,
+        -0.050999999046325684
+      ],
+      "boundsMax": [
+        0.09950000047683716,
+        0.07361216098070145,
+        0.057999998331069946
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 18079
+    },
+    {
+      "id": "token_4",
+      "file": "token_4.usdz",
+      "family": "token_4",
+      "triangles": 208,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.09950000047683716,
+        -0.08500000089406967,
+        -0.050999999046325684
+      ],
+      "boundsMax": [
+        0.09950000047683716,
+        0.08500000089406967,
+        0.057999998331069946
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 21811
+    },
+    {
+      "id": "token_5",
+      "file": "token_5.usdz",
+      "family": "token_5",
+      "triangles": 260,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.09950000047683716,
+        -0.08500000089406967,
+        -0.050999999046325684
+      ],
+      "boundsMax": [
+        0.09950000047683716,
+        0.08500000089406967,
+        0.057999998331069946
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 26250
+    },
+    {
+      "id": "wall_crystalCave_3",
+      "file": "wall_crystalCave_3.usdz",
+      "family": "wall_crystalCave_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111256
+    },
+    {
+      "id": "wall_crystalCave_4",
+      "file": "wall_crystalCave_4.usdz",
+      "family": "wall_crystalCave_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86679
+    },
+    {
+      "id": "wall_crystalCave_5",
+      "file": "wall_crystalCave_5.usdz",
+      "family": "wall_crystalCave_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71744
+    },
+    {
+      "id": "wall_emberRun_3",
+      "file": "wall_emberRun_3.usdz",
+      "family": "wall_emberRun_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111266
+    },
+    {
+      "id": "wall_emberRun_4",
+      "file": "wall_emberRun_4.usdz",
+      "family": "wall_emberRun_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86688
+    },
+    {
+      "id": "wall_emberRun_5",
+      "file": "wall_emberRun_5.usdz",
+      "family": "wall_emberRun_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71752
+    },
+    {
+      "id": "wall_ghostGlass_3",
+      "file": "wall_ghostGlass_3.usdz",
+      "family": "wall_ghostGlass_3",
+      "triangles": 1232,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 110619
+    },
+    {
+      "id": "wall_ghostGlass_4",
+      "file": "wall_ghostGlass_4.usdz",
+      "family": "wall_ghostGlass_4",
+      "triangles": 948,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86172
+    },
+    {
+      "id": "wall_ghostGlass_5",
+      "file": "wall_ghostGlass_5.usdz",
+      "family": "wall_ghostGlass_5",
+      "triangles": 776,
+      "meshCount": 3,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71262
+    },
+    {
+      "id": "wall_lowCrawl_3",
+      "file": "wall_lowCrawl_3.usdz",
+      "family": "wall_lowCrawl_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111251
+    },
+    {
+      "id": "wall_lowCrawl_4",
+      "file": "wall_lowCrawl_4.usdz",
+      "family": "wall_lowCrawl_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86669
+    },
+    {
+      "id": "wall_lowCrawl_5",
+      "file": "wall_lowCrawl_5.usdz",
+      "family": "wall_lowCrawl_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71734
+    },
+    {
+      "id": "wall_orbitGate_3",
+      "file": "wall_orbitGate_3.usdz",
+      "family": "wall_orbitGate_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111255
+    },
+    {
+      "id": "wall_orbitGate_4",
+      "file": "wall_orbitGate_4.usdz",
+      "family": "wall_orbitGate_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86678
+    },
+    {
+      "id": "wall_orbitGate_5",
+      "file": "wall_orbitGate_5.usdz",
+      "family": "wall_orbitGate_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71741
+    },
+    {
+      "id": "wall_stormPass_3",
+      "file": "wall_stormPass_3.usdz",
+      "family": "wall_stormPass_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111255
+    },
+    {
+      "id": "wall_stormPass_4",
+      "file": "wall_stormPass_4.usdz",
+      "family": "wall_stormPass_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86676
+    },
+    {
+      "id": "wall_stormPass_5",
+      "file": "wall_stormPass_5.usdz",
+      "family": "wall_stormPass_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71737
+    },
+    {
+      "id": "wall_summitStep_3",
+      "file": "wall_summitStep_3.usdz",
+      "family": "wall_summitStep_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111269
+    },
+    {
+      "id": "wall_summitStep_4",
+      "file": "wall_summitStep_4.usdz",
+      "family": "wall_summitStep_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86682
+    },
+    {
+      "id": "wall_summitStep_5",
+      "file": "wall_summitStep_5.usdz",
+      "family": "wall_summitStep_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71746
+    },
+    {
+      "id": "wall_vectorFoundry_3",
+      "file": "wall_vectorFoundry_3.usdz",
+      "family": "wall_vectorFoundry_3",
+      "triangles": 1232,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 111010
+    },
+    {
+      "id": "wall_vectorFoundry_4",
+      "file": "wall_vectorFoundry_4.usdz",
+      "family": "wall_vectorFoundry_4",
+      "triangles": 948,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 86429
+    },
+    {
+      "id": "wall_vectorFoundry_5",
+      "file": "wall_vectorFoundry_5.usdz",
+      "family": "wall_vectorFoundry_5",
+      "triangles": 776,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.3499999940395355,
+        -0.8999999761581421,
+        -0.3499999940395355
+      ],
+      "boundsMax": [
+        0.3499999940395355,
+        0.8999999761581421,
+        0.3499999940395355
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 71501
+    },
+    {
+      "id": "junction_badge",
+      "file": "junction_badge.usdz",
+      "family": "junction_badge",
+      "triangles": 852,
+      "meshCount": 6,
+      "boundsMin": [
+        -0.29499998688697815,
+        -0.2530725598335266,
+        -0.048500001430511475
+      ],
+      "boundsMax": [
+        0.29499998688697815,
+        0.2530725598335266,
+        0.03999999910593033
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 78346
+    },
+    {
+      "id": "junction_bank",
+      "file": "junction_bank.usdz",
+      "family": "junction_bank",
+      "triangles": 360,
+      "meshCount": 7,
+      "boundsMin": [
+        -0.10949999839067459,
+        -0.13449999690055847,
+        0.011500000022351742
+      ],
+      "boundsMax": [
+        0.10949999839067459,
+        0.1404999941587448,
+        0.06300000101327896
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 34445
+    },
+    {
+      "id": "junction_boost",
+      "file": "junction_boost.usdz",
+      "family": "junction_boost",
+      "triangles": 92,
+      "meshCount": 4,
+      "boundsMin": [
+        -0.10400000214576721,
+        -0.14900000393390656,
+        0.013499999418854713
+      ],
+      "boundsMax": [
+        0.14047402143478394,
+        0.1550000011920929,
+        0.024000000208616257
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 11935
+    },
+    {
+      "id": "junction_difficulty",
+      "file": "junction_difficulty.usdz",
+      "family": "junction_difficulty",
+      "triangles": 316,
+      "meshCount": 7,
+      "boundsMin": [
+        -0.3774999976158142,
+        -0.1459999978542328,
+        -0.039000000804662704
+      ],
+      "boundsMax": [
+        0.3774999976158142,
+        0.1459999978542328,
+        0.05700000002980232
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 29459
+    },
+    {
+      "id": "junction_focus",
+      "file": "junction_focus.usdz",
+      "family": "junction_focus",
+      "triangles": 304,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.5180000066757202,
+        -0.7716314792633057,
+        0.012500000186264515
+      ],
+      "boundsMax": [
+        0.5180000066757202,
+        0.7716314792633057,
+        0.027499999850988388
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 30333
+    },
+    {
+      "id": "junction_magnet",
+      "file": "junction_magnet.usdz",
+      "family": "junction_magnet",
+      "triangles": 352,
+      "meshCount": 5,
+      "boundsMin": [
+        -0.12099999934434891,
+        -0.15399999916553497,
+        0.009999999776482582
+      ],
+      "boundsMax": [
+        0.12099999934434891,
+        0.1519721895456314,
+        0.042500000447034836
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 34272
+    },
+    {
+      "id": "junction_path",
+      "file": "junction_path.usdz",
+      "family": "junction_path",
+      "triangles": 72,
+      "meshCount": 2,
+      "boundsMin": [
+        -0.17543309926986694,
+        -0.01600000075995922,
+        -0.2149207592010498
+      ],
+      "boundsMax": [
+        0.17543309926986694,
+        0.01600000075995922,
+        0.3009207546710968
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 9645
+    },
+    {
+      "id": "junction_shield",
+      "file": "junction_shield.usdz",
+      "family": "junction_shield",
+      "triangles": 112,
+      "meshCount": 5,
+      "boundsMin": [
+        -0.12700000405311584,
+        -0.14499999582767487,
+        0.01600000075995922
+      ],
+      "boundsMax": [
+        0.12700000405311584,
+        0.1770000010728836,
+        0.054999999701976776
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 14164
+    },
+    {
+      "id": "junction_slip",
+      "file": "junction_slip.usdz",
+      "family": "junction_slip",
+      "triangles": 188,
+      "meshCount": 5,
+      "boundsMin": [
+        -0.13899999856948853,
+        -0.10899999737739563,
+        0.014499999582767487
+      ],
+      "boundsMax": [
+        0.13899999856948853,
+        0.13099999725818634,
+        0.04349999874830246
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 20937
+    },
+    {
+      "id": "junction_streaks",
+      "file": "junction_streaks.usdz",
+      "family": "junction_streaks",
+      "triangles": 1232,
+      "meshCount": 3,
+      "boundsMin": [
+        -1.2769652605056763,
+        -1.3000205755233765,
+        -1.066604733467102
+      ],
+      "boundsMax": [
+        1.2023091316223145,
+        1.2258220911026,
+        0.841609537601471
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 114234
+    },
+    {
+      "id": "junction_surge",
+      "file": "junction_surge.usdz",
+      "family": "junction_surge",
+      "triangles": 444,
+      "meshCount": 9,
+      "boundsMin": [
+        -0.16200000047683716,
+        -0.11500000208616257,
+        0.02800000086426735
+      ],
+      "boundsMax": [
+        0.16200000047683716,
+        0.11999999731779099,
+        0.07450000196695328
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 43426
+    },
+    {
+      "id": "junction_wave",
+      "file": "junction_wave.usdz",
+      "family": "junction_wave",
+      "triangles": 3312,
+      "meshCount": 3,
+      "boundsMin": [
+        -1.1104999780654907,
+        -1.1104999780654907,
+        -0.007499999832361937
+      ],
+      "boundsMax": [
+        1.1104999780654907,
+        1.1104999780654907,
+        0.03799999877810478
+      ],
+      "metersPerUnit": 1.0,
+      "upAxis": "Y",
+      "bytes": 287102
     }
   ]
 }

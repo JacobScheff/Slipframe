@@ -521,7 +521,7 @@ def bake_usd_transforms(path):
             # contract in the portable Preview Surface used by RealityKit.
             if (prim.IsA(UsdShade.Shader)
                     and prim.GetAttribute('info:id').Get() == 'UsdPreviewSurface'
-                    and prim.GetParent().GetName().startswith('SF_NearInvisible_')):
+                    and prim.GetParent().GetName().startswith(('SF_NearInvisible_', 'SF_kin_glass'))):
                 shader=UsdShade.Shader(prim)
                 alpha=.035 if prim.GetParent().GetName().endswith('_edge') else .012
                 shader.CreateInput('opacity',Sdf.ValueTypeNames.Float).Set(alpha)
@@ -588,6 +588,22 @@ def export_assets(names=None):
         (RUNTIME/'manifest.json').write_text(json.dumps(dict(version=1,source='Art/Blender/Slipframe_ArtSource.blend',assets=manifest),indent=2)+'\n')
         print('Exported',len(manifest),'assets;',sum(m['triangles'] for m in manifest),'triangles total')
     return manifest
+
+
+def load_saved_assets():
+    """Recover an edited library without assuming obsolete material names exist."""
+    assert bpy.data.scenes.get(SCENE_NAME), 'Open Slipframe_ArtSource.blend first.'
+    manifest_path=RUNTIME/'manifest.json'
+    records={r['id']:r for r in json.loads(manifest_path.read_text())['assets']} if manifest_path.exists() else {}
+    ASSETS.clear()
+    for col in bpy.data.collections:
+        root=next((o for o in col.objects if o.get('asset_id')),None)
+        if not root: continue
+        name=root['asset_id']
+        ASSETS[name]=dict(root=root,collection=col,family=records.get(name,{}).get('family',col.name))
+        for obj in col.objects:
+            if obj.type=='MESH' and '__' in obj.name and obj.data.materials:
+                MATS[obj.name.split('__')[-1]]=obj.data.materials[0]
 
 
 def save_source():

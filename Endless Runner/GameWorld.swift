@@ -133,6 +133,13 @@ enum FoundryPatternRules {
         }
     }
 
+    /// Put the loose key above or below the neighbouring socket, leaving its mouth clear.
+    static func startPosition(index: Int, targets: [SIMD2<Float>], offset: Bool) -> SIMD2<Float> {
+        let neighbour = targets[(index + 1) % targets.count]
+        let y: Float = neighbour.y > 1.30 ? 1.99 : 0.57
+        return SIMD2(neighbour.x, y + (offset ? 0.015 : -0.015))
+    }
+
     static func targetPositions(count: Int) -> [SIMD2<Float>] {
         switch min(5, max(2, count)) {
         case 2:
@@ -322,11 +329,28 @@ final class GameWorld {
 
         var color: UIColor {
             switch self {
-            case .sphere: return .systemCyan
-            case .cube: return .systemOrange
-            case .diamond: return .systemPurple
-            case .emeraldSphere: return .systemGreen
-            case .roseCube: return .systemPink
+            case .sphere: return UIColor(red: 0.31, green: 0.78, blue: 0.95, alpha: 1)
+            case .cube: return UIColor(red: 0.98, green: 0.68, blue: 0.30, alpha: 1)
+            case .diamond: return UIColor(red: 0.77, green: 0.54, blue: 0.98, alpha: 1)
+            case .emeraldSphere: return UIColor(red: 0.40, green: 0.89, blue: 0.61, alpha: 1)
+            case .roseCube: return UIColor(red: 0.99, green: 0.41, blue: 0.55, alpha: 1)
+            }
+        }
+
+        var socketID: String {
+            switch self {
+            case .sphere, .emeraldSphere: return "foundry_socket_sphere"
+            case .cube, .roseCube: return "foundry_socket_cube"
+            case .diamond: return "foundry_socket_diamond"
+            }
+        }
+
+        // Each pair remains identifiable in monochrome.
+        var dotCount: Int {
+            switch self {
+            case .sphere, .cube: return 1
+            case .emeraldSphere, .roseCube: return 2
+            case .diamond: return 3
             }
         }
 
@@ -447,7 +471,13 @@ final class GameWorld {
         }
     }
 
+    @MainActor
     private final class JunctionState {
+        let passage = JunctionPassage()
+        let signals: [JunctionSignals]
+        let interiors: [Entity?]
+        let arrows: [Entity]
+        var hovered: Int?
         let root: Entity
         let gates: [Entity]
         let guide: ModelEntity
@@ -461,6 +491,13 @@ final class GameWorld {
             self.gates = gates
             self.guide = guide
             self.options = options
+            signals = gates.indices.map { JunctionSignals(gate: gates[$0], option: options[$0]) }
+            interiors = gates.map { gate in
+                gate.children.first { $0.name == "junctionDestinationWorld" }?.children.first { $0.name == "portalInterior" }
+            }
+            arrows = (0..<3).compactMap { _ in BiomeAssetCatalog.clone("junction_path") }
+            for arrow in arrows { root.addChild(arrow) }
+            root.addChild(passage.root)
         }
     }
 
@@ -519,6 +556,7 @@ final class GameWorld {
     /// Extra Z gap when consecutive adjacent doubles open on opposite outer lanes (left↔right).
     private static let oppositeOpenLaneSpacingBonus: Float = 0.35
     /// HUD sits above the corridor, further down the track, clear of the play volume.
+    private static let choiceHUDPosition = SIMD3<Float>(0, 2.65, -1.86)
     private static let hudPosition = SIMD3<Float>(0, 2.35, -2.7)
     /// Coaching card sits just under the center HUD band.
     private static let tutorialOverlayHUDDrop: Float = 0.28
@@ -950,7 +988,7 @@ final class GameWorld {
         hudAnchor.name = "playHUD"
         // Don't stomp an in-flight post-tutorial reveal pose.
         if menuRevealElapsed == nil {
-            hudAnchor.position = GameWorld.hudPosition
+            hudAnchor.position = junction == nil ? GameWorld.hudPosition : GameWorld.choiceHUDPosition
             hudAnchor.scale = SIMD3(repeating: 1)
         }
         if hudAnchor.parent !== root {
@@ -1231,6 +1269,7 @@ final class GameWorld {
         root.addChild(junctionRoot)
         junction = JunctionState(root: junctionRoot, gates: gates, guide: guide, options: options)
         junctionMotions = BiomeAssetCatalog.motionBindings(in: junctionRoot)
+        hudAnchor.position = GameWorld.choiceHUDPosition
         gameModel?.isChoosingPortal = true
         GameSFX.shared.playJunctionOpen()
     }
@@ -1238,105 +1277,88 @@ final class GameWorld {
     private func updateJunction(deltaTime: Float, head: SIMD3<Float>, gameModel: GameModel) {
         guard let junction else { return }
         junction.elapsed += max(0, deltaTime)
-        let choiceDuration = RiftJunctionRules.choiceSeconds
-        let commitTime = choiceDuration - RiftJunctionRules.commitLeadSeconds
+        let commitTime = JunctionMotion.commit
+        let reduced = gameModel.reduceJunctionMotion
+        let gateZ = JunctionMotion.depth(elapsed: junction.elapsed, origin: portalZ + 0.08, head: head.z)
+        let distance = head.z - gateZ
+        let approaching = junction.selectedIndex == nil
+        let focus = junction.selectedIndex ?? RiftJunctionRules.nearestOptionIndex(
+            headX: head.x, laneSpacing: GameWorld.laneSpacing
+        )
+        let option = junction.options[focus]
+        let palette = EnvironmentCatalog.profile(for: option.environment).palette
+        let laneX = Float(focus - 1) * GameWorld.laneSpacing
+        let align = 1 - JunctionMotion.ramp(distance, 0.65, 2.15)
+        let crossing = min(1, max(0, (junction.elapsed - commitTime) / RiftJunctionRules.crossingSeconds))
+        let peel = JunctionMotion.ramp(crossing, 0, 0.55)
+        let preview: RiftPortalOption? = approaching && distance > 2.5 ? option : nil
+        if gameModel.stats.junctionFocus != preview { gameModel.stats.junctionFocus = preview }
 
-        // Keep the source rift alive while its three destinations travel outward.
-        // A small synchronized pulse reads as a temporary branching state without
-        // replacing or hiding the landmark at the end of the track.
-        let sourcePulse: Float = 1.0 + 0.035 * sin(junction.elapsed * 2.4)
-        portalRoot.scale = SIMD3(repeating: sourcePulse)
-
-        if junction.selectedIndex == nil {
-            let t: Float = min(1, junction.elapsed / choiceDuration)
-            // Linear travel is deliberate: the gates always drift toward the player
-            // and never appear to park before a separate teleport animation.
-            let approachZ = portalZ + 0.08 + (head.z - 0.18 - portalZ) * t
-            let hovered = RiftJunctionRules.nearestOptionIndex(
-                headX: head.x,
-                laneSpacing: GameWorld.laneSpacing
-            )
-            let guideX = Float(hovered - 1) * GameWorld.laneSpacing
-            junction.guide.position.x += (guideX - junction.guide.position.x) * min(1, deltaTime * 9)
-            let guideTint = EnvironmentCatalog.profile(
-                for: junction.options[hovered].environment
-            ).palette.laneStripe
+        if junction.hovered != focus {
+            junction.hovered = focus
             junction.guide.model?.materials = [
-                GameMaterials.laneCore(tint: EnvironmentMaterials.uiColor(guideTint))
+                GameMaterials.laneCore(tint: EnvironmentMaterials.uiColor(palette.laneStripe))
             ]
-            let guidePulse: Float = 1 + 0.18 * sin(elapsedTime * 4)
-            junction.guide.scale = SIMD3(guidePulse, 1, 1)
-
-            for index in junction.gates.indices {
-                let gate = junction.gates[index]
-                GameVisualBuilders.animatePortalEnergy(in: gate, name: "junctionEnergy", time: elapsedTime + Float(index), speed: 0.22)
-                gate.position.z = approachZ
-                let highlighted = index == hovered
-                let breathe: Float = 1 + 0.018 * sin(elapsedTime * 2.1 + Float(index))
-                let emphasis: Float = highlighted && t > 0.35 ? 1.1 : 1
-                let targetScale = SIMD3<Float>(repeating: breathe * emphasis)
-                gate.scale += (targetScale - gate.scale) * min(1, deltaTime * 8)
-
-                if let world = gate.children.first(where: { $0.name == "junctionDestinationWorld" }),
-                   let interior = world.children.first(where: { $0.name == "portalInterior" }) {
-                    animateRiftMotes(in: interior)
-                }
-                if let markers = gate.children.first(where: { $0.name == "junctionDifficultyMarkers" }) {
-                    let pulse: Float = 1 + 0.055 * sin(elapsedTime * 3 + Float(index))
-                    markers.scale = SIMD3<Float>(repeating: pulse)
-                }
-                if let glyph = gate.children.first(where: { $0.name == "junctionModifierGlyph" }) {
-                    let pulse: Float = 1 + 0.045 * sin(elapsedTime * 2.7 + Float(index))
-                    glyph.scale = SIMD3<Float>(repeating: pulse)
-                }
+            for arrow in junction.arrows {
+                BiomeAssetCatalog.tint(arrow, role: "beam", color: EnvironmentMaterials.uiColor(palette.laneStripe))
             }
-
-            if junction.elapsed >= commitTime {
-                junction.selectedIndex = hovered
-                GameSFX.shared.playJunctionCommit(
-                    risk: junction.options[hovered].risk,
-                    laneIndex: hovered
-                )
-            }
-            return
         }
-
-        guard let selected = junction.selectedIndex else { return }
-        let crossingElapsed = junction.elapsed - commitTime
-        let t: Float = min(1, crossingElapsed / RiftJunctionRules.crossingSeconds)
-        let option = junction.options[selected]
-
-        // The selected aperture is already directly in front of the player here.
-        // Swap the distant rift while it is occluded, then hold the destination
-        // palette behind the crossing so its reveal feels instantaneous.
-        if !junction.didSwapDestinationVisuals {
-            environmentDirector.revealNormalDestinationPalette(option.environment)
-            junction.didSwapDestinationVisuals = true
+        junction.guide.position.x += (laneX - junction.guide.position.x) * min(1, deltaTime * 10)
+        let guideStrength = JunctionMotion.ramp(distance, 0.55, 1.7)
+        junction.guide.isEnabled = guideStrength > 0
+        junction.guide.components.set(OpacityComponent(opacity: guideStrength * 0.54))
+        for (i, arrow) in junction.arrows.enumerated() {
+            let offset = Float(i) / 3
+            let u = reduced ? offset + 0.15 : (junction.elapsed * 0.42 + offset).truncatingRemainder(dividingBy: 1)
+            let fade = JunctionMotion.ramp(u, 0, 0.13) * (1 - JunctionMotion.ramp(u, 0.83, 1))
+            arrow.position = SIMD3(junction.guide.position.x, 0.072, head.z - 0.42 - u * max(0, distance - 0.57))
+            arrow.components.set(OpacityComponent(opacity: fade * guideStrength))
         }
-        applyPalette(EnvironmentCatalog.profile(for: option.environment).palette, telegraph: 0)
 
         for index in junction.gates.indices {
             let gate = junction.gates[index]
-            // Continue the same forward velocity after commitment. Passing the
-            // aperture is the transition; there is no scale-up or camera engulf.
-            gate.position.z = head.z - 0.28 + t * 0.48
-            if index == selected {
-                gate.position.x += (head.x - gate.position.x) * min(1, deltaTime * 7)
-                let crossingPulse: Float = 1.1 + 0.07 * sin(t * Float.pi)
-                gate.scale = SIMD3<Float>(repeating: crossingPulse)
-                gate.children.first(where: { $0.name == "junctionCrossingVeil" })?.isEnabled = true
-            } else {
-                let direction: Float = index < selected ? -1 : 1
-                gate.position.x += direction * deltaTime * 1.5
-                gate.scale = SIMD3<Float>(repeating: 0.96)
+            let highlighted = index == focus
+            let direction: Float = index < focus ? -1 : 1
+            let fanX = Float(index - 1) * GameWorld.junctionFanSpacing
+            // Move the fan together, keeping adjacent frames clear of the selected lane.
+            let centre = Float(focus - 1) * GameWorld.junctionFanSpacing
+            let shift = (head.x - centre) * align
+            let targetX = fanX + shift
+            gate.position.x += (targetX - gate.position.x) * min(1, deltaTime * 12)
+            gate.position.z = gateZ
+            if !highlighted && !approaching {
+                gate.position.x = targetX + direction * peel * (reduced ? 0.12 : 0.88)
+                gate.components.set(OpacityComponent(opacity: 1 - peel))
+                gate.isEnabled = peel < 1
             }
+            let charge: Float = highlighted && !reduced ? 1 - JunctionMotion.ramp(distance, 0.62, 2.9) : 0
+            let size: Float = highlighted && !reduced ? 1.025 + 0.045 * charge : 1
+            gate.scale += (SIMD3<Float>(repeating: size) - gate.scale) * min(1, deltaTime * 7)
+            let spin: Float = reduced ? 0 : junction.elapsed * 0.28 + Float(index) + charge * 1.62
+            GameVisualBuilders.animatePortalEnergy(in: gate, name: "junctionEnergy", time: spin, speed: 1)
+            junction.signals[index].update(time: junction.elapsed, distance: distance, active: highlighted, reduced: reduced)
+            if let interior = junction.interiors[index] { animateRiftMotes(in: interior) }
         }
 
-        guard t >= 1 else { return }
+        guard junction.elapsed >= commitTime else { return }
+        if approaching {
+            junction.selectedIndex = focus
+            GameSFX.shared.playJunctionCommit(risk: option.risk, laneIndex: focus)
+            junction.passage.lock(to: EnvironmentMaterials.uiColor(palette.portalRim))
+        }
+        junction.passage.sample(crossing, eye: head, reduced: reduced)
+        // Swap once while the live destination fills the opening. Leave its centre clear.
+        if !junction.didSwapDestinationVisuals && crossing >= 0.16 {
+            environmentDirector.revealNormalDestinationPalette(option.environment)
+            junction.didSwapDestinationVisuals = true
+            applyPalette(palette, telegraph: 0)
+        }
+        guard crossing >= 1 else { return }
         junction.root.removeFromParent()
         self.junction = nil
         junctionMotions.removeAll()
         portalRoot.scale = SIMD3(repeating: 1)
+        hudAnchor.position = GameWorld.hudPosition
         gameModel.isChoosingPortal = false
         environmentDirector.chooseNormalEnvironment(option.environment)
         activeSpawnProfile = environmentDirector.currentProfile
@@ -1595,6 +1617,7 @@ final class GameWorld {
     }
 
     private func clearJunction() {
+        if junction != nil { hudAnchor.position = GameWorld.hudPosition }
         junction?.root.removeFromParent()
         junction = nil
         junctionMotions.removeAll()
@@ -2513,7 +2536,7 @@ final class GameWorld {
                         shape.resolved = true
                         shape.body.isEnabled = false
                         shape.glow.isEnabled = false
-                        shape.slot.scale = SIMD3(repeating: 1.22)
+                        showFoundryCheck(shape.slot)
                         visualFX.spawnCoinBurst(at: SIMD3(shape.targetX, shape.targetY, door.z))
                         GameSFX.shared.playCoinCollect()
                         gameModel.collectCoin()
@@ -2534,12 +2557,19 @@ final class GameWorld {
                                             door.z + Self.foundryShapeDepth - portalZ
                                                 + 0.025 * sin(t * 1.1))
                 shape.core.scale = SIMD3(repeating: 1 + 0.025 * sin(t * 2.6))
-                shape.glow.isEnabled = shape.heldBy != nil
+                let selected = shape.heldBy != nil || shape === leftFoundryHover || shape === rightFoundryHover
+                shape.slot.scale = SIMD3(repeating: selected ? 1.09 + 0.035 * sin(t * 7) : 1)
+                // The loose key and the door are siblings in portal space.
+                let delta = door.root.position + shape.slot.position - shape.body.position
+                let distance = simd_length(delta)
+                shape.glow.isEnabled = selected && distance > 0.001
                 if shape.glow.isEnabled {
-                    shape.glow.components.set(OpacityComponent(opacity: 0.65 + 0.25 * sin(t * 4)))
+                    shape.glow.orientation = simd_quatf(from: SIMD3<Float>(0, 0, 1), to: delta / distance)
+                    shape.glow.scale = SIMD3(1, 1, distance)
+                    shape.glow.components.set(OpacityComponent(opacity: 0.82 + 0.16 * sin(t * 7)))
                 }
-                shape.core.orientation = simd_quatf(angle: 0.08 * sin(t * 0.8), axis: SIMD3(0, 1, 0))
-                    * simd_quatf(angle: 0.05 * sin(t * 0.7), axis: SIMD3(0, 0, 1))
+                shape.core.orientation = simd_quatf(angle: 0.08 * sin(t * 0.8), axis: SIMD3(0, 1, 0)) *
+                    simd_quatf(angle: 0.05 * sin(t * 0.7), axis: SIMD3(0, 0, 1))
                 setPickupLightingWeight(entity: shape.body,
                                         playfieldZ: door.z + Self.foundryShapeDepth,
                                         lastWeight: &shape.lightingWeight)
@@ -2589,8 +2619,8 @@ final class GameWorld {
                 switch ring.style {
                 case .hoop:
                     let tilt = ring.baseRotation + ring.swing * sin(elapsedTime * ring.spin + ring.phase)
-                    ring.entity.orientation = simd_quatf(angle: tilt, axis: ring.axis)
-                        * simd_quatf(angle: elapsedTime * ring.spin * 0.55,
+                    ring.entity.orientation = simd_quatf(angle: tilt, axis: ring.axis) *
+                        simd_quatf(angle: elapsedTime * ring.spin * 0.55,
                                      axis: SIMD3(0, 0, 1))
                 case .timedGap:
                     let angle = ring.baseRotation + ring.swing * sin(elapsedTime * ring.spin + ring.phase)
@@ -3175,8 +3205,9 @@ final class GameWorld {
             available.removeAll { $0 == kind }
             let targetX = targets[index].x
             let targetY = targets[index].y
-            let startX = targets[(index + 1) % count].x
-            let startY: Float = targetY + (nextBool() ? 0.14 : -0.14)
+            let start = FoundryPatternRules.startPosition(index: index, targets: targets, offset: nextBool())
+            let startX = start.x
+            let startY = start.y
 
             let slot = makeFoundrySlot(kind: kind)
             slot.position = SIMD3(targetX, targetY - 1.18, 0.13)
@@ -3187,15 +3218,7 @@ final class GameWorld {
             core.name = "floatingCore"
             core.addChild(makeFoundryCore(kind: kind))
             body.addChild(core)
-            let glow = Entity()
-            glow.name = "forceGlow"
-            for beadIndex in 0..<16 {
-                let angle = Float(beadIndex) * Float.pi / 8
-                let bead = ModelEntity(mesh: .generateSphere(radius: 0.032),
-                                       materials: [UnlitMaterial(color: kind.color)])
-                bead.position = SIMD3(cos(angle) * 0.23, sin(angle) * 0.23, 0.045)
-                glow.addChild(bead)
-            }
+            let glow = makeFoundryGuide(color: kind.color)
             glow.isEnabled = false
             body.addChild(glow)
             attachPickupToPortalStream(body, playfieldX: startX, playfieldY: startY,
@@ -3212,8 +3235,10 @@ final class GameWorld {
 
     private func makeFoundryCore(kind: FoundryShapeKind) -> Entity {
         let entity = Entity()
+        addFoundryDots(to: entity, kind: kind, depth: 0.188)
         if let authored = BiomeAssetCatalog.clone(kind.assetID) {
             BiomeAssetCatalog.tint(authored, role: "tint_pickup", color: kind.color)
+            BiomeAssetCatalog.tint(authored, role: "match", color: kind.color)
             entity.addChild(authored)
             return entity
         }
@@ -3228,8 +3253,8 @@ final class GameWorld {
         case .diamond:
             model = ModelEntity(mesh: .generateBox(width: 0.25, height: 0.25, depth: 0.25),
                                 materials: [material])
-            model.orientation = simd_quatf(angle: Float.pi / 4, axis: SIMD3(0, 0, 1))
-                * simd_quatf(angle: 0.35, axis: SIMD3(1, 0, 0))
+            model.orientation = simd_quatf(angle: Float.pi / 4, axis: SIMD3(0, 0, 1)) *
+                simd_quatf(angle: 0.35, axis: SIMD3(1, 0, 0))
         }
         entity.addChild(model)
         return entity
@@ -3238,6 +3263,12 @@ final class GameWorld {
     private func makeFoundrySlot(kind: FoundryShapeKind) -> Entity {
         let slot = Entity()
         slot.name = "matchingSlot"
+        addFoundryDots(to: slot, kind: kind, depth: 0.015)
+        if let socket = BiomeAssetCatalog.clone(kind.socketID) {
+            BiomeAssetCatalog.tint(socket, role: "match", color: kind.color)
+            slot.addChild(socket)
+            return slot
+        }
         let material = UnlitMaterial(color: kind.color)
         if kind.isRound {
             for index in 0..<16 {
@@ -3258,6 +3289,51 @@ final class GameWorld {
             }
         }
         return slot
+    }
+
+    private func addFoundryDots(to parent: Entity, kind: FoundryShapeKind, depth: Float) {
+        let plate = ModelEntity(mesh: .generateBox(width: 0.166, height: 0.078, depth: 0.013, cornerRadius: 0.006),
+                                materials: [UnlitMaterial(color: .black)])
+        plate.position.z = depth
+        parent.addChild(plate)
+        let dotMesh = MeshResource.generateSphere(radius: 0.020)
+        for i in 0..<kind.dotCount {
+            let dot = ModelEntity(mesh: dotMesh, materials: [UnlitMaterial(color: .white)])
+            dot.position = SIMD3((Float(i) - Float(kind.dotCount - 1) * 0.5) * 0.052, 0, 0.012)
+            dot.scale.z = 0.28
+            plate.addChild(dot)
+        }
+    }
+
+    private func makeFoundryGuide(color: UIColor) -> Entity {
+        let guide = Entity()
+        guide.name = "keyToSocket"
+        let dashMesh = MeshResource.generateBox(width: 0.018, height: 0.018, depth: 0.051)
+        for i in 0..<8 {
+            let dash = ModelEntity(mesh: dashMesh, materials: [UnlitMaterial(color: i % 3 == 0 ? .white : color)])
+            dash.position.z = 0.21 + Float(i) * 0.082
+            guide.addChild(dash)
+        }
+        return guide
+    }
+
+    private func showFoundryCheck(_ slot: Entity) {
+        for child in slot.children { child.isEnabled = false }
+        slot.scale = SIMD3(repeating: 1)
+        let disk = ModelEntity(mesh: .generateSphere(radius: 0.136),
+                               materials: [UnlitMaterial(color: .black)])
+        disk.scale.z = 0.12
+        slot.addChild(disk)
+        let strokes: [(Float, Float, Float, Float)] = [
+            (-0.044, -0.020, 0.086, -0.78), (0.033, 0.003, 0.158, 0.84)
+        ]
+        for (x, y, width, angle) in strokes {
+            let bar = ModelEntity(mesh: .generateBox(width: width, height: 0.031, depth: 0.012),
+                                  materials: [UnlitMaterial(color: .systemMint)])
+            bar.position = SIMD3(x, y, 0.032)
+            bar.orientation = simd_quatf(angle: angle, axis: SIMD3(0, 0, 1))
+            slot.addChild(bar)
+        }
     }
 
     private func spawnOrbitGatePattern() {

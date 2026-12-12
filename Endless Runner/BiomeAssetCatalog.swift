@@ -91,7 +91,7 @@ enum SpawnVisualVariation {
         (unit(seed, salt: 0x5941_57) - 0.5) * 0.42
     }
 
-    static func variant(_ seed: UInt64, count: Int = 3) -> Int {
+    static func variant(_ seed: UInt64, count: Int) -> Int {
         Int(mixed(seed, salt: 0x5348_4150_45) % UInt64(count))
     }
 }
@@ -99,10 +99,11 @@ enum SpawnVisualVariation {
 /// Pure naming contract shared by the asset manifest, gameplay and tests.
 enum BiomeAssetID {
     static let authoredBiomes: [EnvironmentID] = EnvironmentID.allCases
-    static let wallVariantCount = 3
+    static let wallVariantCount = 6
+    static let pickupAndHazardCount = 6
 
     static func propVariantCount(_ biome: EnvironmentID) -> Int {
-        biome == .lowCrawl ? 1 : 3
+        biome == .lowCrawl ? 1 : 6
     }
 
     static func prop(_ biome: EnvironmentID, variant: Int) -> String {
@@ -115,7 +116,7 @@ enum BiomeAssetID {
     }
 
     static func varied(_ base: String, seed: UInt64) -> String {
-        let variant = SpawnVisualVariation.variant(seed)
+        let variant = SpawnVisualVariation.variant(seed, count: pickupAndHazardCount)
         return base + (variant == 0 ? "" : "_\(variant)")
     }
 
@@ -131,20 +132,38 @@ enum BiomeAssetID {
         "glyph_overdrive", "glyph_precision", "glyph_lock", "glyph_magnet",
         "hazard_duck", "hazard_jump",
         "foundry_door_panel", "foundry_shape_sphere", "foundry_shape_cube",
-        "foundry_shape_diamond", "orbit_hoop_segment", "orbit_marker",
+        "foundry_shape_diamond", "foundry_socket_sphere", "foundry_socket_cube",
+        "foundry_socket_diamond", "orbit_hoop_segment", "orbit_marker",
         "orbit_shutter_blade", "orbit_shutter_band", "orbit_shutter_rim",
-        "orbit_shutter_hub"
+        "orbit_shutter_hub",
+        "junction_difficulty", "junction_badge", "junction_surge",
+        "junction_shield", "junction_boost", "junction_magnet",
+        "junction_slip", "junction_bank", "junction_focus",
+        "junction_path", "junction_wave", "junction_streaks"
     ]
+
+    static func kineticAssets(_ biome: EnvironmentID) -> [String] {
+        let assembly: String?
+        switch biome {
+        case .emberRun: assembly = "assembly_crucible"
+        case .stormPass: assembly = "assembly_windharvester"
+        case .crystalCave: assembly = "assembly_resonancebloom"
+        case .vectorFoundry: assembly = "assembly_arcloom"
+        default: assembly = nil
+        }
+        return ["landmark_\(biome.rawValue)"] + (assembly.map { [$0] } ?? [])
+    }
 
     static var required: [String] {
         let variants = ["hazard_duck", "hazard_jump", "token", "crystal_azure",
                         "crystal_coral", "crystal_azure_charged", "crystal_coral_charged"]
-            .flatMap { base in (1...2).map { "\(base)_\($0)" } }
+            .flatMap { base in (1..<pickupAndHazardCount).map { "\(base)_\($0)" } }
         return shared + variants + authoredBiomes.flatMap { biome in
             (0..<wallVariantCount).map { "wall_\(biome.rawValue)_\($0)" }
                 + ["floor_\(biome.rawValue)", "environment_\(biome.rawValue)",
                    "preview_\(biome.rawValue)"]
                 + (0..<propVariantCount(biome)).map { prop(biome, variant: $0) }
+                + kineticAssets(biome)
         }
     }
 }
@@ -155,6 +174,7 @@ enum BiomeAssetCatalog {
     private static var loadTask: Task<Void, Never>?
     private static let logger = Logger(subsystem: "Slipframe", category: "ArtAssets")
     private(set) static var missingAssets: [String] = []
+    private(set) static var kineticLibrary: KineticMotionLibrary?
 
     static func preload() async {
         if let task = loadTask {
@@ -162,6 +182,17 @@ enum BiomeAssetCatalog {
             return
         }
         let task = Task { @MainActor in
+            do {
+                guard let url = Bundle.main.url(forResource: "kinetic_landmarks", withExtension: "json", subdirectory: "ArtAssets") else {
+                    throw CocoaError(.fileNoSuchFile)
+                }
+                let library = try JSONDecoder().decode(KineticMotionLibrary.self, from: Data(contentsOf: url))
+                guard library.isValid else { throw CocoaError(.fileReadCorruptFile) }
+                kineticLibrary = library
+            } catch {
+                missingAssets.append("kinetic_landmarks.json")
+                logger.error("Cannot load kinetic motion recipes: \(error.localizedDescription, privacy: .public)")
+            }
             for name in BiomeAssetID.required {
                 guard let url = Bundle.main.url(forResource: name, withExtension: "usdz", subdirectory: "ArtAssets") else {
                     missingAssets.append(name)
@@ -210,13 +241,18 @@ enum BiomeAssetCatalog {
             if hasRole(entity, "motion_float") {
                 return AuthoredMotion(entity: entity, base: entity.transform, kind: .floating)
             }
+            if let library = kineticLibrary,
+               let part = library.parts.first(where: { hasRole(entity, $0.role) }) {
+                return AuthoredMotion(entity: entity, base: entity.transform,
+                                      kind: .kinetic(part, duration: library.duration))
+            }
             return nil
         }
     }
 
     /// USD import can preserve the object Xform or its Mesh child as the model
     /// owner. Export names both; ancestor lookup also tolerates an importer rename.
-    private static func hasRole(_ entity: Entity, _ role: String) -> Bool {
+    static func hasRole(_ entity: Entity, _ role: String) -> Bool {
         var current: Entity? = entity
         while let node = current {
             if node.name.contains("__\(role)__") { return true }
@@ -296,7 +332,10 @@ enum BiomeAssetCatalog {
 /// simulation cache or Blender constraint needs to survive the USD conversion.
 @MainActor
 struct AuthoredMotion {
-    enum Kind { case rotor, floating }
+    enum Kind {
+        case rotor, floating
+        case kinetic(KineticMotionSpec, duration: Float)
+    }
     let entity: Entity
     let base: Transform
     let kind: Kind
@@ -311,6 +350,62 @@ struct AuthoredMotion {
             entity.position = base.translation + pivot - rotation.act(pivot)
         case .floating:
             entity.position = base.translation + SIMD3(0, sin(time * 0.65) * 0.065, 0)
+        case .kinetic(let part, let duration):
+            let sample = part.sample(time: time, duration: duration)
+            entity.transform = Transform(scale: base.scale * sample.scale,
+                                         rotation: sample.rotation * base.rotation,
+                                         translation: base.translation + sample.translation)
         }
+    }
+}
+
+/// One portable recipe shared with the Blender review. Meshes retain identity
+/// transforms and baked Y-up coordinates; this moves each part around its actual
+/// authored pivot. Sampling absolute time prevents accumulation and clone drift.
+struct KineticMotionSpec: Codable {
+    let asset: String
+    let role: String
+    let pivot: [Float]
+    let axis: [Float]
+    let turns: Int
+    let swing: Float
+    let cycles: Int
+    let phase: Float
+    let travel: [Float]
+    let pulse: Float
+
+    var isValid: Bool {
+        [pivot, axis, travel].allSatisfy { $0.count == 3 && $0.allSatisfy(\.isFinite) }
+            && simd_length(SIMD3(axis[0], axis[1], axis[2])) > 0.001
+            && swing.isFinite && phase.isFinite && pulse.isFinite
+            && abs(pulse) < 0.1 && abs(swing) <= 0.5 && (-2...2).contains(turns)
+            && (1...4).contains(cycles) && role.hasPrefix("km_")
+    }
+
+    func sample(time: Float, duration: Float) -> Transform {
+        guard isValid, time.isFinite, duration.isFinite, duration > 0 else { return .identity }
+        let unit = max(0, time).truncatingRemainder(dividingBy: duration) / duration
+        let wave = sin(2 * Float.pi * unit * Float(cycles) + phase)
+        let rotation = simd_quatf(angle: 2 * .pi * Float(turns) * unit + swing * wave,
+                                 axis: simd_normalize(SIMD3(axis[0], axis[1], axis[2])))
+        let scale = SIMD3<Float>(repeating: 1 + pulse * wave)
+        let center = SIMD3(pivot[0], pivot[1], pivot[2])
+        let offset = SIMD3(travel[0], travel[1], travel[2]) * wave
+        return Transform(scale: scale, rotation: rotation,
+                         translation: center - rotation.act(center * scale) + offset)
+    }
+}
+
+struct KineticMotionLibrary: Codable {
+    let version: Int
+    let duration: Float
+    let parts: [KineticMotionSpec]
+
+    var isValid: Bool {
+        let expected = Set(EnvironmentID.allCases.flatMap { BiomeAssetID.kineticAssets($0) })
+        return version == 1 && duration == 24 && !parts.isEmpty
+            && parts.allSatisfy(\.isValid)
+            && Set(parts.map(\.role)).count == parts.count
+            && Set(parts.map(\.asset)) == expected
     }
 }

@@ -1,6 +1,6 @@
 # Slipframe — Blender asset pipeline
 
-The game now uses **119 authored USDZ assets** instead of building its artwork from Swift primitives. The editable source is `Art/Blender/Slipframe_ArtSource.blend`; the original user scene and verification sphere are preserved. The `Slipframe_ArtLibrary` scene organizes individual assets into collections. No manual saving or scene switching is required during MCP authoring.
+The game now uses **131 authored USDZ assets** instead of building its artwork from Swift primitives. The editable source is `Art/Blender/Slipframe_ArtSource.blend`; the original user scene and verification sphere are preserved. The `Slipframe_ArtLibrary` scene organizes individual assets into collections. No manual saving or scene switching is required during MCP authoring.
 
 ## Visual direction
 
@@ -103,6 +103,48 @@ blender --background Art/Blender/Slipframe_ArtSource.blend --python Tools/Blende
 ```
 
 `build_slipframe.py` is the initial library authoring script; it refuses to replace an existing library scene. `refine_slipframe.py` recreates the generated wall/scenery/portal collections for this refinement pass: **do not rerun it over subsequent hand edits**. Use `export_from_source.py` for normal artist work.
+
+## Kinetic world landmarks
+
+Each biome now includes a large, animated landmark. These are separate `landmark_<biome>.usdz` packages, cloned into both the main world and each destination portal by `makePortalInterior`. They use the same floor offset as the existing environment. No collision or input components are added.
+
+- Ember Run: layered furnace engine with a rotating heat wheel, six reciprocating pistons and a breathing crystal heart.
+- Summit Step: snow-capped stone wind shrine, eight-blade wind rose and seven independently swinging chimes.
+- Ghost Glass: three broken, rotating glass halos and nine drifting fragments. Body/edge opacity stays at 0.012/0.035; no fog is introduced.
+- Low Crawl: four counter-rotating ventilation impellers, service housings and eight cycling louvers.
+- Storm Pass: two large counter-rotating dynamos, orbiting collector lights and sweeping wind vanes.
+- Crystal Cave: levitating mineral heart and two counter-rotating constellations of colored crystal fragments.
+- Lattice Forge: rotating fabrication ring, a three-dimensional lattice core and six magnetic assembly arms.
+- Gyre Gate: three orbital calibration rings, moving satellites, an eclipsed star and eight articulated outer sectors.
+
+The 70 motion groups bind 138 named mesh parts. `kinetic_landmarks.json` contains Y-up pivots, axes, integer turns, oscillation phases, translations and pulse amplitudes. Swift and Blender reviews sample the same 24-second loops. Absolute-time transforms prevent accumulated drift; pivot compensation keeps moving geometry centered correctly after the exporter bakes all transforms. Motion recipes load once alongside the USDZ prototypes. The existing main/choice portal update paths animate every clone independently.
+
+`Tools/Blender/kinetic_landmarks.py` authors these assets in the existing `Slipframe_ArtLibrary` scene. Running it again preserves artist-edited collections; `--rebuild` explicitly replaces only the eight landmark collections. `--export-only` exports saved landmark edits. Normal `export_from_source.py` also exports all 127 packages and now recovers materials directly from saved meshes, including the later Ghost Glass materials.
+
+`render_kinetic_reviews.py` creates eight animated `KineticReview_<biome>` scenes and portal-clipped stills under `Art/Previews/Kinetic/`. First-hit checks confirm visible landmark geometry at several animation poses, at 8/10 m viewing distance and with lateral/height offsets. `render_kinetic_showcase.py` creates `KineticShowcase` and a 24-second asset-review film. These are Blender reviews, not RealityKit captures.
+
+Validation: all 127 USDZ packages pass the existing packaging, units, materials, topology and hazard-envelope checks. Landmark sweep validation samples each moving mesh at 97 poses; the nearest new geometry remains 16.685 m ahead of the portal plane. The eight landmarks add 65,846 triangles and about 6.14 MiB. Individual landmarks contain 1,800–16,612 triangles and 10–26 meshes. The complete library is 281,463 triangles / 42.45 MiB; this is the whole library, not a frame-time measurement.
+
+All three changed Swift files pass the cached syntax parser. The full-file parser still reports errors in unchanged `GameWorld.swift`; the same errors occur at HEAD. Added XCTest coverage checks bundled recipes, motion bindings, repeated sampling, fixed pivots, loop boundaries, main/choice attachment and distant bounds. Building/type checking, running XCTest and measuring visionOS rendering/performance require Mac/Xcode and a device.
+
+## Detailed secondary assembly pass
+
+Four additional kinetic assets now layer into the existing worlds without replacing the eight original landmarks:
+
+- `assembly_crucible` / Ember Run: a flanged vessel with twin helical heating coils, bolted collars, eight hinged ribbed leaves, four reciprocating pump rods and two exposed counter-rotating gear trains.
+- `assembly_windharvester` / Storm Pass: three opposing vertical-axis drums with genuinely three-dimensional closed helical airfoils, tip rails, cross ribs, collector lights, exposed conduits and a geared base.
+- `assembly_resonancebloom` / Crystal Cave: eight independently opening, faceted mineral petals with raised growths, a fractured geode bed, caged paired crystal seeds and two undulating orbital filaments.
+- `assembly_arcloom` / Lattice Forge: a deep fabrication gantry with cooling stacks, bent conduits, four jointed three-finger claws, four sliding tool carriages and a rotating octahedral workpiece.
+
+`BiomeAssetID.kineticAssets` enumerates every kinetic asset for each biome. Both the preload list and main/choice portal builders use it, so these additions render and animate in the actual game world. The shared recipe validation now expects all twelve kinetic packages. No new gameplay colliders, inputs or random streams are introduced.
+
+Author the new assets with `Tools/Blender/kinetic_assemblies.py`; it preserves existing collections by default and accepts `--rebuild` to replace only these four assemblies. Its exports merge the package manifest and motion recipes. The original landmark builder now preserves the secondary recipes when rebuilding its own assets. Ordinary artist edits can still use `export_from_source.py`.
+
+The pass adds 41 motion groups / 96 animated mesh bindings, bringing the complete kinetic set to 111 groups / 234 bindings. The four new assets add 64,180 triangles and approximately 5.94 MiB. Their individual limits are 28,000 triangles and 40 meshes; the original landmark budgets remain unchanged. The complete library is 131 packages, 345,643 triangles and approximately 48.39 MiB.
+
+All 131 packages pass USDZ validation. All 234 animated meshes pass 97-pose swept-depth checks and loop checks; the complete kinetic set remains at least 16.685 m ahead of the portal plane. First-hit ray checks confirm both old landmarks and new assemblies remain visible in all sampled portal poses. The three edited Swift files pass the cached syntax parser. XCTest was extended to exercise every kinetic asset in both portal sizes; executing it and validating device performance still require Mac/Xcode and visionOS.
+
+`DetailedAssemblyShowcase` provides an angled close-up of the four new assemblies at the authored motion speed. `render_assembly_showcase.py` generates `Art/Previews/Kinetic/detailed-assemblies.png` and the frames for the 24-second `Slipframe_Living_Machines.mp4` review. The existing eight-landmark showcase remains available; neither review film is a headset capture.
 
 ## Verification and handoff
 
